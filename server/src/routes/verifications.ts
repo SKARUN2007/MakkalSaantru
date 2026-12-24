@@ -268,7 +268,7 @@ async function fetchProjectData(projectId: string): Promise<any> {
   const fallbacks: Record<string, any> = {
     'proj-demo-1': {
       id: 'proj-demo-1',
-      title: 'Village Road Improvement (DEMO)',
+      title: 'Village Road Improvement',
       category: 'ROAD',
       reportedProgress: 25.0,
       latitude: 13.0512,
@@ -276,7 +276,7 @@ async function fetchProjectData(projectId: string): Promise<any> {
     },
     'proj-demo-2': {
       id: 'proj-demo-2',
-      title: 'Community Drinking Water Facility (DEMO)',
+      title: 'Community Drinking Water Facility',
       category: 'WATER',
       reportedProgress: 50.0,
       latitude: 12.1304,
@@ -284,7 +284,7 @@ async function fetchProjectData(projectId: string): Promise<any> {
     },
     'proj-demo-3': {
       id: 'proj-demo-3',
-      title: 'Public Streetlight Installation (DEMO)',
+      title: 'Public Streetlight Installation',
       category: 'STREETLIGHT',
       reportedProgress: 75.0,
       latitude: 10.3624,
@@ -292,7 +292,7 @@ async function fetchProjectData(projectId: string): Promise<any> {
     },
     'proj-demo-4': {
       id: 'proj-demo-4',
-      title: 'Community Sanitation Facility (DEMO)',
+      title: 'Community Sanitation Facility',
       category: 'SANITATION',
       reportedProgress: 50.0,
       latitude: 11.3210,
@@ -300,7 +300,7 @@ async function fetchProjectData(projectId: string): Promise<any> {
     },
     'proj-demo-5': {
       id: 'proj-demo-5',
-      title: 'Government School Building Renovation (DEMO)',
+      title: 'Government School Building Renovation',
       category: 'PUBLIC_BUILDING',
       reportedProgress: 75.0,
       latitude: 10.6251,

@@ -173,11 +173,11 @@ export const MyInspectionRoutesPage: React.FC = () => {
       {/* Header Bar */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h1 style={{ fontSize: '1.6rem', fontWeight: 900, color: '#0f172a', margin: 0, display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+          <h1 style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--text-main)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
             <Navigation style={{ color: '#2563eb' }} size={28} />
             {isTA ? 'என் ஒதுக்கப்பட்ட ஆய்வுப் பாதைகள்' : 'My Field Inspection Routes'}
           </h1>
-          <p style={{ color: '#64748b', fontSize: '0.88rem', margin: '0.2rem 0 0 0' }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', margin: '0.2rem 0 0 0' }}>
             {isTA ? 'உங்கள் ஒதுக்கப்பட்ட கள ஆய்வுப் பாதைகள் மற்றும் சரிபார்ப்பு முன்னேற்றம்.' : 'Assigned field routes and step-by-step verification progress.'}
           </p>
         </div>
@@ -188,14 +188,14 @@ export const MyInspectionRoutesPage: React.FC = () => {
       </div>
 
       {loading ? (
-        <div style={{ textAlign: 'center', padding: '3rem 0', color: '#64748b' }}>Loading assigned routes...</div>
+        <div style={{ textAlign: 'center', padding: '3rem 0', color: 'var(--text-muted)' }}>Loading assigned routes...</div>
       ) : routes.length === 0 ? (
         <div className="card" style={{ padding: '3rem 1.5rem', textAlign: 'center', borderRadius: '16px', border: '1px dashed #cbd5e1' }}>
           <ShieldCheck size={48} style={{ color: '#94a3b8', margin: '0 auto 1rem auto' }} />
-          <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#334155' }}>
+          <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-secondary)' }}>
             {isTA ? 'ஒதுக்கப்பட்ட பாதைகள் எதுவும் இல்லை' : 'No Assigned Routes Found'}
           </h3>
-          <p style={{ color: '#64748b', fontSize: '0.88rem', marginBottom: '1.5rem' }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginBottom: '1.5rem' }}>
             {isTA ? 'தற்போது உங்களுக்கு எந்தக் கள ஆய்வுப் பாதையும் ஒதுக்கப்படவில்லை.' : 'You currently have no active field inspection routes assigned.'}
           </p>
         </div>
@@ -204,7 +204,7 @@ export const MyInspectionRoutesPage: React.FC = () => {
           
           {/* LEFT: Assigned Routes Selector */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <h3 style={{ fontSize: '0.9rem', fontWeight: 800, color: '#475569', textTransform: 'uppercase' }}>
+            <h3 style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
               ASSIGNED ROUTES ({routes.length})
             </h3>
 
@@ -220,7 +220,7 @@ export const MyInspectionRoutesPage: React.FC = () => {
                   padding: '1rem',
                   borderRadius: '12px',
                   cursor: 'pointer',
-                  border: activeRoute?.id === r.id ? '2px solid #2563eb' : '1px solid #e2e8f0',
+                  border: activeRoute?.id === r.id ? '2px solid #2563eb' : '1px solid var(--border-subtle)',
                   backgroundColor: activeRoute?.id === r.id ? '#eff6ff' : '#ffffff',
                 }}
               >
@@ -242,11 +242,11 @@ export const MyInspectionRoutesPage: React.FC = () => {
                   </span>
                 </div>
 
-                <h4 style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f172a', margin: '0.1rem 0 0.3rem 0' }}>
+                <h4 style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--text-main)', margin: '0.1rem 0 0.3rem 0' }}>
                   {r.name}
                 </h4>
 
-                <div style={{ fontSize: '0.78rem', color: '#64748b', display: 'flex', gap: '0.75rem' }}>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'flex', gap: '0.75rem' }}>
                   <span>📋 {r.totalCases} Cases</span>
                   <span>📍 ~{r.approxTotalDistanceKm} km</span>
                 </div>
@@ -259,13 +259,13 @@ export const MyInspectionRoutesPage: React.FC = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               
               {/* Active Route Header & Progress */}
-              <div className="card" style={{ padding: '1.25rem', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
+              <div className="card" style={{ padding: '1.25rem', borderRadius: '14px', border: '1px solid var(--border-subtle)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                   <div>
                     <span style={{ fontSize: '0.75rem', fontWeight: 900, color: '#2563eb', textTransform: 'uppercase', fontFamily: 'monospace' }}>
                       ROUTE CODE: {activeRoute.routeCode}
                     </span>
-                    <h2 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0f172a', margin: '0.1rem 0' }}>
+                    <h2 style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--text-main)', margin: '0.1rem 0' }}>
                       {activeRoute.name}
                     </h2>
                   </div>
@@ -287,7 +287,7 @@ export const MyInspectionRoutesPage: React.FC = () => {
 
                 {/* Progress Bar */}
                 <div style={{ marginBottom: '0.5rem' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', fontWeight: 800, color: '#475569', marginBottom: '0.3rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-muted)', marginBottom: '0.3rem' }}>
                     <span>ROUTE PROGRESS</span>
                     <span>
                       {activeRoute.completedCases} / {activeRoute.totalCases} Inspections Completed
@@ -317,7 +317,7 @@ export const MyInspectionRoutesPage: React.FC = () => {
                         fontSize: '0.78rem',
                         fontWeight: 800,
                         cursor: 'pointer',
-                        border: activeStopIndex === idx ? '2px solid #2563eb' : '1px solid #cbd5e1',
+                        border: activeStopIndex === idx ? '2px solid #2563eb' : '1px solid var(--border-subtle)',
                         backgroundColor: s.status === 'COMPLETED' ? '#dcfce7' : s.status === 'SKIPPED' ? '#fee2e2' : activeStopIndex === idx ? '#eff6ff' : '#ffffff',
                         color: s.status === 'COMPLETED' ? '#166534' : s.status === 'SKIPPED' ? '#991b1b' : '#1e293b',
                       }}
@@ -331,7 +331,7 @@ export const MyInspectionRoutesPage: React.FC = () => {
 
               {/* CURRENT STOP CARD */}
               {currentStop && (
-                <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', border: '1px solid #e2e8f0', backgroundColor: '#ffffff' }}>
+                <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-card)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
                     <span style={{ fontSize: '0.8rem', fontWeight: 900, color: '#2563eb', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
                       STOP {currentStop.sequence} OF {activeRoute.stops.length}
@@ -352,10 +352,10 @@ export const MyInspectionRoutesPage: React.FC = () => {
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                     <div>
-                      <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748b', fontFamily: 'monospace' }}>
+                      <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-muted)', fontFamily: 'monospace' }}>
                         CASE CODE: {report?.reportCode || currentStop.reportId}
                       </span>
-                      <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#0f172a', margin: '0.1rem 0' }}>
+                      <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: 'var(--text-main)', margin: '0.1rem 0' }}>
                         {report?.category || 'CIVIC'} • {report?.issueType || 'ISSUE REPORT'}
                       </h3>
                     </div>
@@ -372,13 +372,13 @@ export const MyInspectionRoutesPage: React.FC = () => {
                   </div>
 
                   {report?.locationText && (
-                    <div style={{ fontSize: '0.85rem', color: '#475569', display: 'flex', alignItems: 'center', gap: '0.3rem', marginBottom: '0.75rem' }}>
+                    <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.3rem', marginBottom: '0.75rem' }}>
                       <MapPin size={15} style={{ color: '#0284c7' }} /> {report.locationText}
                     </div>
                   )}
 
                   {report?.description && (
-                    <div style={{ backgroundColor: '#f8fafc', padding: '0.85rem', borderRadius: '10px', marginBottom: '1rem', fontSize: '0.85rem', color: '#334155' }}>
+                    <div style={{ backgroundColor: 'var(--bg-surface)', padding: '0.85rem', borderRadius: '10px', marginBottom: '1rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
                       <strong>Citizen Description:</strong> {report.description}
                     </div>
                   )}
@@ -386,8 +386,8 @@ export const MyInspectionRoutesPage: React.FC = () => {
                   {/* Evidence Attachment Viewer */}
                   <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
                     {report?.photoUrl && (
-                      <div style={{ flex: 1, minWidth: '160px', border: '1px solid #cbd5e1', borderRadius: '10px', overflow: 'hidden' }}>
-                        <div style={{ fontSize: '0.7rem', fontWeight: 800, padding: '0.3rem 0.6rem', backgroundColor: '#f1f5f9', color: '#475569' }}>
+                      <div style={{ flex: 1, minWidth: '160px', border: '1px solid var(--border-subtle)', borderRadius: '10px', overflow: 'hidden' }}>
+                        <div style={{ fontSize: '0.7rem', fontWeight: 800, padding: '0.3rem 0.6rem', backgroundColor: 'var(--bg-card-secondary)', color: 'var(--text-muted)' }}>
                           CITIZEN BEFORE PHOTO
                         </div>
                         <img src={report.photoUrl} alt="Evidence" onError={handleImageError} style={{ width: '100%', height: '140px', objectFit: 'cover' }} />
@@ -396,11 +396,11 @@ export const MyInspectionRoutesPage: React.FC = () => {
                   </div>
 
                   {/* Actions for current stop */}
-                  <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', paddingTop: '1rem', borderTop: '1px solid #e2e8f0' }}>
+                  <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', paddingTop: '1rem', borderTop: '1px solid var(--border-subtle)' }}>
                     <button
                       onClick={() => setShowSkipModal(true)}
                       className="btn btn-outline"
-                      style={{ borderColor: '#fca5a5', color: '#991b1b', fontSize: '0.85rem', fontWeight: 700, gap: '0.3rem' }}
+                      style={{ borderColor: '#fca5a5', color: 'var(--color-red)', fontSize: '0.85rem', fontWeight: 700, gap: '0.3rem' }}
                     >
                       <SkipForward size={16} /> SKIP STOP
                     </button>
@@ -434,16 +434,16 @@ export const MyInspectionRoutesPage: React.FC = () => {
             padding: '1rem',
           }}
         >
-          <div className="card" style={{ width: '100%', maxWidth: '520px', padding: '1.5rem', borderRadius: '16px', backgroundColor: '#ffffff' }}>
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 900, color: '#0f172a', marginBottom: '0.5rem' }}>
+          <div className="card" style={{ width: '100%', maxWidth: '520px', padding: '1.5rem', borderRadius: '16px', backgroundColor: 'var(--bg-card)' }}>
+            <h3 style={{ fontSize: '1.15rem', fontWeight: 900, color: 'var(--text-main)', marginBottom: '0.5rem' }}>
               Field Inspection Verdict — Stop {currentStop.sequence}
             </h3>
-            <p style={{ fontSize: '0.82rem', color: '#64748b', marginBottom: '1.25rem' }}>
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
               Record your official ground inspection finding for case <strong>{report?.reportCode}</strong>.
             </p>
 
             <div style={{ marginBottom: '1rem' }}>
-              <label style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.4rem' }}>
+              <label style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', display: 'block', marginBottom: '0.4rem' }}>
                 INSPECTION VERDICT
               </label>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -461,7 +461,7 @@ export const MyInspectionRoutesPage: React.FC = () => {
                       gap: '0.5rem',
                       padding: '0.6rem',
                       borderRadius: '8px',
-                      border: verdict === v.id ? '2px solid #2563eb' : '1px solid #e2e8f0',
+                      border: verdict === v.id ? '2px solid #2563eb' : '1px solid var(--border-subtle)',
                       backgroundColor: verdict === v.id ? '#eff6ff' : '#ffffff',
                       fontSize: '0.85rem',
                       fontWeight: 700,
@@ -482,7 +482,7 @@ export const MyInspectionRoutesPage: React.FC = () => {
             </div>
 
             <div style={{ marginBottom: '1rem' }}>
-              <label style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.3rem' }}>
+              <label style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', display: 'block', marginBottom: '0.3rem' }}>
                 INSPECTOR FIELD NOTES
               </label>
               <textarea
@@ -490,12 +490,12 @@ export const MyInspectionRoutesPage: React.FC = () => {
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="Enter physical verification observations..."
-                style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+                style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', fontSize: '0.85rem' }}
               />
             </div>
 
             <div style={{ marginBottom: '1.25rem' }}>
-              <label style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.3rem' }}>
+              <label style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', display: 'block', marginBottom: '0.3rem' }}>
                 AFTER EVIDENCE PHOTO URL (OPTIONAL FOR RESOLUTION PROOF)
               </label>
               <input
@@ -503,7 +503,7 @@ export const MyInspectionRoutesPage: React.FC = () => {
                 value={afterPhotoUrl}
                 onChange={(e) => setAfterPhotoUrl(e.target.value)}
                 placeholder="e.g. /uploads/demo_pothole_repaired.jpg"
-                style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}
+                style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', fontSize: '0.82rem' }}
               />
             </div>
 
@@ -542,22 +542,22 @@ export const MyInspectionRoutesPage: React.FC = () => {
             padding: '1rem',
           }}
         >
-          <div className="card" style={{ width: '100%', maxWidth: '440px', padding: '1.5rem', borderRadius: '16px', backgroundColor: '#ffffff' }}>
-            <h3 style={{ fontSize: '1.1rem', fontWeight: 900, color: '#0f172a', marginBottom: '0.5rem' }}>
+          <div className="card" style={{ width: '100%', maxWidth: '440px', padding: '1.5rem', borderRadius: '16px', backgroundColor: 'var(--bg-card)' }}>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 900, color: 'var(--text-main)', marginBottom: '0.5rem' }}>
               Skip Stop {currentStop?.sequence}
             </h3>
-            <p style={{ fontSize: '0.82rem', color: '#64748b', marginBottom: '1.25rem' }}>
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
               Please select a valid operational reason for skipping this case stop.
             </p>
 
             <div style={{ marginBottom: '1rem' }}>
-              <label style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.3rem' }}>
+              <label style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', display: 'block', marginBottom: '0.3rem' }}>
                 SKIP REASON (REQUIRED)
               </label>
               <select
                 value={skipReason}
                 onChange={(e) => setSkipReason(e.target.value)}
-                style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+                style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', fontSize: '0.85rem' }}
               >
                 <option value="ACCESS_ISSUE">Road Block / Restricted Access</option>
                 <option value="INSUFFICIENT_TIME">Time Limit / Shift End</option>
@@ -567,7 +567,7 @@ export const MyInspectionRoutesPage: React.FC = () => {
             </div>
 
             <div style={{ marginBottom: '1.25rem' }}>
-              <label style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.3rem' }}>
+              <label style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', display: 'block', marginBottom: '0.3rem' }}>
                 ADDITIONAL NOTES
               </label>
               <input
@@ -575,7 +575,7 @@ export const MyInspectionRoutesPage: React.FC = () => {
                 value={skipNotes}
                 onChange={(e) => setSkipNotes(e.target.value)}
                 placeholder="Optional detail..."
-                style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}
+                style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', fontSize: '0.82rem' }}
               />
             </div>
 

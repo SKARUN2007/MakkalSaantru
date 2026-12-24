@@ -1,0 +1,18 @@
+services:
+  makkalsaantru:
+    build: .
+    container_name: makkalsaantru-app
+    ports:
+      - "5005:5005"
+    environment:
+      - NODE_ENV=production
+      - PORT=5005
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-production}
+      - DATABASE_URL=${DATABASE_URL:-file:./prisma/dev.db}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    volumes:
+      - makkalsaantru_uploads:/app/server/uploads
+    restart: unless-stopped
+
+volumes:
+  makkalsaantru_uploads:

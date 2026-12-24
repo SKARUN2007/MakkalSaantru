@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { AlertTriangle, ShieldCheck, ChevronRight, Info, Edit3, CheckCircle2 } from 'lucide-react';
+import { AlertTriangle, ShieldCheck, ChevronRight, Info, Edit3, CheckCircle2, X } from 'lucide-react';
 
 interface PriorityCardProps {
-  priorityScore: number; // 0 - 100
+  priorityScore: number;
   priorityLevel: 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT_REVIEW' | string;
   reasons?: string[] | string;
-  evidenceConfidence?: number; // 0 - 100 or 0.0 - 1.0
+  evidenceConfidence?: number;
   isManualOverride?: boolean;
   overrideReason?: string;
   onOpenOverrideModal?: () => void;
@@ -24,166 +24,144 @@ export const PriorityCard: React.FC<PriorityCardProps> = ({
 }) => {
   const [showBreakdownModal, setShowBreakdownModal] = useState(false);
 
-  // Parse reasons
   let parsedReasons: string[] = [];
   if (Array.isArray(reasons)) {
     parsedReasons = reasons;
   } else if (typeof reasons === 'string') {
     try {
       parsedReasons = JSON.parse(reasons);
-    } catch (e) {
+    } catch {
       parsedReasons = [reasons];
     }
   }
 
   if (parsedReasons.length === 0) {
     parsedReasons = [
-      '+ Independent citizen report registered',
-      '+ Location & category validated',
-      '+ Operational response queue prioritized',
+      'Independent citizen report registered',
+      'Location & category validated',
+      'Operational response queue prioritized',
     ];
   }
 
-  // Level Badge Styling
   let levelLabel = 'LOW';
-  let badgeBg = '#f1f5f9';
-  let badgeColor = '#475569';
-  let borderStyle = '1px solid #cbd5e1';
+  let accentColor = '#0B7A4B';
+  let badgeClass = 'badge badge-consistent';
 
   if (priorityLevel === 'URGENT_REVIEW' || priorityScore >= 80) {
     levelLabel = 'URGENT REVIEW';
-    badgeBg = '#fef2f2';
-    badgeColor = '#dc2626';
-    borderStyle = '2px solid #fca5a5';
+    accentColor = '#DC2626';
+    badgeClass = 'badge badge-mismatch';
   } else if (priorityLevel === 'HIGH' || priorityScore >= 55) {
     levelLabel = 'HIGH';
-    badgeBg = '#fff7ed';
-    badgeColor = '#c2410c';
-    borderStyle = '1.5px solid #ffbb7c';
+    accentColor = '#D97706';
+    badgeClass = 'badge badge-review';
   } else if (priorityLevel === 'MEDIUM' || priorityScore >= 30) {
     levelLabel = 'MEDIUM';
-    badgeBg = '#fefce8';
-    badgeColor = '#a16207';
-    borderStyle = '1px solid #fef08a';
+    accentColor = '#0F3D8A';
+    badgeClass = 'badge badge-review';
   }
 
   const confidencePct = evidenceConfidence <= 1 ? Math.round(evidenceConfidence * 100) : Math.round(evidenceConfidence);
 
   return (
-    <div className="card" style={{ padding: '1.25rem', borderRadius: '16px', border: borderStyle, backgroundColor: '#ffffff', boxShadow: '0 4px 18px rgba(0,0,0,0.05)', marginBottom: '1.25rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
+    <div className="civic-card" style={{ marginBottom: '1.25rem', borderLeft: `3px solid ${accentColor}` }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem', gap: '0.5rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-          <AlertTriangle size={18} style={{ color: badgeColor }} />
-          <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#334155', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-            ACTION PRIORITY SCORE
+          <AlertTriangle size={16} color={accentColor} />
+          <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            Action Priority Score
           </span>
         </div>
-        <span style={{ backgroundColor: badgeBg, color: badgeColor, padding: '0.3rem 0.75rem', borderRadius: '8px', fontWeight: 900, fontSize: '0.82rem', letterSpacing: '0.04em' }}>
-          {levelLabel}
-        </span>
+        <span className={badgeClass}>{levelLabel}</span>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem', marginBottom: '0.75rem' }}>
-        <span style={{ fontSize: '2.4rem', fontWeight: 900, color: '#0f172a', lineHeight: 1 }}>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem', marginBottom: '0.55rem' }}>
+        <span className="font-display" style={{ fontSize: '2.25rem', fontWeight: 700, lineHeight: 1 }}>
           {Math.round(priorityScore)}
         </span>
-        <span style={{ fontSize: '1.1rem', fontWeight: 700, color: '#94a3b8' }}>
-          / 100
-        </span>
+        <span className="font-mono" style={{ fontSize: '0.95rem', color: 'var(--text-subtle)' }}>/ 100</span>
+      </div>
+
+      <div style={{ height: '6px', borderRadius: '999px', background: 'var(--bg-card-secondary)', overflow: 'hidden', marginBottom: '0.95rem' }}>
+        <div style={{ width: `${Math.min(100, Math.round(priorityScore))}%`, height: '100%', background: accentColor, borderRadius: '999px' }} />
       </div>
 
       {isManualOverride && (
-        <div style={{ backgroundColor: '#fefce8', border: '1px solid #fef08a', color: '#854d0e', padding: '0.4rem 0.65rem', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 700, marginBottom: '0.75rem' }}>
-          ✏️ Manual Priority Override Active: {overrideReason || 'Adjusted by Authority'}
+        <div style={{ background: 'var(--color-amber-light)', border: '1px solid var(--color-amber-border)', color: 'var(--color-amber)', padding: '0.45rem 0.7rem', borderRadius: '8px', fontSize: '0.78rem', fontWeight: 600, marginBottom: '0.8rem' }}>
+          Manual Override Active: {overrideReason || 'Adjusted by Inspector'}
         </div>
       )}
 
-      {/* Primary Reasons List */}
       <div style={{ marginBottom: '1rem' }}>
-        <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#475569', marginBottom: '0.35rem' }}>
-          Why?
-        </div>
-        <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.82rem', color: '#334155', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+        <ul style={{ paddingLeft: '1.1rem', fontSize: '0.83rem', color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
           {parsedReasons.slice(0, 4).map((r, i) => (
-            <li key={i} style={{ fontWeight: 600 }}>{r}</li>
+            <li key={i}>{r}</li>
           ))}
         </ul>
       </div>
 
-      {/* Footer & Separate Evidence Confidence */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid #f1f5f9', paddingTop: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', padding: '0.25rem 0.6rem', borderRadius: '6px', color: '#166534', fontSize: '0.75rem', fontWeight: 700 }}>
-          <ShieldCheck size={14} /> Evidence Confidence: {confidencePct}%
-        </div>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid var(--border-subtle)', paddingTop: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+        <span className="badge badge-consistent">
+          <ShieldCheck size={13} /> Confidence: {confidencePct}%
+        </span>
 
-        <div style={{ display: 'flex', gap: '0.5rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
           {showOverrideButton && onOpenOverrideModal && (
-            <button
-              type="button"
-              onClick={onOpenOverrideModal}
-              className="btn btn-outline btn-sm"
-              style={{ fontSize: '0.78rem', padding: '0.3rem 0.65rem', fontWeight: 700, borderRadius: '8px' }}
-            >
-              <Edit3 size={14} /> Override
+            <button type="button" onClick={onOpenOverrideModal} className="btn-outline" style={{ fontSize: '0.76rem', padding: '0.32rem 0.65rem' }}>
+              <Edit3 size={13} /> Override
             </button>
           )}
 
           <button
             type="button"
             onClick={() => setShowBreakdownModal(true)}
-            style={{ background: 'none', border: 'none', color: '#2563eb', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.2rem', padding: 0 }}
+            style={{ color: 'var(--brand-primary)', fontSize: '0.78rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}
           >
-            VIEW PRIORITY BREAKDOWN <ChevronRight size={14} />
+            Breakdown <ChevronRight size={14} />
           </button>
         </div>
       </div>
 
-      {/* Breakdown Modal */}
       {showBreakdownModal && (
-        <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.6)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, padding: '1rem' }}>
-          <div style={{ backgroundColor: '#ffffff', width: '100%', maxWidth: '520px', borderRadius: '20px', padding: '1.75rem', boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
+        <div
+          onClick={() => setShowBreakdownModal(false)}
+          style={{ position: 'fixed', inset: 0, background: 'rgba(6, 10, 20, 0.65)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, padding: '1rem' }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{ background: 'var(--bg-elevated)', color: 'var(--text-main)', width: '100%', maxWidth: '500px', borderRadius: '18px', padding: '1.65rem', border: '1px solid var(--border-strong)', boxShadow: 'var(--shadow-lg)' }}
+          >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#0f172a', margin: 0, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <Info size={20} style={{ color: '#2563eb' }} /> Priority Calculation Breakdown
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                <Info size={18} style={{ color: 'var(--brand-primary)' }} /> Priority Breakdown
               </h3>
-              <button onClick={() => setShowBreakdownModal(false)} style={{ background: 'none', border: 'none', fontSize: '1.4rem', fontWeight: 800, cursor: 'pointer', color: '#64748b' }}>
-                ×
+              <button type="button" onClick={() => setShowBreakdownModal(false)} style={{ color: 'var(--text-subtle)' }}>
+                <X size={18} />
               </button>
             </div>
 
-            <div style={{ backgroundColor: '#f8fafc', padding: '1rem', borderRadius: '12px', marginBottom: '1.25rem', border: '1px solid #e2e8f0' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#475569' }}>Calculated Priority Score</span>
-                <span style={{ fontSize: '1.2rem', fontWeight: 900, color: badgeColor }}>{Math.round(priorityScore)} / 100 ({levelLabel})</span>
+            <div style={{ background: 'var(--bg-subtle)', padding: '0.9rem 1rem', borderRadius: '12px', marginBottom: '1.15rem', border: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem' }}>
+                <span style={{ color: 'var(--text-muted)' }}>Priority Score</span>
+                <strong className="font-mono" style={{ color: accentColor }}>{Math.round(priorityScore)}/100 ({levelLabel})</strong>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#475569' }}>Evidence Quality & Integrity Confidence</span>
-                <span style={{ fontSize: '0.9rem', fontWeight: 800, color: '#166534' }}>{confidencePct}%</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem' }}>
+                <span style={{ color: 'var(--text-muted)' }}>Evidence Confidence</span>
+                <strong className="font-mono" style={{ color: 'var(--color-green)' }}>{confidencePct}%</strong>
               </div>
             </div>
 
-            <h4 style={{ fontSize: '0.9rem', fontWeight: 800, color: '#1e293b', marginBottom: '0.5rem' }}>
-              Evaluated Priority Signals:
-            </h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1.5rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginBottom: '1.25rem' }}>
               {parsedReasons.map((reason, idx) => (
-                <div key={idx} style={{ backgroundColor: '#ffffff', border: '1px solid #cbd5e1', padding: '0.65rem 0.85rem', borderRadius: '8px', fontSize: '0.85rem', color: '#1e293b', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <CheckCircle2 size={16} style={{ color: '#2563eb', flexShrink: 0 }} />
+                <div key={idx} style={{ background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', padding: '0.6rem 0.8rem', borderRadius: '8px', fontSize: '0.84rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <CheckCircle2 size={15} style={{ color: 'var(--brand-primary)', flexShrink: 0 }} />
                   <span>{reason}</span>
                 </div>
               ))}
             </div>
 
-            <div style={{ fontSize: '0.78rem', color: '#64748b', fontStyle: 'italic', marginBottom: '1.25rem', borderTop: '1px solid #f1f5f9', paddingTop: '0.75rem' }}>
-              Note: Priority score is calculated deterministically to order civic response queues. It does not measure or imply criminal liability.
-            </div>
-
-            <button
-              onClick={() => setShowBreakdownModal(false)}
-              className="btn btn-primary"
-              style={{ width: '100%', padding: '0.75rem', borderRadius: '10px', fontWeight: 800 }}
-            >
-              Close Breakdown
+            <button type="button" onClick={() => setShowBreakdownModal(false)} className="btn-primary w-100">
+              Close
             </button>
           </div>
         </div>

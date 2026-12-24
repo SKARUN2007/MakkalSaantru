@@ -145,14 +145,14 @@ export const ContractorProgressUploadPage: React.FC = () => {
 
   if (successData) {
     return (
-      <div style={{ backgroundColor: '#f8fafc', minHeight: '100vh', padding: '3rem 1rem' }}>
+      <div style={{ backgroundColor: 'var(--bg-surface)', minHeight: '100vh', padding: '3rem 1rem' }}>
         <div
           style={{
             maxWidth: '600px',
             margin: '0 auto',
-            backgroundColor: '#ffffff',
+            backgroundColor: 'var(--bg-card)',
             borderRadius: '16px',
-            border: '1px solid #e2e8f0',
+            border: '1px solid var(--border-subtle)',
             boxShadow: '0 10px 30px rgba(0, 43, 73, 0.12)',
             padding: '2.5rem',
             textAlign: 'center',
@@ -166,7 +166,7 @@ export const ContractorProgressUploadPage: React.FC = () => {
               width: '64px',
               height: '64px',
               borderRadius: '50%',
-              backgroundColor: '#f0fdf4',
+              backgroundColor: 'var(--color-green-light)',
               border: '2px solid #bbf7d0',
               display: 'flex',
               alignItems: 'center',
@@ -178,11 +178,11 @@ export const ContractorProgressUploadPage: React.FC = () => {
             <CheckCircle2 size={36} />
           </div>
 
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>
             Progress Evidence Submitted
           </h2>
-          <p style={{ fontSize: '0.9rem', color: '#64748b', margin: 0 }}>
-            Your progress evidence has been registered on the server with a cryptographic SHA-256 integrity hash.
+          <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', margin: 0 }}>
+            Your progress evidence has been registered on the server with a tamper-proof authenticity seal.
           </p>
 
           <div
@@ -203,7 +203,7 @@ export const ContractorProgressUploadPage: React.FC = () => {
               <span style={{ color: '#fbbf24', fontWeight: 700 }}>AWAITING_VERIFICATION</span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#94a3b8' }}>
-              <span>SHA-256 Fingerprint:</span>
+              <span>Verification Seal:</span>
               <span style={{ color: '#34d399', wordBreak: 'break-all' }}>{successData.submission?.fingerprint}</span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#94a3b8' }}>
@@ -214,12 +214,12 @@ export const ContractorProgressUploadPage: React.FC = () => {
 
           <div
             style={{
-              backgroundColor: '#eff6ff',
-              border: '1px solid #bfdbfe',
+              backgroundColor: 'var(--brand-primary-soft)',
+              border: '1px solid var(--border-strong)',
               borderRadius: '10px',
               padding: '12px 14px',
               fontSize: '0.825rem',
-              color: '#1e3a8a',
+              color: 'var(--brand-primary)',
               textAlign: 'left',
             }}
           >
@@ -249,7 +249,7 @@ export const ContractorProgressUploadPage: React.FC = () => {
   }
 
   return (
-    <div style={{ backgroundColor: '#f8fafc', minHeight: '100vh', padding: '2rem 0' }}>
+    <div style={{ backgroundColor: 'var(--bg-surface)', minHeight: '100vh', padding: '2rem 0' }}>
       <div className="container" style={{ maxWidth: '800px', margin: '0 auto', padding: '0 1rem' }}>
         
         {/* Back Link */}
@@ -260,7 +260,7 @@ export const ContractorProgressUploadPage: React.FC = () => {
             alignItems: 'center',
             gap: '6px',
             fontSize: '0.875rem',
-            color: '#64748b',
+            color: 'var(--text-muted)',
             textDecoration: 'none',
             marginBottom: '1rem',
             fontWeight: 600,
@@ -294,9 +294,9 @@ export const ContractorProgressUploadPage: React.FC = () => {
         {error && (
           <div
             style={{
-              backgroundColor: '#fef2f2',
-              border: '1px solid #fecaca',
-              color: '#991b1b',
+              backgroundColor: 'var(--color-red-light)',
+              border: '1px solid var(--color-red-border)',
+              color: 'var(--color-red)',
               borderRadius: '12px',
               padding: '1rem',
               marginBottom: '1.5rem',
@@ -315,9 +315,9 @@ export const ContractorProgressUploadPage: React.FC = () => {
         <form
           onSubmit={handleSubmit}
           style={{
-            backgroundColor: '#ffffff',
+            backgroundColor: 'var(--bg-card)',
             borderRadius: '16px',
-            border: '1px solid #e2e8f0',
+            border: '1px solid var(--border-subtle)',
             boxShadow: '0 4px 20px rgba(0, 43, 73, 0.08)',
             padding: '2rem',
             display: 'flex',
@@ -327,7 +327,7 @@ export const ContractorProgressUploadPage: React.FC = () => {
         >
           {/* Select Work Stage */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label style={{ fontSize: '0.875rem', fontWeight: 700, color: '#0f172a' }}>
+            <label style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--text-main)' }}>
               Select Work Stage *
             </label>
             <select
@@ -337,10 +337,10 @@ export const ContractorProgressUploadPage: React.FC = () => {
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '8px',
-                border: '1px solid #cbd5e1',
+                border: '1px solid var(--border-subtle)',
                 fontSize: '0.9rem',
-                backgroundColor: '#ffffff',
-                color: '#0f172a',
+                backgroundColor: 'var(--bg-card)',
+                color: 'var(--text-main)',
               }}
             >
               {stages.map((st) => (
@@ -353,7 +353,7 @@ export const ContractorProgressUploadPage: React.FC = () => {
 
           {/* Title */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label style={{ fontSize: '0.875rem', fontWeight: 700, color: '#0f172a' }}>
+            <label style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--text-main)' }}>
               Progress Update Title *
             </label>
             <input
@@ -365,16 +365,16 @@ export const ContractorProgressUploadPage: React.FC = () => {
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '8px',
-                border: '1px solid #cbd5e1',
+                border: '1px solid var(--border-subtle)',
                 fontSize: '0.9rem',
-                color: '#0f172a',
+                color: 'var(--text-main)',
               }}
             />
           </div>
 
           {/* Specific Work Claim */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label style={{ fontSize: '0.875rem', fontWeight: 700, color: '#0f172a' }}>
+            <label style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--text-main)' }}>
               Specific Work Claim *
             </label>
             <textarea
@@ -386,9 +386,9 @@ export const ContractorProgressUploadPage: React.FC = () => {
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '8px',
-                border: '1px solid #cbd5e1',
+                border: '1px solid var(--border-subtle)',
                 fontSize: '0.9rem',
-                color: '#0f172a',
+                color: 'var(--text-main)',
                 fontFamily: 'inherit',
               }}
             />
@@ -396,7 +396,7 @@ export const ContractorProgressUploadPage: React.FC = () => {
 
           {/* Additional Remarks */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label style={{ fontSize: '0.875rem', fontWeight: 600, color: '#475569' }}>
+            <label style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--text-muted)' }}>
               Additional Inspection Notes / Equipment Details (Optional)
             </label>
             <textarea
@@ -408,9 +408,9 @@ export const ContractorProgressUploadPage: React.FC = () => {
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '8px',
-                border: '1px solid #cbd5e1',
+                border: '1px solid var(--border-subtle)',
                 fontSize: '0.9rem',
-                color: '#0f172a',
+                color: 'var(--text-main)',
                 fontFamily: 'inherit',
               }}
             />
@@ -418,7 +418,7 @@ export const ContractorProgressUploadPage: React.FC = () => {
 
           {/* Photo Evidence Upload Box */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <label style={{ fontSize: '0.875rem', fontWeight: 700, color: '#0f172a' }}>
+            <label style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--text-main)' }}>
               Ground Progress Photo Evidence *
             </label>
 
@@ -437,7 +437,7 @@ export const ContractorProgressUploadPage: React.FC = () => {
                 borderRadius: '12px',
                 padding: '1.75rem',
                 textAlign: 'center',
-                backgroundColor: '#f8fafc',
+                backgroundColor: 'var(--bg-surface)',
                 cursor: 'pointer',
                 transition: 'all 0.2s',
               }}
@@ -447,7 +447,7 @@ export const ContractorProgressUploadPage: React.FC = () => {
                   <img
                     src={photoPreview}
                     alt="Preview"
-                    style={{ maxHeight: '200px', borderRadius: '8px', border: '1px solid #cbd5e1', objectFit: 'cover' }}
+                    style={{ maxHeight: '200px', borderRadius: '8px', border: '1px solid var(--border-subtle)', objectFit: 'cover' }}
                   />
                   <span style={{ fontSize: '0.8rem', color: '#16a34a', fontWeight: 700 }}>
                     ✓ Image Attached ({photoFile?.name}). Click to change.
@@ -456,10 +456,10 @@ export const ContractorProgressUploadPage: React.FC = () => {
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
                   <Camera size={36} style={{ color: '#d97706' }} />
-                  <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#0f172a' }}>
+                  <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-main)' }}>
                     Click to select progress photo
                   </div>
-                  <div style={{ fontSize: '0.775rem', color: '#64748b' }}>
+                  <div style={{ fontSize: '0.775rem', color: 'var(--text-muted)' }}>
                     High resolution JPEG/PNG containing timestamp & clear site view.
                   </div>
                 </div>
@@ -470,8 +470,8 @@ export const ContractorProgressUploadPage: React.FC = () => {
           {/* GPS Location Capture */}
           <div
             style={{
-              backgroundColor: '#f8fafc',
-              border: '1px solid #cbd5e1',
+              backgroundColor: 'var(--bg-surface)',
+              border: '1px solid var(--border-subtle)',
               borderRadius: '10px',
               padding: '1rem',
               display: 'flex',
@@ -482,10 +482,10 @@ export const ContractorProgressUploadPage: React.FC = () => {
             }}
           >
             <div>
-              <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <MapPin size={16} style={{ color: '#002B49' }} /> Geo-Tagging Coordinates
               </div>
-              <div style={{ fontSize: '0.775rem', color: '#64748b', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.775rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                 {latitude !== null && longitude !== null
                   ? `Lat: ${latitude.toFixed(4)}, Long: ${longitude.toFixed(4)}`
                   : 'Capture device GPS location to verify ground distance.'}

@@ -85,11 +85,11 @@ export const MyCivicReportsPage: React.FC = () => {
       {/* Header Bar */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h1 style={{ fontSize: '1.6rem', fontWeight: 900, color: '#0f172a', margin: 0, display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+          <h1 style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--text-main)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
             <FileText style={{ color: '#2563eb' }} size={28} />
             {isTA ? 'என் குடிமைப் புகார்கள்' : 'My Civic Reports'}
           </h1>
-          <p style={{ color: '#64748b', fontSize: '0.88rem', margin: '0.2rem 0 0 0' }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', margin: '0.2rem 0 0 0' }}>
             {isTA ? 'நீங்கள் பதிவு செய்த குடிமைப் புகார்கள் மற்றும் துறை ஒதுக்கீடுகள்' : 'Track your submitted civic issues, generated complaints, and authority routing.'}
           </p>
         </div>
@@ -130,8 +130,8 @@ export const MyCivicReportsPage: React.FC = () => {
               <div
                 key={item.localId}
                 style={{
-                  backgroundColor: '#ffffff',
-                  border: item.syncStatus === 'SYNC_FAILED' ? '1px solid #fca5a5' : '1px solid #fde68a',
+                  backgroundColor: 'var(--bg-card)',
+                  border: item.syncStatus === 'SYNC_FAILED' ? '1px solid var(--color-red-border)' : '1px solid var(--color-amber-border)',
                   borderRadius: '10px',
                   padding: '0.9rem 1rem',
                   boxShadow: '0 2px 6px rgba(0,0,0,0.03)',
@@ -142,7 +142,7 @@ export const MyCivicReportsPage: React.FC = () => {
                     <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#b45309', textTransform: 'uppercase', fontFamily: 'monospace' }}>
                       LOCAL ID: {item.localId}
                     </span>
-                    <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#1e293b', margin: '0.1rem 0' }}>
+                    <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-main)', margin: '0.1rem 0' }}>
                       {item.category || 'CIVIC'} • {item.issueType || 'ISSUE REPORT'}
                     </h4>
                   </div>
@@ -161,12 +161,12 @@ export const MyCivicReportsPage: React.FC = () => {
                 </div>
 
                 {item.description && (
-                  <p style={{ fontSize: '0.84rem', color: '#475569', margin: '0.25rem 0 0.5rem 0', lineClamp: 2 }}>
+                  <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', margin: '0.25rem 0 0.5rem 0', lineClamp: 2 }}>
                     {item.description}
                   </p>
                 )}
 
-                <div style={{ fontSize: '0.78rem', color: '#64748b', display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
                   {item.locationText && (
                     <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                       <MapPin size={13} style={{ color: '#0284c7' }} /> {item.locationText}
@@ -180,7 +180,7 @@ export const MyCivicReportsPage: React.FC = () => {
                 </div>
 
                 {item.syncError && (
-                  <div style={{ fontSize: '0.78rem', color: '#dc2626', backgroundColor: '#fef2f2', padding: '0.4rem 0.6rem', borderRadius: '6px', marginBottom: '0.5rem' }}>
+                  <div style={{ fontSize: '0.78rem', color: '#dc2626', backgroundColor: 'var(--color-red-light)', padding: '0.4rem 0.6rem', borderRadius: '6px', marginBottom: '0.5rem' }}>
                     <AlertCircle size={13} style={{ display: 'inline', marginRight: '0.3rem' }} />
                     {item.syncError}
                   </div>
@@ -190,9 +190,9 @@ export const MyCivicReportsPage: React.FC = () => {
                   <button
                     onClick={() => handleDeleteOfflineItem(item.localId)}
                     style={{
-                      border: '1px solid #cbd5e1',
-                      backgroundColor: '#f8fafc',
-                      color: '#64748b',
+                      border: '1px solid var(--border-subtle)',
+                      backgroundColor: 'var(--bg-surface)',
+                      color: 'var(--text-muted)',
                       borderRadius: '6px',
                       padding: '0.3rem 0.7rem',
                       fontSize: '0.78rem',
@@ -214,16 +214,16 @@ export const MyCivicReportsPage: React.FC = () => {
 
       {/* Report List */}
       {loading ? (
-        <div style={{ textAlign: 'center', padding: '3rem 0', color: '#64748b' }}>
+        <div style={{ textAlign: 'center', padding: '3rem 0', color: 'var(--text-muted)' }}>
           Loading civic reports...
         </div>
       ) : reports.length === 0 && offlinePending.length === 0 ? (
         <div className="card" style={{ padding: '3rem 1.5rem', textAlign: 'center', borderRadius: '16px', border: '1px dashed #cbd5e1' }}>
           <FileText size={48} style={{ color: '#94a3b8', margin: '0 auto 1rem auto' }} />
-          <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#334155' }}>
+          <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-secondary)' }}>
             {isTA ? 'இன்னும் புகார்கள் எதுவும் இல்லை' : 'No Civic Reports Found'}
           </h3>
-          <p style={{ color: '#64748b', fontSize: '0.88rem', marginBottom: '1.5rem' }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginBottom: '1.5rem' }}>
             {isTA ? 'சாலைக் குழி, குடிநீர் கசிவு அல்லது குப்பை போன்ற பிரச்சினையைக் காண்கிறீர்களா?' : 'Notice a pothole, water leak, or garbage accumulation in your locality?'}
           </p>
           <Link
@@ -240,14 +240,14 @@ export const MyCivicReportsPage: React.FC = () => {
             <div
               key={report.id}
               className="card"
-              style={{ padding: '1.25rem', borderRadius: '14px', border: '1px solid #e2e8f0', boxShadow: '0 4px 12px rgba(0,0,0,0.04)' }}
+              style={{ padding: '1.25rem', borderRadius: '14px', border: '1px solid var(--border-subtle)', boxShadow: '0 4px 12px rgba(0,0,0,0.04)' }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                 <div>
                   <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase' }}>
                     REPORT ID: {report.reportCode}
                   </span>
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', margin: '0.1rem 0' }}>
+                  <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-main)', margin: '0.1rem 0' }}>
                     {report.category} • {report.issueType || 'CIVIC ISSUE'}
                   </h3>
                 </div>
@@ -290,7 +290,7 @@ export const MyCivicReportsPage: React.FC = () => {
                 </span>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.75rem', fontSize: '0.85rem', color: '#475569', marginBottom: '1rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.75rem', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   <MapPin size={16} style={{ color: '#dc2626' }} />
                   <span>{report.locationText || 'Location Specified'}</span>
@@ -300,18 +300,18 @@ export const MyCivicReportsPage: React.FC = () => {
                   <span>{report.authority?.name || 'Local Civic Body'}</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <Clock size={16} style={{ color: '#64748b' }} />
+                  <Clock size={16} style={{ color: 'var(--text-muted)' }} />
                   <span>{new Date(report.createdAt).toLocaleDateString()}</span>
                 </div>
               </div>
 
               {/* Citizen Re-verification Banner & Feedback Buttons */}
               {(report.status === 'AWAITING_REVERIFICATION' || report.status === 'RESOLVED') && (
-                <div style={{ backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '0.85rem', marginBottom: '1rem' }}>
-                  <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#166534', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <div style={{ backgroundColor: 'var(--color-green-light)', border: '1px solid var(--color-green-border)', borderRadius: '8px', padding: '0.85rem', marginBottom: '1rem' }}>
+                  <div style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--color-green)', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                     <ShieldCheck size={16} /> {isTA ? 'அதிகாரி தீர்வு சான்று & மறுஆய்வு பின்னூட்டம்' : 'Authority Resolution Evidence & Citizen Feedback'}
                   </div>
-                  <p style={{ fontSize: '0.78rem', color: '#15803d', margin: '0 0 0.6rem 0' }}>
+                  <p style={{ fontSize: '0.78rem', color: 'var(--color-green)', margin: '0 0 0.6rem 0' }}>
                     {isTA ? 'துறை மேற்கொண்ட சீரமைப்புப் பணியை சரிபார்த்து உங்களின் கருத்துக்களைத் தெரிவியுங்கள்:' : 'Authority has uploaded AFTER resolution evidence. Please verify on ground:'}
                   </p>
 
@@ -327,7 +327,7 @@ export const MyCivicReportsPage: React.FC = () => {
                         });
                         fetchMyReports();
                       }}
-                      style={{ padding: '0.35rem 0.75rem', borderRadius: '6px', backgroundColor: '#15803d', color: '#ffffff', border: 'none', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer' }}
+                      style={{ padding: '0.35rem 0.75rem', borderRadius: '6px', backgroundColor: '#059669', color: '#ffffff', border: 'none', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer' }}
                     >
                       ✓ {isTA ? 'பிரச்சினை தீர்க்கப்பட்டுவிட்டது' : 'Appears Resolved (Confirm)'}
                     </button>

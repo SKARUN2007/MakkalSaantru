@@ -94,7 +94,7 @@ export const ProjectIntelligencePage: React.FC = () => {
             recommendation: 'Priority high-risk site visit recommended for PWD inspection team.',
             signals: {
               locationSignal: 'GPS Verified Within Bounds',
-              integritySignal: 'SHA-256 Validated',
+              integritySignal: 'Authenticity Verified',
               duplicateSignal: 'Zero Exact Duplicate Spikes',
               citizenProgressSignal: 'Ground Progress Discrepancy Detected',
               corroborationSignal: 'Multi-Citizen Corroborated',
@@ -296,7 +296,7 @@ export const ProjectIntelligencePage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="container" style={{ padding: '4rem 0', textAlign: 'center', color: '#64748b' }}>
+      <div className="container" style={{ padding: '4rem 0', textAlign: 'center', color: 'var(--text-muted)' }}>
         Loading project intelligence analysis...
       </div>
     );
@@ -325,28 +325,28 @@ export const ProjectIntelligencePage: React.FC = () => {
 
         {/* PROJECT INFORMATION HEADER */}
         <div className="card" style={{ marginBottom: '2rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '1rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '1rem' }}>
             <div>
-              <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', textTransform: 'uppercase', backgroundColor: '#eff6ff', padding: '0.2rem 0.6rem', borderRadius: '4px' }}>
+              <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', textTransform: 'uppercase', backgroundColor: 'var(--brand-primary-soft)', padding: '0.2rem 0.6rem', borderRadius: '4px' }}>
                 {project.category} • Code: {project.verificationCode || project.id}
               </span>
-              <h1 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#0f172a', marginTop: '0.3rem' }}>
+              <h1 style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '0.3rem' }}>
                 {project.title}
               </h1>
-              <p style={{ fontSize: '0.85rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '0.35rem', marginTop: '0.25rem' }}>
+              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.35rem', marginTop: '0.25rem' }}>
                 <MapPin size={16} style={{ color: '#2563eb' }} /> {project.location}
               </p>
             </div>
 
             <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: '0.8rem', color: '#64748b' }}>Project Budget</div>
-              <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>₹{project.budget?.toLocaleString('en-IN')}</div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Project Budget</div>
+              <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)' }}>₹{project.budget?.toLocaleString('en-IN')}</div>
             </div>
           </div>
 
           {/* MILESTONE TIMELINE TRACKER */}
-          <div style={{ backgroundColor: '#f8fafc', padding: '1rem', borderRadius: '8px', border: '1px solid #e2e8f0', marginBottom: '1rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', fontWeight: 700, color: '#475569', marginBottom: '0.5rem' }}>
+          <div style={{ backgroundColor: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', marginBottom: '1rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
               <span>Official Reported Progress: <strong>{project.reportedProgress}%</strong></span>
               <span>Target Milestone: <strong>{project.reportedProgress <= 25 ? 25 : project.reportedProgress <= 50 ? 50 : project.reportedProgress <= 75 ? 75 : 100}%</strong></span>
             </div>
@@ -376,16 +376,16 @@ export const ProjectIntelligencePage: React.FC = () => {
         </div>
 
         {/* RESOURCE INTELLIGENCE & EARLY INTERVENTION PANEL */}
-        <div style={{ backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '10px', padding: '1.25rem', marginBottom: '2rem' }}>
+        <div style={{ backgroundColor: 'var(--color-green-light)', border: '1px solid var(--color-green-border)', borderRadius: '10px', padding: '1.25rem', marginBottom: '2rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
-            <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#166534', margin: 0 }}>
+            <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--color-green)', margin: 0 }}>
               RESOURCE INTELLIGENCE & EARLY INTERVENTION INDICATOR
             </h3>
-            <span style={{ fontSize: '0.78rem', fontWeight: 800, backgroundColor: '#15803d', color: '#ffffff', padding: '0.2rem 0.6rem', borderRadius: '9999px' }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 800, backgroundColor: '#059669', color: '#ffffff', padding: '0.2rem 0.6rem', borderRadius: '9999px' }}>
               DETECTION STAGE: {resourceIntel?.earlyInterventionStage}
             </span>
           </div>
-          <p style={{ fontSize: '0.88rem', color: '#166534', lineHeight: 1.4, margin: 0 }}>
+          <p style={{ fontSize: '0.88rem', color: 'var(--color-green)', lineHeight: 1.4, margin: 0 }}>
             {resourceIntel?.message}
           </p>
         </div>
@@ -393,7 +393,7 @@ export const ProjectIntelligencePage: React.FC = () => {
         {/* RESOURCE INTELLIGENCE VISUAL CARD */}
         <div className="card" style={{ marginBottom: '2rem', borderTop: '4px solid #2563eb' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.5rem', margin: 0 }}>
+            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.5rem', margin: 0 }}>
               <Sparkles size={20} className="text-blue-600" /> RESOURCE INTELLIGENCE & EARLY INTERVENTION
             </h3>
             <span className="badge badge-consistent" style={{ fontSize: '0.78rem' }}>
@@ -401,7 +401,7 @@ export const ProjectIntelligencePage: React.FC = () => {
             </span>
           </div>
 
-          <p style={{ color: '#475569', fontSize: '0.9rem', marginBottom: '1.25rem' }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.25rem' }}>
             <em>"Detect potential issues while resources are still being used."</em>
           </p>
 
@@ -413,7 +413,7 @@ export const ProjectIntelligencePage: React.FC = () => {
               return (
                 <div key={ms} style={{
                   backgroundColor: isCurrent ? '#eff6ff' : isReached ? '#f0fdf4' : '#f8fafc',
-                  border: isCurrent ? '2px solid #2563eb' : isReached ? '1px solid #bbf7d0' : '1px solid #e2e8f0',
+                  border: isCurrent ? '2px solid #2563eb' : isReached ? '1px solid var(--color-green-border)' : '1px solid var(--border-subtle)',
                   padding: '0.85rem 1rem',
                   borderRadius: '8px',
                   textAlign: 'center'
@@ -431,7 +431,7 @@ export const ProjectIntelligencePage: React.FC = () => {
 
           {/* Early Warning Callout */}
           <div style={{
-            backgroundColor: '#fffbeb',
+            backgroundColor: 'var(--color-amber-light)',
             borderLeft: '4px solid #d97706',
             padding: '0.85rem 1.15rem',
             borderRadius: '6px',
@@ -441,10 +441,10 @@ export const ProjectIntelligencePage: React.FC = () => {
             flexWrap: 'wrap',
             gap: '0.75rem'
           }}>
-            <div style={{ fontSize: '0.85rem', color: '#92400e', fontWeight: 700 }}>
+            <div style={{ fontSize: '0.85rem', color: 'var(--color-amber)', fontWeight: 700 }}>
               ⚠️ EARLY WARNING AT {project.reportedProgress}% MILESTONE → HUMAN INSPECTION → CORRECTIVE ACTION → CONTINUE PROJECT
             </div>
-            <span style={{ fontSize: '0.78rem', color: '#78350f', backgroundColor: '#fef3c7', padding: '0.25rem 0.6rem', borderRadius: '4px', fontWeight: 800 }}>
+            <span style={{ fontSize: '0.78rem', color: '#78350f', backgroundColor: 'var(--color-amber-light)', padding: '0.25rem 0.6rem', borderRadius: '4px', fontWeight: 800 }}>
               RESOURCES PROTECTED
             </span>
           </div>
@@ -459,29 +459,29 @@ export const ProjectIntelligencePage: React.FC = () => {
 
         {/* ANONYMIZED CITIZEN EVIDENCE GALLERY */}
         <div className="card" style={{ marginBottom: '2rem' }}>
-          <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+          <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <Camera size={18} className="text-blue-600" /> Anonymized Citizen Evidence Gallery ({evidences.length})
           </h3>
 
           {evidences.length === 0 ? (
-            <div style={{ padding: '1.5rem', backgroundColor: '#f8fafc', borderRadius: '8px', textAlign: 'center', color: '#64748b', fontSize: '0.85rem' }}>
+            <div style={{ padding: '1.5rem', backgroundColor: 'var(--bg-surface)', borderRadius: '8px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
               No ground evidence uploads recorded yet for this project.
             </div>
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
               {evidences.map((ev) => (
-                <div key={ev.id} style={{ backgroundColor: '#f8fafc', padding: '1rem', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: '#64748b', marginBottom: '0.5rem' }}>
-                    <strong style={{ color: '#0f172a' }}>{ev.anonymizedName}</strong>
+                <div key={ev.id} style={{ backgroundColor: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
+                    <strong style={{ color: 'var(--text-main)' }}>{ev.anonymizedName}</strong>
                     <span>{new Date(ev.capturedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                   </div>
 
-                  <div style={{ fontSize: '0.82rem', color: '#334155', marginBottom: '0.5rem' }}>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>
                     Visible Work: <strong>{ev.visibleWork}</strong> • Milestone Match: <strong>{ev.milestoneMatch}</strong>
                   </div>
 
                   {ev.notes && (
-                    <p style={{ fontSize: '0.8rem', color: '#475569', fontStyle: 'italic', marginBottom: '0.5rem' }}>
+                    <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontStyle: 'italic', marginBottom: '0.5rem' }}>
                       "{ev.notes}"
                     </p>
                   )}
@@ -491,7 +491,7 @@ export const ProjectIntelligencePage: React.FC = () => {
                       📍 {ev.locationStatus} ({ev.distanceFromProject}m)
                     </span>
                     {ev.exactDuplicate && (
-                      <span style={{ backgroundColor: '#fef3c7', color: '#b45309', padding: '0.15rem 0.4rem', borderRadius: '4px' }}>
+                      <span style={{ backgroundColor: 'var(--color-amber-light)', color: '#b45309', padding: '0.15rem 0.4rem', borderRadius: '4px' }}>
                         ⚠️ Duplicate Discounted
                       </span>
                     )}
@@ -504,17 +504,17 @@ export const ProjectIntelligencePage: React.FC = () => {
 
         {/* CHRONOLOGICAL EVIDENCE & AUDIT TIMELINE */}
         <div className="card" style={{ marginBottom: '2rem' }}>
-          <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+          <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <Clock size={18} className="text-blue-600" /> Chronological Evidence & Audit Timeline
           </h3>
-          <div style={{ borderLeft: '2px solid #e2e8f0', paddingLeft: '1.25rem', marginLeft: '0.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <div style={{ borderLeft: '1px solid var(--border-subtle)', paddingLeft: '1.25rem', marginLeft: '0.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             {timeline?.map((evt: any, idx: number) => (
               <div key={idx} style={{ position: 'relative' }}>
                 <div style={{ position: 'absolute', left: '-1.65rem', top: '0.2rem', width: 10, height: 10, borderRadius: '50%', backgroundColor: '#2563eb' }} />
-                <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 700 }}>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 700 }}>
                   {new Date(evt.timestamp).toLocaleString()}
                 </div>
-                <div style={{ fontSize: '0.88rem', color: '#0f172a', fontWeight: 600, marginTop: '0.1rem' }}>
+                <div style={{ fontSize: '0.88rem', color: 'var(--text-main)', fontWeight: 600, marginTop: '0.1rem' }}>
                   {evt.title}
                 </div>
               </div>
@@ -523,8 +523,8 @@ export const ProjectIntelligencePage: React.FC = () => {
         </div>
 
         {/* HUMAN INSPECTOR DECISION & CORRECTIVE ACTION WORKFLOW */}
-        <div className="card" style={{ marginBottom: '2rem', border: '1px solid #bfdbfe', backgroundColor: '#f0f9ff' }}>
-          <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#1e40af', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+        <div className="card" style={{ marginBottom: '2rem', border: '1px solid var(--border-strong)', backgroundColor: '#f0f9ff' }}>
+          <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--brand-primary)', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <UserCheck size={20} /> Human Inspector Decision & Corrective Action Controls
           </h3>
 
@@ -534,7 +534,7 @@ export const ProjectIntelligencePage: React.FC = () => {
               placeholder="Inspection site audit rationale / required reason notes..."
               value={decisionNotes}
               onChange={(e) => setDecisionNotes(e.target.value)}
-              style={{ width: '100%', padding: '0.6rem 0.75rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+              style={{ width: '100%', padding: '0.6rem 0.75rem', borderRadius: '6px', border: '1px solid var(--border-subtle)', fontSize: '0.85rem' }}
             />
           </div>
 
@@ -576,8 +576,8 @@ export const ProjectIntelligencePage: React.FC = () => {
           </div>
 
           {/* CORRECTIVE ACTION CREATION FORM */}
-          <div style={{ backgroundColor: '#ffffff', padding: '1.25rem', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-            <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.75rem' }}>
+          <div style={{ backgroundColor: 'var(--bg-card)', padding: '1.25rem', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
+            <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '0.75rem' }}>
               Create Corrective Action Order
             </h4>
             <form onSubmit={handleCreateCorrectiveAction} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
@@ -587,7 +587,7 @@ export const ProjectIntelligencePage: React.FC = () => {
                 placeholder="Action description (e.g. Erect missing solar panels)..."
                 value={actionDesc}
                 onChange={(e) => setActionDesc(e.target.value)}
-                style={{ padding: '0.55rem 0.75rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+                style={{ padding: '0.55rem 0.75rem', borderRadius: '6px', border: '1px solid var(--border-subtle)', fontSize: '0.85rem' }}
               />
 
               <input
@@ -596,7 +596,7 @@ export const ProjectIntelligencePage: React.FC = () => {
                 placeholder="Department (e.g. PWD / Electrical Division)..."
                 value={department}
                 onChange={(e) => setDepartment(e.target.value)}
-                style={{ padding: '0.55rem 0.75rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+                style={{ padding: '0.55rem 0.75rem', borderRadius: '6px', border: '1px solid var(--border-subtle)', fontSize: '0.85rem' }}
               />
 
               <button type="submit" disabled={submittingAction} className="btn-primary" style={{ padding: '0.55rem 1rem', fontSize: '0.85rem' }}>
@@ -606,15 +606,15 @@ export const ProjectIntelligencePage: React.FC = () => {
 
             {/* CORRECTIVE ACTIONS LIST */}
             {correctiveActions?.length > 0 && (
-              <div style={{ marginTop: '1rem', borderTop: '1px solid #e2e8f0', paddingTop: '1rem' }}>
-                <h5 style={{ fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '0.5rem' }}>
+              <div style={{ marginTop: '1rem', borderTop: '1px solid var(--border-subtle)', paddingTop: '1rem' }}>
+                <h5 style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>
                   Active Corrective Actions ({correctiveActions.length})
                 </h5>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                   {correctiveActions.map((ca: any) => (
-                    <div key={ca.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#f8fafc', padding: '0.65rem 0.85rem', borderRadius: '6px', border: '1px solid #e2e8f0', fontSize: '0.82rem' }}>
+                    <div key={ca.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'var(--bg-surface)', padding: '0.65rem 0.85rem', borderRadius: '6px', border: '1px solid var(--border-subtle)', fontSize: '0.82rem' }}>
                       <div>
-                        <strong>{ca.description}</strong> — <span style={{ color: '#64748b' }}>{ca.department}</span>
+                        <strong>{ca.description}</strong> — <span style={{ color: 'var(--text-muted)' }}>{ca.department}</span>
                       </div>
 
                       <div style={{ display: 'flex', gap: '0.35rem' }}>
@@ -627,7 +627,7 @@ export const ProjectIntelligencePage: React.FC = () => {
                               borderRadius: '4px',
                               fontSize: '0.72rem',
                               fontWeight: 700,
-                              border: ca.status === st ? '1px solid #2563eb' : '1px solid #cbd5e1',
+                              border: ca.status === st ? '1px solid #2563eb' : '1px solid var(--border-subtle)',
                               backgroundColor: ca.status === st ? '#2563eb' : '#ffffff',
                               color: ca.status === st ? '#ffffff' : '#475569',
                             }}

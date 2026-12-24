@@ -66,12 +66,12 @@ export const PendingReportsPage: React.FC = () => {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
               <span className="badge badge-review">{isTA ? 'INDEXEDDB ஆஃப்லைன் வரிசை' : 'INDEXEDDB OFFLINE QUEUE'}</span>
-              <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{isTA ? 'சாதன உள்ளூர் சேமிப்பு' : 'Device Local Storage'}</span>
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{isTA ? 'சாதன உள்ளூர் சேமிப்பு' : 'Device Local Storage'}</span>
             </div>
-            <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a' }}>
+            <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-main)' }}>
               {isTA ? 'நிலுவையில் உள்ள ஆஃப்லைன் அறிக்கைகள்' : 'Pending Offline Reports'}
             </h1>
-            <p style={{ color: '#64748b', fontSize: '0.95rem' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>
               {isTA ? 'இணையமின்றி பதிவு செய்யப்பட்ட அறிக்கைகள் சேவையகத்துடன் ஒத்திசைக்கப்படும் வரை உள்ளூர் சேமிப்பில் பாதுகாப்பாக இருக்கும்.' : 'Reports captured offline reside safely in local storage until synchronized with the backend server.'}
             </p>
           </div>
@@ -89,22 +89,22 @@ export const PendingReportsPage: React.FC = () => {
         </div>
 
         {message && (
-          <div style={{ backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', color: '#1e40af', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div style={{ backgroundColor: 'var(--brand-primary-soft)', border: '1px solid var(--border-strong)', color: 'var(--brand-primary)', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <CheckCircle2 size={18} /> {message}
           </div>
         )}
 
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '3rem', color: '#64748b' }}>
+          <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>
             {isTA ? 'நிலுவை வரிசை பதிவேற்றப்படுகிறது...' : 'Loading pending queue...'}
           </div>
         ) : items.length === 0 ? (
           <div className="card" style={{ textAlign: 'center', padding: '3rem' }}>
             <Clock size={40} style={{ color: '#94a3b8', margin: '0 auto 1rem' }} />
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.5rem' }}>
+            <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.5rem' }}>
               {isTA ? 'நிலுவை ஆஃப்லைன் அறிக்கைகள் எதுவுமில்லை' : 'No Pending Offline Reports'}
             </h3>
-            <p style={{ color: '#64748b', marginBottom: '1.5rem' }}>
+            <p style={{ color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
               {isTA ? 'அனைத்துக் கள அறிக்கைகளும் சேவையகத்துடன் வெற்றிகரமாக ஒத்திசைக்கப்பட்டுள்ளன.' : 'All captured ground reports have been synchronized to the backend server.'}
             </p>
             <Link to="/citizen" className="btn-primary">{isTA ? 'பொதுத் திட்டங்களை உலாவுக' : 'Browse Public Projects'}</Link>
@@ -115,10 +115,10 @@ export const PendingReportsPage: React.FC = () => {
               <div key={item.localId} className="card" style={{ borderLeft: item.syncStatus === 'SYNCED' ? '4px solid #16a34a' : item.syncStatus === 'SYNC_FAILED' ? '4px solid #dc2626' : '4px solid #d97706' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.75rem' }}>
                   <div>
-                    <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b', fontFamily: 'monospace' }}>
+                    <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', fontFamily: 'monospace' }}>
                       {isTA ? 'உள்ளூர் எண்:' : 'LOCAL ID:'} {item.localId}
                     </span>
-                    <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0f172a', marginTop: '0.2rem' }}>
+                    <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '0.2rem' }}>
                       {isTA ? 'திட்டம்:' : 'Project:'} {item.projectId}
                     </h3>
                   </div>
@@ -128,7 +128,7 @@ export const PendingReportsPage: React.FC = () => {
                   {item.syncStatus === 'SYNC_FAILED' && <span className="badge badge-mismatch">{isTA ? 'ஒத்திசைவு தோல்வி' : 'SYNC FAILED'}</span>}
                 </div>
 
-                <div style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: '0.75rem', display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
+                <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.75rem', display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
                   <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                     <Clock size={15} /> {isTA ? 'பதிவு செய்யப்பட்டது:' : 'Captured:'} {new Date(item.clientCapturedAt).toLocaleString()}
                   </span>
@@ -144,13 +144,13 @@ export const PendingReportsPage: React.FC = () => {
                 </div>
 
                 {item.syncStatus === 'SYNC_FAILED' && item.syncError && (
-                  <div style={{ backgroundColor: '#fef2f2', border: '1px solid #fecaca', color: '#dc2626', padding: '0.75rem', borderRadius: '6px', fontSize: '0.85rem', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <div style={{ backgroundColor: 'var(--color-red-light)', border: '1px solid var(--color-red-border)', color: '#dc2626', padding: '0.75rem', borderRadius: '6px', fontSize: '0.85rem', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                     <AlertCircle size={16} /> <strong>{isTA ? 'ஒத்திசைவு சிக்கல்:' : 'Sync Issue:'}</strong> {item.syncError}
                   </div>
                 )}
 
                 {item.syncStatus === 'SYNCED' && item.serverEvidenceId && (
-                  <div style={{ backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', color: '#15803d', padding: '0.75rem', borderRadius: '6px', fontSize: '0.85rem', marginBottom: '1rem' }}>
+                  <div style={{ backgroundColor: 'var(--color-green-light)', border: '1px solid var(--color-green-border)', color: 'var(--color-green)', padding: '0.75rem', borderRadius: '6px', fontSize: '0.85rem', marginBottom: '1rem' }}>
                     {isTA ? '✓ சேவையகத்தில் பதிவேற்றப்பட்டது • ஆதார எண்:' : '✓ Uploaded to Server • Server Evidence ID:'} <strong style={{ fontFamily: 'monospace' }}>{item.serverEvidenceId}</strong>
                   </div>
                 )}

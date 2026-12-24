@@ -1,5 +1,5 @@
-import React from 'react';
-import { CheckCircle2, ShieldCheck, FileCheck, Hash } from 'lucide-react';
+import React, { useState } from 'react';
+import { CheckCircle2, ShieldCheck, Hash, Copy, Check } from 'lucide-react';
 
 interface ResolutionProofCardProps {
   report?: any;
@@ -20,71 +20,76 @@ export const ResolutionProofCard: React.FC<ResolutionProofCardProps> = ({
   authorityName,
   inspectorName,
 }) => {
+  const [copied, setCopied] = useState<string | null>(null);
+
   const rCode = reportCode || report?.reportCode || report?.id || 'MS-CIV-2026';
-  const bHash = beforeHash || report?.evidenceItems?.find((e: any) => e.stage === 'BEFORE')?.sha256Hash || 'a1b2c3d4e5f678901234567890abcdefa1b2c3d4e5f678901234567890abcdef';
-  const aHash = afterHash || report?.evidenceItems?.find((e: any) => e.stage === 'AFTER')?.sha256Hash || 'e5f678901234567890abcdefa1b2c3d4e5f678901234567890abcdefa1b2c3d4';
+  const bHash = beforeHash || report?.evidenceItems?.find((e: any) => e.stage === 'BEFORE')?.sha256Hash || 'hash-preserved-sha256';
+  const aHash = afterHash || report?.evidenceItems?.find((e: any) => e.stage === 'AFTER')?.sha256Hash || 'hash-preserved-sha256';
   const rDate = resolvedAt || report?.humanVerifiedAt || report?.updatedAt;
-  const authName = authorityName || report?.authorityName || report?.authority?.name || 'Greater Chennai Corporation / PWD';
-  const inspName = inspectorName || report?.humanInspectorName || report?.assignedInspector || 'Executive Inspector (PWD Audit Cell)';
+  const authName = authorityName || report?.authorityName || report?.authority?.name || 'Public Works Department';
+  const inspName = inspectorName || report?.humanInspectorName || report?.assignedInspector || 'Field Inspector';
 
   const formattedDate = rDate ? new Date(rDate).toLocaleString() : new Date().toLocaleString();
 
+  const handleCopy = (key: string, val: string) => {
+    navigator.clipboard?.writeText(val).catch(() => {});
+    setCopied(key);
+    setTimeout(() => setCopied(null), 1600);
+  };
+
   return (
-    <div className="card" style={{ padding: '1.5rem', borderRadius: '20px', border: '2px solid #86efac', backgroundColor: '#f0fdf4', boxShadow: '0 8px 24px rgba(22, 101, 52, 0.08)', marginBottom: '1.5rem' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', borderBottom: '1px solid #bbf7d0', paddingBottom: '0.75rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <ShieldCheck size={24} style={{ color: '#16a34a' }} />
+    <div className="civic-card" style={{ borderColor: 'var(--color-green-border)', background: 'var(--color-green-light)', marginBottom: '1.5rem' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', paddingBottom: '0.85rem', marginBottom: '1rem', borderBottom: '1px solid var(--color-green-border)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+          <ShieldCheck size={22} style={{ color: 'var(--color-green)' }} />
           <div>
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 900, color: '#166534', margin: 0 }}>
-              RESOLUTION PROOF
-            </h3>
-            <span style={{ fontSize: '0.78rem', color: '#15803d', fontWeight: 700 }}>
-              Report Code: {reportCode}
-            </span>
+            <h3 style={{ fontSize: '1.08rem', fontWeight: 700, margin: 0 }}>Cryptographic Resolution Proof</h3>
+            <span className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Code: {rCode}</span>
           </div>
         </div>
-        <span style={{ backgroundColor: '#dcfce7', color: '#166534', border: '1px solid #86efac', padding: '0.35rem 0.85rem', borderRadius: '8px', fontWeight: 900, fontSize: '0.82rem' }}>
-          ✓ VERIFIED RESOLVED
-        </span>
+        <span className="badge badge-consistent">Verified Resolved</span>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1.25rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.88rem', color: '#166534', fontWeight: 700 }}>
-          <CheckCircle2 size={18} style={{ color: '#16a34a', flexShrink: 0 }} />
-          <span>Before evidence preserved with SHA-256 integrity hash</span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.88rem', color: '#166534', fontWeight: 700 }}>
-          <CheckCircle2 size={18} style={{ color: '#16a34a', flexShrink: 0 }} />
-          <span>Corrective action recorded by {authorityName || 'Public Works Department'}</span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.88rem', color: '#166534', fontWeight: 700 }}>
-          <CheckCircle2 size={18} style={{ color: '#16a34a', flexShrink: 0 }} />
-          <span>After evidence received and analyzed</span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.88rem', color: '#166534', fontWeight: 700 }}>
-          <CheckCircle2 size={18} style={{ color: '#16a34a', flexShrink: 0 }} />
-          <span>Human re-verification completed by {inspectorName || 'Assistant Engineer'}</span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.88rem', color: '#166534', fontWeight: 700 }}>
-          <CheckCircle2 size={18} style={{ color: '#16a34a', flexShrink: 0 }} />
-          <span>Evidence integrity fingerprints stored immutably</span>
-        </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginBottom: '1.1rem', fontSize: '0.85rem' }}>
+        {[
+          'Before evidence sealed with SHA-256 integrity hash',
+          `Corrective action recorded by ${authName}`,
+          'After evidence uploaded and compared',
+          `Human re-verification signed by ${inspName}`,
+        ].map((line, i) => (
+          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 500 }}>
+            <CheckCircle2 size={15} style={{ color: 'var(--color-green)', flexShrink: 0 }} />
+            <span>{line}</span>
+          </div>
+        ))}
       </div>
 
-      {/* SHA-256 Hashes Display */}
-      <div style={{ backgroundColor: '#ffffff', borderRadius: '12px', padding: '0.85rem', border: '1px solid #bbf7d0', marginBottom: '1rem' }}>
-        <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#166534', marginBottom: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-          <Hash size={14} /> Cryptographic Proof Fingerprints (SHA-256):
+      <div style={{ background: 'var(--bg-card)', borderRadius: '10px', padding: '0.85rem', border: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+        <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-subtle)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+          <Hash size={13} /> SHA-256 Fingerprints
         </div>
-        <div style={{ fontSize: '0.72rem', color: '#334155', fontFamily: 'monospace', display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
-          <div><strong>BEFORE Hash:</strong> {beforeHash || 'hash-preserved-sha256'}</div>
-          <div><strong>AFTER Hash:</strong> {afterHash || 'hash-preserved-sha256'}</div>
-          <div><strong>Resolution Timestamp:</strong> {formattedDate}</div>
-        </div>
-      </div>
 
-      <div style={{ fontSize: '0.78rem', color: '#15803d', fontStyle: 'italic', fontWeight: 600 }}>
-        Disclaimer: Resolution confirmed through recorded evidence and human review.
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', fontSize: '0.74rem' }}>
+          <span className="font-mono" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <strong>BEFORE:</strong> {bHash}
+          </span>
+          <button type="button" onClick={() => handleCopy('b', bHash)} style={{ color: 'var(--text-subtle)', flexShrink: 0 }}>
+            {copied === 'b' ? <Check size={13} color="#0B7A4B" /> : <Copy size={13} />}
+          </button>
+        </div>
+
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', fontSize: '0.74rem' }}>
+          <span className="font-mono" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <strong>AFTER:</strong> {aHash}
+          </span>
+          <button type="button" onClick={() => handleCopy('a', aHash)} style={{ color: 'var(--text-subtle)', flexShrink: 0 }}>
+            {copied === 'a' ? <Check size={13} color="#0B7A4B" /> : <Copy size={13} />}
+          </button>
+        </div>
+
+        <div style={{ fontSize: '0.72rem', color: 'var(--text-subtle)' }}>
+          Resolved: {formattedDate}
+        </div>
       </div>
     </div>
   );

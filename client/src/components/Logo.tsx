@@ -1,5 +1,4 @@
 import React from 'react';
-import { TnEmblem } from './TnEmblem';
 
 interface LogoProps {
   size?: number;
@@ -11,126 +10,72 @@ interface LogoProps {
 }
 
 export const Logo: React.FC<LogoProps> = ({
-  size = 52,
+  size = 36,
   showText = true,
   layout = 'horizontal',
   className = '',
-  theme = 'dark',
-  subtext,
+  theme = 'auto',
 }) => {
-  const isDarkTheme = theme === 'dark';
+  const titleColor =
+    theme === 'dark' ? '#FFFFFF' : theme === 'light' ? '#0B1220' : 'var(--text-main)';
 
   return (
     <div
-      className={`logo-container ${className}`}
+      className={className}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
         flexDirection: layout === 'vertical' ? 'column' : 'row',
-        gap: layout === 'vertical' ? '0.6rem' : '0.85rem',
-        textDecoration: 'none',
+        gap: '0.65rem',
       }}
     >
-      {/* 3D Embossed Civic Seal */}
-      <div style={{ position: 'relative', flexShrink: 0 }}>
-        <TnEmblem size={size} variant="seal" />
-        {/* Subtle Indian Saffron-Green Tricolor Edge Accent */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: -2,
-            right: -2,
-            width: size * 0.38,
-            height: size * 0.38,
-            borderRadius: '50%',
-            background: 'linear-gradient(135deg, #FF9933 0%, #FFFFFF 50%, #138808 100%)',
-            border: '1.5px solid #ffffff',
-            boxShadow: '0 1px 4px rgba(0,0,0,0.3)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-          title="Official Government Verification Platform"
-        >
-          <div
-            style={{
-              width: size * 0.16,
-              height: size * 0.16,
-              borderRadius: '50%',
-              backgroundColor: '#002B49',
-            }}
-          />
-        </div>
-      </div>
+      {/* #5: 3D Gold Ribbon "MS" Crest */}
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 64 64"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        style={{
+          flexShrink: 0,
+          filter: 'drop-shadow(0 4px 12px rgba(245, 158, 11, 0.25))',
+        }}
+      >
+        <defs>
+          <linearGradient id="msCrestBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#111C38" />
+            <stop offset="1" stopColor="#030712" />
+          </linearGradient>
+          <linearGradient id="msCrestGold" x1="12" y1="14" x2="52" y2="50" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#FEF08A" />
+            <stop offset="0.5" stopColor="#F59E0B" />
+            <stop offset="1" stopColor="#B45309" />
+          </linearGradient>
+        </defs>
+        <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#msCrestBg)" stroke="url(#msCrestGold)" strokeWidth="2.4" />
+        <path d="M13 46V19L26 32L39 19V46" stroke="#F8FAFC" strokeWidth="4.4" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+          d="M51 23C50.5 19.5 47 18 43 19.2C39 20.4 38.5 24.8 42 27.3L47 30.8C50.8 33.4 50 39.8 44.8 42.2C40.5 44.2 35.8 42.5 34.5 39.5"
+          stroke="url(#msCrestGold)"
+          strokeWidth="3.8"
+          strokeLinecap="round"
+        />
+        <circle cx="26" cy="46" r="3.4" fill="#34D399" />
+      </svg>
 
       {showText && (
-        <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.15, textAlign: layout === 'vertical' ? 'center' : 'left' }}>
-          {/* Top Line: State Masthead */}
-          <span
-            style={{
-              fontSize: Math.max(size * 0.19, 10),
-              fontWeight: 800,
-              color: isDarkTheme ? '#FBBF24' : '#D97706',
-              letterSpacing: '0.04em',
-              textTransform: 'uppercase',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-            }}
-          >
-            <span>தமிழ்நாடு அரசு</span>
-            <span style={{ opacity: 0.6 }}>•</span>
-            <span style={{ fontSize: '0.88em' }}>GOVT OF TAMIL NADU</span>
-          </span>
-
-          {/* Main Brand Title */}
-          <span
-            style={{
-              fontWeight: 900,
-              fontSize: Math.max(size * 0.42, 19),
-              letterSpacing: '-0.02em',
-              fontFamily: "'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif",
-              display: 'inline-flex',
-              alignItems: 'baseline',
-              gap: '4px',
-              marginTop: '1px',
-            }}
-          >
-            <span style={{ color: isDarkTheme ? '#FFFFFF' : '#002B49' }}>MAKKAL</span>
-            <span
-              style={{
-                color: '#10B981',
-                textShadow: isDarkTheme ? '0 0 16px rgba(16, 185, 129, 0.4)' : 'none',
-              }}
-            >
-              SAANTRU
-            </span>
-            <span
-              style={{
-                fontSize: '0.55em',
-                fontWeight: 700,
-                color: isDarkTheme ? '#94A3B8' : '#64748B',
-                fontFamily: "'Mukta Malar', 'Noto Sans Tamil', sans-serif",
-                marginLeft: '2px',
-              }}
-            >
-              (மக்கள்சான்று)
-            </span>
-          </span>
-
-          {/* Department Subtitle */}
-          <span
-            style={{
-              fontSize: Math.max(size * 0.17, 9.5),
-              fontWeight: 600,
-              color: isDarkTheme ? '#CBD5E1' : '#475569',
-              letterSpacing: '0.02em',
-              marginTop: '1px',
-            }}
-          >
-            {subtext || 'Civil Works & Public Infrastructure Oversight Portal'}
-          </span>
-        </div>
+        <span
+          className="font-display"
+          style={{
+            fontWeight: 700,
+            fontSize: Math.max(size * 0.5, 18),
+            letterSpacing: '-0.03em',
+            color: titleColor,
+            lineHeight: 1,
+          }}
+        >
+          Makkal<span style={{ color: '#FBBF24' }}>Saantru</span>
+        </span>
       )}
     </div>
   );

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Layers } from 'lucide-react';
 
 interface CrossDomainBadgeProps {
   primaryDomain?: string;
@@ -9,34 +10,23 @@ interface CrossDomainBadgeProps {
 export const CrossDomainBadge: React.FC<CrossDomainBadgeProps> = ({
   primaryDomain,
   relatedDomains = [],
-  size = 'md'
+  size = 'md',
 }) => {
-  const padding = size === 'sm' ? '0.2rem 0.5rem' : size === 'lg' ? '0.5rem 1rem' : '0.35rem 0.75rem';
-  const fontSize = size === 'sm' ? '0.72rem' : size === 'lg' ? '0.9rem' : '0.8rem';
+  const padding = size === 'sm' ? '0.2rem 0.55rem' : size === 'lg' ? '0.45rem 0.9rem' : '0.3rem 0.7rem';
+  const fontSize = size === 'sm' ? '0.7rem' : size === 'lg' ? '0.86rem' : '0.76rem';
 
   return (
-    <div
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: '0.4rem',
-        backgroundColor: '#f0fdf4',
-        border: '1.5px solid #86efac',
-        color: '#166534',
-        padding,
-        borderRadius: '20px',
-        fontWeight: 800,
-        fontSize,
-        boxShadow: '0 1px 3px rgba(0,0,0,0.04)'
-      }}
+    <span
+      className="badge badge-consistent"
+      style={{ padding, fontSize, gap: '0.35rem' }}
     >
-      <span>🧩</span>
-      <span>COORDINATED REVIEW</span>
+      <Layers size={size === 'sm' ? 12 : 14} />
+      <span>Coordinated Review</span>
       {primaryDomain && relatedDomains.length > 0 && (
-        <span style={{ fontSize: '0.75rem', opacity: 0.85, fontWeight: 700 }}>
+        <span style={{ opacity: 0.85, fontWeight: 600 }}>
           ({primaryDomain} + {relatedDomains.join(', ')})
         </span>
       )}
-    </div>
+    </span>
   );
 };

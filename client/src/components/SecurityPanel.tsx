@@ -1,5 +1,5 @@
-import React from 'react';
-import { Lock, MapPin, Clock, Copy, ShieldCheck, CheckCircle2, AlertTriangle, FileCode } from 'lucide-react';
+import React, { useState } from 'react';
+import { Lock, MapPin, Clock, Copy, Check, ShieldCheck } from 'lucide-react';
 
 interface SecurityPanelProps {
   evidenceHash: string;
@@ -16,90 +16,109 @@ export const SecurityPanel: React.FC<SecurityPanelProps> = ({
   distanceFromProject,
   exactDuplicate = false,
 }) => {
+  const [copied, setCopied] = useState(false);
+
   const shortenedHash = evidenceHash
-    ? `${evidenceHash.slice(0, 4)}...${evidenceHash.slice(-4)}`
-    : '4d91...7ac2';
+    ? `${evidenceHash.slice(0, 8)}...${evidenceHash.slice(-6)}`
+    : '4d91a0...7ac2f1';
+
+  const handleCopy = () => {
+    if (!evidenceHash) return;
+    navigator.clipboard?.writeText(evidenceHash).catch(() => {});
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1600);
+  };
 
   const getLocationBadge = () => {
     switch (locationStatus) {
       case 'NEAR_PROJECT':
         return <span className="badge badge-consistent">NEAR PROJECT ({distanceFromProject ?? 0}m)</span>;
       case 'LOCATION_REVIEW':
-        return <span className="badge badge-review">LOCATION REVIEW ({distanceFromProject ?? 0}m)</span>;
+        return <span className="badge badge-review">REVIEW ({distanceFromProject ?? 0}m)</span>;
       case 'LOCATION_MISMATCH':
-        return <span className="badge badge-mismatch">LOCATION MISMATCH ({distanceFromProject ?? 0}m)</span>;
+        return <span className="badge badge-mismatch">MISMATCH ({distanceFromProject ?? 0}m)</span>;
       default:
-        return <span className="badge badge-review">LOCATION_NOT_PROVIDED</span>;
+        return <span className="badge badge-review">NOT PROVIDED</span>;
     }
   };
 
   return (
-    <div
-      style={{
-        backgroundColor: '#f8fafc',
-        border: '1px solid #cbd5e1',
-        borderRadius: '12px',
-        padding: '1.25rem',
-        marginTop: '1.5rem',
-        boxShadow: 'var(--shadow-sm)',
-      }}
-    >
+    <div className="civic-card" style={{ marginTop: '1.5rem' }}>
       <div
         style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '0.6rem',
+          paddingBottom: '0.85rem',
           marginBottom: '1rem',
-          borderBottom: '1px solid #e2e8f0',
-          paddingBottom: '0.75rem',
+          borderBottom: '1px solid var(--border-subtle)',
         }}
       >
-        <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <ShieldCheck size={18} style={{ color: '#2563eb' }} /> SECURITY & EVIDENCE TRUST PANEL
-        </h4>
-        <span style={{ fontSize: '0.75rem', color: '#64748b', fontFamily: 'monospace' }}>
-          Fingerprint: {shortenedHash}
-        </span>
-      </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', fontSize: '0.85rem' }}>
-        <div>
-          <div style={{ color: '#64748b', fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.3rem', marginBottom: '0.2rem' }}>
-            <Lock size={14} style={{ color: '#16a34a' }} /> SHA-256 File Integrity
-          </div>
-          <div style={{ fontWeight: 700, color: '#15803d' }}>
-            RECORDED ✓ (Server Verified)
-          </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700, fontSize: '0.94rem' }}>
+          <ShieldCheck size={18} style={{ color: 'var(--brand-primary)' }} />
+          <span>Evidence Integrity & Trust Signals</span>
         </div>
 
-        <div>
-          <div style={{ color: '#64748b', fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.3rem', marginBottom: '0.2rem' }}>
-            <MapPin size={14} style={{ color: '#2563eb' }} /> Location Signal
+        <button
+          type="button"
+          onClick={handleCopy}
+          className="font-mono"
+          title="Copy full SHA-256 hash"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.35rem',
+            fontSize: '0.74rem',
+            color: 'var(--text-muted)',
+            background: 'var(--bg-card-secondary)',
+            padding: '0.28rem 0.6rem',
+            borderRadius: '6px',
+            border: '1px solid var(--border-subtle)',
+          }}
+        >
+          <span>{shortenedHash}</span>
+          {copied ? <Check size={12} color="#0B7A4B" /> : <Copy size={12} />}
+        </button>
+      </div>
+
+      <div className="grid-4" style={{ gap: '0.85rem', fontSize: '0.84rem' }}>
+        <div style={{ padding: '0.75rem', borderRadius: '10px', background: 'var(--bg-subtle)', border: '1px solid var(--border-subtle)' }}>
+          <div style={{ color: 'var(--text-subtle)', fontSize: '0.72rem', display: 'flex', alignItems: 'center', gap: '0.3rem', marginBottom: '0.25rem' }}>
+            <Lock size={13} color="#0B7A4B" /> SHA-256 Digest
+          </div>
+          <div style={{ fontWeight: 700, color: 'var(--color-green)' }}>Server Verified</div>
+        </div>
+
+        <div style={{ padding: '0.75rem', borderRadius: '10px', background: 'var(--bg-subtle)', border: '1px solid var(--border-subtle)' }}>
+          <div style={{ color: 'var(--text-subtle)', fontSize: '0.72rem', display: 'flex', alignItems: 'center', gap: '0.3rem', marginBottom: '0.25rem' }}>
+            <MapPin size={13} style={{ color: 'var(--brand-primary)' }} /> Geofence Signal
           </div>
           <div>{getLocationBadge()}</div>
         </div>
 
-        <div>
-          <div style={{ color: '#64748b', fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.3rem', marginBottom: '0.2rem' }}>
-            <Clock size={14} style={{ color: '#d97706' }} /> Server Timestamp
+        <div style={{ padding: '0.75rem', borderRadius: '10px', background: 'var(--bg-subtle)', border: '1px solid var(--border-subtle)' }}>
+          <div style={{ color: 'var(--text-subtle)', fontSize: '0.72rem', display: 'flex', alignItems: 'center', gap: '0.3rem', marginBottom: '0.25rem' }}>
+            <Clock size={13} color="#D97706" /> Timestamp
           </div>
-          <div style={{ fontWeight: 700, color: '#0f172a' }}>
-            {new Date(capturedAt).toLocaleTimeString()} ✓
+          <div className="font-mono" style={{ fontWeight: 600, fontSize: '0.8rem' }}>
+            {new Date(capturedAt).toLocaleTimeString()}
           </div>
         </div>
 
-        <div>
-          <div style={{ color: '#64748b', fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.3rem', marginBottom: '0.2rem' }}>
-            <Copy size={14} style={{ color: exactDuplicate ? '#dc2626' : '#16a34a' }} /> Exact Duplicate Check
+        <div style={{ padding: '0.75rem', borderRadius: '10px', background: 'var(--bg-subtle)', border: '1px solid var(--border-subtle)' }}>
+          <div style={{ color: 'var(--text-subtle)', fontSize: '0.72rem', display: 'flex', alignItems: 'center', gap: '0.3rem', marginBottom: '0.25rem' }}>
+            <Copy size={13} color={exactDuplicate ? '#DC2626' : '#0B7A4B'} /> Duplicate Check
           </div>
-          <div style={{ fontWeight: 700, color: exactDuplicate ? '#dc2626' : '#15803d' }}>
-            {exactDuplicate ? 'POSSIBLE DUPLICATE ⚠️' : 'NOT DETECTED ✓'}
+          <div style={{ fontWeight: 700, color: exactDuplicate ? 'var(--color-red)' : 'var(--color-green)' }}>
+            {exactDuplicate ? 'Possible Duplicate' : 'Unique Evidence'}
           </div>
         </div>
       </div>
 
-      <p style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '1rem', fontStyle: 'italic', borderTop: '1px dashed #cbd5e1', paddingTop: '0.6rem' }}>
-        <strong>Trust Explanation</strong>: These signals improve evidence reliability but do not prove the truthfulness of the citizen's claim. Cryptographic SHA-256 fingerprinting guarantees post-receipt integrity.
+      <p style={{ fontSize: '0.76rem', color: 'var(--text-subtle)', marginTop: '0.9rem', paddingTop: '0.65rem', borderTop: '1px dashed var(--border-subtle)' }}>
+        SHA-256 fingerprinting guarantees the file was not modified after receipt; final verification always requires human review.
       </p>
     </div>
   );

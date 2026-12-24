@@ -1,16 +1,12 @@
 import React, { useState } from 'react';
 import {
   ShieldCheck,
-  AlertTriangle,
-  CheckCircle2,
-  HelpCircle,
   Sparkles,
   RefreshCw,
   UserCheck,
-  Ban,
-  Lock,
   Info,
 } from 'lucide-react';
+import { useToast } from '../context/ToastContext';
 
 export interface VerificationData {
   id: string;
@@ -58,6 +54,7 @@ export const AIVerificationPanel: React.FC<AIVerificationPanelProps> = ({
   verification: initialVerification,
   onAnalysisUpdated,
 }) => {
+  const { showToast } = useToast();
   const [verification, setVerification] = useState<VerificationData | null>(initialVerification);
   const [analyzing, setAnalyzing] = useState<boolean>(false);
   const [updatingHumanStatus, setUpdatingHumanStatus] = useState<boolean>(false);
@@ -82,8 +79,9 @@ export const AIVerificationPanel: React.FC<AIVerificationPanelProps> = ({
 
       setVerification(data.verification);
       if (onAnalysisUpdated) onAnalysisUpdated(data.verification);
+      showToast('AI verification analysis updated.', 'success');
     } catch (err: any) {
-      alert(`Analysis error: ${err.message}`);
+      showToast(`Analysis error: ${err.message}`, 'error');
     } finally {
       setAnalyzing(false);
     }
@@ -114,8 +112,9 @@ export const AIVerificationPanel: React.FC<AIVerificationPanelProps> = ({
       setVerification(data.verification);
       if (onAnalysisUpdated) onAnalysisUpdated(data.verification);
       setInspectorNotes('');
+      showToast(`Inspector decision recorded: ${newStatus.replace(/_/g, ' ')}`, 'success');
     } catch (err: any) {
-      alert(`Status update error: ${err.message}`);
+      showToast(`Status update error: ${err.message}`, 'error');
     } finally {
       setUpdatingHumanStatus(false);
     }
@@ -124,24 +123,25 @@ export const AIVerificationPanel: React.FC<AIVerificationPanelProps> = ({
   const getResultBadge = (result?: string) => {
     switch (result) {
       case 'CONSISTENT':
-        return <span className="badge badge-consistent" style={{ fontSize: '0.9rem', padding: '0.35rem 0.85rem' }}>🟢 CONSISTENT</span>;
+        return <span className="badge badge-consistent">CONSISTENT</span>;
       case 'REVIEW':
-        return <span className="badge badge-review" style={{ fontSize: '0.9rem', padding: '0.35rem 0.85rem' }}>🟡 REVIEW</span>;
+        return <span className="badge badge-review">REVIEW</span>;
       case 'POTENTIAL_MISMATCH':
-        return <span className="badge badge-mismatch" style={{ fontSize: '0.9rem', padding: '0.35rem 0.85rem' }}>🔴 POTENTIAL MISMATCH</span>;
+        return <span className="badge badge-mismatch">POTENTIAL MISMATCH</span>;
       default:
         return <span className="badge badge-review">AI PENDING</span>;
     }
   };
 
+  const totalSubs = verification?.corroboration?.submissionCount ?? 0;
+
   return (
-    <div style={{ marginBottom: '2rem' }}>
-      {/* LARGE HEADER BANNER */}
+    <div style={{ marginBottom: '2rem', borderRadius: '16px', overflow: 'hidden', border: '1px solid var(--border-subtle)', background: 'var(--bg-card)' }}>
+      {/* Clean Dark Architectural Header */}
       <div
         style={{
-          backgroundColor: '#0f172a',
-          color: '#ffffff',
-          borderRadius: '12px 12px 0 0',
+          background: '#060D1F',
+          color: '#FFFFFF',
           padding: '1.25rem 1.5rem',
           display: 'flex',
           justifyContent: 'space-between',
@@ -151,255 +151,199 @@ export const AIVerificationPanel: React.FC<AIVerificationPanelProps> = ({
         }}
       >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.2rem' }}>
-            <Sparkles size={18} className="text-amber-400" />
-            <span style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#fbbf24' }}>
-              AI-ASSISTED VERIFICATION ENGINE
-            </span>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#38BDF8', marginBottom: '0.25rem' }}>
+            <Sparkles size={14} /> AI-Assisted Verification Engine
           </div>
-          <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#ffffff', margin: 0 }}>
-            AI FLAGS — HUMANS DECIDE
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#FFFFFF', margin: 0 }}>
+            AI Flags — Humans Decide
           </h2>
-          <p style={{ fontSize: '0.82rem', color: '#94a3b8', marginTop: '0.2rem' }}>
-            Evidence pattern risk analysis strictly prioritizes projects for human inspection.
+          <p style={{ fontSize: '0.8rem', color: '#94A3B8', marginTop: '0.2rem' }}>
+            Advisory pattern analysis prioritizing field inspections for human officials.
           </p>
         </div>
 
         <button
+          type="button"
           onClick={handleRunAnalysis}
           disabled={analyzing}
-          className="btn-primary"
-          style={{ backgroundColor: '#2563eb', padding: '0.65rem 1.25rem', fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+          className="btn-accent"
+          style={{ padding: '0.55rem 1rem', fontSize: '0.84rem' }}
         >
-          <RefreshCw size={16} className={analyzing ? 'animate-spin' : ''} />
-          {analyzing ? 'Running Analysis...' : 'RUN AI-ASSISTED ANALYSIS'}
+          <RefreshCw size={15} className={analyzing ? 'animate-spin' : ''} />
+          <span>{analyzing ? 'Analyzing...' : 'Run AI Analysis'}</span>
         </button>
       </div>
 
       {!verification ? (
-        <div className="card" style={{ borderRadius: '0 0 12px 12px', textAlign: 'center', padding: '2.5rem', color: '#64748b' }}>
-          <p>No verification analysis run recorded yet for this project.</p>
-          <button onClick={handleRunAnalysis} disabled={analyzing} className="btn-primary" style={{ marginTop: '1rem' }}>
+        <div style={{ textAlign: 'center', padding: '2.5rem 1.5rem', color: 'var(--text-muted)' }}>
+          <p style={{ marginBottom: '1rem', fontSize: '0.92rem' }}>No verification analysis recorded yet for this project.</p>
+          <button type="button" onClick={handleRunAnalysis} disabled={analyzing} className="btn-primary">
             Run AI Verification Analysis
           </button>
         </div>
       ) : (
-        <div className="card" style={{ borderRadius: '0 0 12px 12px', borderTop: 'none' }}>
-          {/* NOTICE / FALLBACK BANNER */}
+        <div style={{ padding: '1.5rem' }}>
           {verification.aiNotice && (
             <div
               style={{
-                backgroundColor: verification.aiVisionUsed ? '#f0fdf4' : '#fffbeb',
-                border: verification.aiVisionUsed ? '1px solid #bbf7d0' : '1px solid #fde68a',
-                color: verification.aiVisionUsed ? '#166534' : '#92400e',
-                borderRadius: '8px',
-                padding: '0.75rem 1rem',
-                fontSize: '0.85rem',
+                background: verification.aiVisionUsed ? 'var(--color-green-light)' : 'var(--color-amber-light)',
+                border: `1px solid ${verification.aiVisionUsed ? 'var(--color-green-border)' : 'var(--color-amber-border)'}`,
+                color: verification.aiVisionUsed ? 'var(--color-green)' : 'var(--color-amber)',
+                borderRadius: '10px',
+                padding: '0.7rem 0.95rem',
+                fontSize: '0.82rem',
+                fontWeight: 600,
                 marginBottom: '1.25rem',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.5rem',
               }}
             >
-              <Info size={16} /> {verification.aiNotice}
+              <Info size={15} /> {verification.aiNotice}
             </div>
           )}
 
-          {/* DUAL SCORES & STATUS ROW */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
-            <div style={{ backgroundColor: '#f8fafc', padding: '1rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-              <span style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>
-                Verification Priority Score
+          {/* Dual Score Gauges + Status */}
+          <div className="grid-3" style={{ marginBottom: '1.5rem' }}>
+            <div style={{ background: 'var(--bg-subtle)', padding: '1rem', borderRadius: '12px', border: '1px solid var(--border-subtle)' }}>
+              <span style={{ fontSize: '0.72rem', color: 'var(--text-subtle)', fontWeight: 700, textTransform: 'uppercase' }}>
+                Priority Score
               </span>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem', marginTop: '0.3rem' }}>
-                <span style={{ fontSize: '2rem', fontWeight: 900, color: verification.priorityScore >= 60 ? '#dc2626' : verification.priorityScore >= 30 ? '#d97706' : '#16a34a' }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', marginTop: '0.25rem' }}>
+                <span className="font-display" style={{ fontSize: '2rem', fontWeight: 700, color: verification.priorityScore >= 60 ? 'var(--color-red)' : verification.priorityScore >= 30 ? 'var(--color-amber)' : 'var(--color-green)' }}>
                   {verification.priorityScore}
                 </span>
-                <span style={{ fontSize: '0.9rem', color: '#94a3b8' }}>/ 100</span>
+                <span className="font-mono" style={{ fontSize: '0.85rem', color: 'var(--text-subtle)' }}>/100</span>
               </div>
-              <p style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '0.2rem' }}>
-                Priority for official human inspection.
-              </p>
+              <div style={{ height: '5px', borderRadius: '999px', background: 'var(--bg-card-secondary)', overflow: 'hidden', marginTop: '0.5rem' }}>
+                <div style={{ width: `${Math.min(100, verification.priorityScore)}%`, height: '100%', background: verification.priorityScore >= 60 ? '#DC2626' : verification.priorityScore >= 30 ? '#D97706' : '#0B7A4B' }} />
+              </div>
             </div>
 
-            <div style={{ backgroundColor: '#f8fafc', padding: '1rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-              <span style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>
-                Evidence Confidence Score
+            <div style={{ background: 'var(--bg-subtle)', padding: '1rem', borderRadius: '12px', border: '1px solid var(--border-subtle)' }}>
+              <span style={{ fontSize: '0.72rem', color: 'var(--text-subtle)', fontWeight: 700, textTransform: 'uppercase' }}>
+                Evidence Confidence
               </span>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem', marginTop: '0.3rem' }}>
-                <span style={{ fontSize: '2rem', fontWeight: 900, color: '#2563eb' }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', marginTop: '0.25rem' }}>
+                <span className="font-display" style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--brand-primary)' }}>
                   {verification.confidenceScore}
                 </span>
-                <span style={{ fontSize: '0.9rem', color: '#94a3b8' }}>/ 100</span>
+                <span className="font-mono" style={{ fontSize: '0.85rem', color: 'var(--text-subtle)' }}>/100</span>
               </div>
-              <p style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '0.2rem' }}>
-                Based on unique citizens, location & integrity.
-              </p>
+              <div style={{ height: '5px', borderRadius: '999px', background: 'var(--bg-card-secondary)', overflow: 'hidden', marginTop: '0.5rem' }}>
+                <div style={{ width: `${Math.min(100, verification.confidenceScore)}%`, height: '100%', background: 'var(--brand-primary)' }} />
+              </div>
             </div>
 
-            <div style={{ backgroundColor: '#f8fafc', padding: '1rem', borderRadius: '10px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-              <span style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.4rem' }}>
-                Pattern Analysis Result
+            <div style={{ background: 'var(--bg-subtle)', padding: '1rem', borderRadius: '12px', border: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '0.45rem' }}>
+              <span style={{ fontSize: '0.72rem', color: 'var(--text-subtle)', fontWeight: 700, textTransform: 'uppercase' }}>
+                Pattern Result
               </span>
               <div>{getResultBadge(verification.result)}</div>
-              <span style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.4rem' }}>
+              <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
                 Human Status: <strong>{verification.humanStatus}</strong>
               </span>
             </div>
           </div>
 
-          {/* CORROBORATION METRICS SUMMARY GRID */}
-          <div style={{ backgroundColor: '#f1f5f9', padding: '1rem', borderRadius: '10px', marginBottom: '1.5rem' }}>
-            <h4 style={{ fontSize: '0.85rem', fontWeight: 700, color: '#334155', textTransform: 'uppercase', marginBottom: '0.75rem' }}>
-              Multi-Citizen Corroboration Breakdown
-            </h4>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.75rem', textAlign: 'center' }}>
-              <div style={{ backgroundColor: '#ffffff', padding: '0.6rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}>
-                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>{verification?.corroboration?.submissionCount ?? 0}</div>
-                <div style={{ fontSize: '0.72rem', color: '#64748b' }}>Total Submissions</div>
-              </div>
-              <div style={{ backgroundColor: '#ffffff', padding: '0.6rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}>
-                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#2563eb' }}>{verification?.corroboration?.independentCitizenCount ?? 0}</div>
-                <div style={{ fontSize: '0.72rem', color: '#64748b' }}>Independent Citizens</div>
-              </div>
-              <div style={{ backgroundColor: '#ffffff', padding: '0.6rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}>
-                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#16a34a' }}>{verification?.corroboration?.locationVerifiedCount ?? 0}</div>
-                <div style={{ fontSize: '0.72rem', color: '#64748b' }}>Near Project GPS</div>
-              </div>
-              <div style={{ backgroundColor: '#ffffff', padding: '0.6rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}>
-                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#dc2626' }}>{verification?.corroboration?.similarAnswerCount ?? 0}</div>
-                <div style={{ fontSize: '0.72rem', color: '#64748b' }}>Progress Mismatches</div>
-              </div>
-              <div style={{ backgroundColor: '#ffffff', padding: '0.6rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}>
-                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#64748b' }}>{verification?.corroboration?.exactDuplicateCount ?? 0}</div>
-                <div style={{ fontSize: '0.72rem', color: '#64748b' }}>Duplicates Discounted</div>
-              </div>
+          {/* Corroboration Breakdown */}
+          <div style={{ background: 'var(--bg-subtle)', padding: '1rem', borderRadius: '12px', border: '1px solid var(--border-subtle)', marginBottom: '1.5rem' }}>
+            <div style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-subtle)', textTransform: 'uppercase', marginBottom: '0.75rem' }}>
+              Multi-Citizen Corroboration
             </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '0.6rem', textAlign: 'center', marginBottom: '0.9rem' }}>
+              {[
+                { label: 'Submissions', val: totalSubs, color: 'var(--text-main)' },
+                { label: 'Unique Citizens', val: verification?.corroboration?.independentCitizenCount ?? 0, color: 'var(--brand-primary)' },
+                { label: 'Near GPS', val: verification?.corroboration?.locationVerifiedCount ?? 0, color: 'var(--color-green)' },
+                { label: 'Mismatches', val: verification?.corroboration?.similarAnswerCount ?? 0, color: 'var(--color-red)' },
+                { label: 'Duplicates', val: verification?.corroboration?.exactDuplicateCount ?? 0, color: 'var(--text-subtle)' },
+              ].map((m, i) => (
+                <div key={i} style={{ background: 'var(--bg-card)', padding: '0.55rem', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
+                  <div className="font-mono" style={{ fontSize: '1.15rem', fontWeight: 700, color: m.color }}>{m.val}</div>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{m.label}</div>
+                </div>
+              ))}
+            </div>
+
+            {totalSubs > 0 && (
+              <div style={{ height: '8px', background: 'var(--bg-card-secondary)', borderRadius: '999px', overflow: 'hidden', display: 'flex' }}>
+                <div style={{ width: `${((verification?.corroboration?.similarAnswerCount ?? 0) / totalSubs) * 100}%`, background: '#DC2626' }} />
+                <div style={{ width: `${((verification?.corroboration?.consistentAnswerCount ?? 0) / totalSubs) * 100}%`, background: '#0B7A4B' }} />
+                <div style={{ width: `${((verification?.corroboration?.unsureAnswerCount ?? 0) / totalSubs) * 100}%`, background: '#D97706' }} />
+                <div style={{ width: `${((verification?.corroboration?.exactDuplicateCount ?? 0) / totalSubs) * 100}%`, background: '#94A3B8' }} />
+              </div>
+            )}
           </div>
 
-          {/* OBSERVATIONS VISUAL BAR CHART */}
-          <div style={{ marginBottom: '1.5rem' }}>
-            <h4 style={{ fontSize: '0.85rem', fontWeight: 700, color: '#334155', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-              Citizen Field Observations Distribution
-            </h4>
-            <div style={{ height: '24px', backgroundColor: '#e2e8f0', borderRadius: '6px', overflow: 'hidden', display: 'flex', marginBottom: '0.5rem' }}>
-              {(verification?.corroboration?.submissionCount ?? 0) > 0 && (
-                <>
-                  <div
-                    style={{
-                      width: `${((verification?.corroboration?.similarAnswerCount ?? 0) / (verification?.corroboration?.submissionCount || 1)) * 100}%`,
-                      backgroundColor: '#ef4444',
-                    }}
-                    title={`Mismatch: ${verification?.corroboration?.similarAnswerCount ?? 0}`}
-                  />
-                  <div
-                    style={{
-                      width: `${((verification?.corroboration?.consistentAnswerCount ?? 0) / (verification?.corroboration?.submissionCount || 1)) * 100}%`,
-                      backgroundColor: '#22c55e',
-                    }}
-                    title={`Consistent: ${verification?.corroboration?.consistentAnswerCount ?? 0}`}
-                  />
-                  <div
-                    style={{
-                      width: `${((verification?.corroboration?.unsureAnswerCount ?? 0) / (verification?.corroboration?.submissionCount || 1)) * 100}%`,
-                      backgroundColor: '#f59e0b',
-                    }}
-                    title={`Unsure: ${verification?.corroboration?.unsureAnswerCount ?? 0}`}
-                  />
-                  <div
-                    style={{
-                      width: `${((verification?.corroboration?.exactDuplicateCount ?? 0) / (verification?.corroboration?.submissionCount || 1)) * 100}%`,
-                      backgroundColor: '#94a3b8',
-                    }}
-                    title={`Duplicates: ${verification?.corroboration?.exactDuplicateCount ?? 0}`}
-                  />
-                </>
-              )}
-            </div>
-            <div style={{ display: 'flex', gap: '1rem', fontSize: '0.78rem', color: '#475569', flexWrap: 'wrap' }}>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}><span style={{ width: 10, height: 10, backgroundColor: '#ef4444', borderRadius: '2px' }} /> Mismatch ({verification?.corroboration?.similarAnswerCount ?? 0})</span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}><span style={{ width: 10, height: 10, backgroundColor: '#22c55e', borderRadius: '2px' }} /> Consistent ({verification?.corroboration?.consistentAnswerCount ?? 0})</span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}><span style={{ width: 10, height: 10, backgroundColor: '#f59e0b', borderRadius: '2px' }} /> Unsure ({verification?.corroboration?.unsureAnswerCount ?? 0})</span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}><span style={{ width: 10, height: 10, backgroundColor: '#94a3b8', borderRadius: '2px' }} /> Duplicates Discounted ({verification?.corroboration?.exactDuplicateCount ?? 0})</span>
-            </div>
-          </div>
-
-          {/* EXPLAINABILITY RATIONALE */}
-          <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '1.25rem', marginBottom: '1.5rem' }}>
-            <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.75rem' }}>
-              WHY WAS THIS FLAGGED? (Plain-Language Explainability Rationale)
-            </h4>
-            <ul style={{ margin: 0, paddingLeft: '1.25rem', fontSize: '0.88rem', color: '#334155', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+          {/* Explainability Rationale */}
+          <div style={{ background: 'var(--bg-subtle)', border: '1px solid var(--border-subtle)', borderRadius: '12px', padding: '1.15rem', marginBottom: '1.25rem' }}>
+            <h4 style={{ fontSize: '0.88rem', fontWeight: 700, marginBottom: '0.6rem' }}>Explainability Rationale</h4>
+            <ul style={{ paddingLeft: '1.15rem', fontSize: '0.85rem', color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
               {(verification?.whyFlagged || verification?.explanation || ['Geotagged image evidence analyzed vs reported milestone target.']).map((bullet: string, idx: number) => (
                 <li key={idx}>{bullet}</li>
               ))}
             </ul>
-
-            <div style={{ marginTop: '1rem', paddingTop: '0.75rem', borderTop: '1px solid #cbd5e1', fontSize: '0.88rem' }}>
-              <strong style={{ color: '#0f172a' }}>Recommendation:</strong>{' '}
-              <span style={{ color: '#1e293b' }}>{verification?.recommendation || 'Priority high-risk site visit recommended for PWD inspection team.'}</span>
+            <div style={{ marginTop: '0.85rem', paddingTop: '0.7rem', borderTop: '1px solid var(--border-subtle)', fontSize: '0.84rem' }}>
+              <strong>Recommendation:</strong>{' '}
+              <span style={{ color: 'var(--text-secondary)' }}>
+                {verification?.recommendation || 'Schedule field inspection to verify ground status.'}
+              </span>
             </div>
           </div>
 
-          {/* HUMAN INSPECTOR ACTION CONTROLS */}
-          <div style={{ backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '8px', padding: '1.25rem', marginBottom: '1.5rem' }}>
-            <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#1e40af', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <UserCheck size={18} /> Human Inspector Decision Panel
-            </h4>
-            <p style={{ fontSize: '0.82rem', color: '#1e3a8a', marginBottom: '0.75rem' }}>
-              As an authorized inspection official, confirm ground status after site audit.
+          {/* Human Inspector Controls */}
+          <div style={{ background: 'var(--brand-primary-soft)', border: '1px solid var(--border-subtle)', borderRadius: '12px', padding: '1.15rem', marginBottom: '1.25rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 700, fontSize: '0.9rem', color: 'var(--brand-primary)', marginBottom: '0.4rem' }}>
+              <UserCheck size={17} /> Human Inspector Decision Panel
+            </div>
+            <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>
+              Record final human audit verdict after reviewing ground proof.
             </p>
 
-            <div style={{ marginBottom: '0.75rem' }}>
-              <input
-                type="text"
-                value={inspectorNotes}
-                onChange={(e) => setInspectorNotes(e.target.value)}
-                placeholder="Optional inspector site audit notes or reference ticket number..."
-                style={{
-                  width: '100%',
-                  padding: '0.5rem 0.75rem',
-                  borderRadius: '6px',
-                  border: '1px solid #cbd5e1',
-                  fontSize: '0.85rem',
-                }}
-              />
-            </div>
+            <input
+              type="text"
+              value={inspectorNotes}
+              onChange={(e) => setInspectorNotes(e.target.value)}
+              placeholder="Optional inspector site audit notes..."
+              style={{
+                width: '100%',
+                padding: '0.55rem 0.8rem',
+                borderRadius: '8px',
+                border: '1px solid var(--border-strong)',
+                background: 'var(--bg-card)',
+                color: 'var(--text-main)',
+                fontSize: '0.84rem',
+                marginBottom: '0.75rem',
+              }}
+            />
 
-            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
               <button
+                type="button"
                 onClick={() => handleHumanReviewAction('HUMAN_CONFIRMED')}
                 disabled={updatingHumanStatus}
                 className="btn-primary"
-                style={{ backgroundColor: '#dc2626', fontSize: '0.85rem', padding: '0.5rem 1rem' }}
+                style={{ background: '#DC2626', color: '#FFFFFF', fontSize: '0.82rem', padding: '0.5rem 0.95rem' }}
               >
-                Confirm Mismatch (Prioritize Physical Inspection)
+                Confirm Mismatch (Prioritize Inspection)
               </button>
-
               <button
+                type="button"
                 onClick={() => handleHumanReviewAction('HUMAN_REJECTED')}
                 disabled={updatingHumanStatus}
                 className="btn-outline"
-                style={{ borderColor: '#16a34a', color: '#16a34a', fontSize: '0.85rem', padding: '0.5rem 1rem' }}
+                style={{ borderColor: 'var(--color-green)', color: 'var(--color-green)', fontSize: '0.82rem', padding: '0.5rem 0.95rem' }}
               >
-                Mark Consistent (Close Alert)
+                Mark Consistent
               </button>
             </div>
           </div>
 
-          {/* SAFE AI DESIGN INFO PANEL */}
-          <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '1rem', fontSize: '0.82rem', color: '#475569' }}>
-            <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-              <ShieldCheck size={16} className="text-blue-600" /> SAFE AI & ETHICS GUARANTEES
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.5rem' }}>
-              <div>✓ AI does not decide corruption</div>
-              <div>✓ Multi-citizen corroboration required</div>
-              <div>✓ Duplicate evidence discounted</div>
-              <div>✓ No facial recognition / profiling</div>
-              <div>✓ Final decision with human engineer</div>
-              <div>✓ Immutable chained audit logging</div>
-            </div>
+          {/* Safe AI Footer */}
+          <div style={{ fontSize: '0.76rem', color: 'var(--text-subtle)', display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+            <ShieldCheck size={15} style={{ color: 'var(--brand-primary)' }} />
+            <span>Safe AI Guarantees: Advisory only • No facial recognition • Duplicate-discounted • Human-approved • Hash-chained audit log</span>
           </div>
         </div>
       )}

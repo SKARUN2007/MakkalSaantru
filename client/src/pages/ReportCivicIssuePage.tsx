@@ -580,25 +580,24 @@ export const ReportCivicIssuePage: React.FC = () => {
       
       {/* Top Header Card */}
       <div style={{
-        backgroundColor: '#02182b',
+        backgroundColor: '#060D1F',
         color: '#ffffff',
         borderRadius: '16px',
         padding: '1.5rem',
         marginBottom: '1.5rem',
-        boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
-        border: '1px solid #0a3a60'
+        border: '1px solid rgba(255,255,255,0.1)',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-            <div style={{ backgroundColor: 'rgba(251, 191, 36, 0.2)', padding: '0.5rem', borderRadius: '10px', color: '#fbbf24' }}>
-              <Camera size={24} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
+            <div style={{ backgroundColor: 'rgba(56, 189, 248, 0.14)', padding: '0.5rem', borderRadius: '10px', color: '#38BDF8' }}>
+              <Camera size={22} />
             </div>
             <div>
-              <h1 style={{ fontSize: '1.35rem', fontWeight: 800, margin: 0 }}>
-                {isTA ? 'குடிமைப் பிரச்சினையைப் புகாரளிக்கவும்' : 'REPORT A CIVIC ISSUE'}
+              <h1 style={{ fontSize: '1.35rem', fontWeight: 700, margin: 0 }}>
+                {isTA ? 'குடிமைப் பிரச்சினையைப் புகாரளிக்கவும்' : 'Report a Civic Issue'}
               </h1>
-              <p style={{ fontSize: '0.8rem', color: '#cbd5e1', margin: 0 }}>
-                {isTA ? 'புகைப்படம் எடுங்கள். துறை மற்றும் அதிகாரியை நாங்கள் கண்டறிகிறோம்.' : 'Take a photo. We will help identify the issue category and authority.'}
+              <p style={{ fontSize: '0.82rem', color: '#94A3B8', margin: 0 }}>
+                {isTA ? 'புகைப்படம் எடுங்கள். துறை மற்றும் அதிகாரியை நாங்கள் கண்டறிகிறோம்.' : 'Capture ground proof for automated AI routing and verified official receipt.'}
               </p>
             </div>
           </div>
@@ -683,12 +682,12 @@ export const ReportCivicIssuePage: React.FC = () => {
 
       {/* STEP 1: CAPTURE PROBLEM */}
       {step === 1 && (
-        <div className="card" style={{ padding: '1.75rem', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 4px 20px rgba(0,0,0,0.06)' }}>
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div className="card" style={{ padding: '1.75rem', borderRadius: '16px', border: '1px solid var(--border-subtle)', boxShadow: '0 4px 20px rgba(0,0,0,0.06)' }}>
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Camera style={{ color: '#2563eb' }} size={22} />
             {isTA ? 'நீங்கள் என்ன பிரச்சினையைக் கண்டீர்கள்?' : 'WHAT PROBLEM DID YOU NOTICE?'}
           </h2>
-          <p style={{ color: '#64748b', fontSize: '0.88rem', marginBottom: '1.5rem' }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginBottom: '1.5rem' }}>
             {isTA ? 'குடிமைப் பிரச்சினையைத் தெளிவாகப் புகைப்படம் எடுக்கவும் அல்லது பதிவேற்றவும்.' : 'Take a clear photo of the civic problem. You do not need to know the category yet.'}
           </p>
 
@@ -713,9 +712,9 @@ export const ReportCivicIssuePage: React.FC = () => {
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 className="btn btn-outline"
-                style={{ padding: '1.2rem 1rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', borderRadius: '12px', border: '2px solid #cbd5e1', color: '#1e293b' }}
+                style={{ padding: '1.2rem 1rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', borderRadius: '12px', border: '2px solid #cbd5e1', color: 'var(--text-main)' }}
               >
-                <Upload size={32} style={{ color: '#64748b' }} />
+                <Upload size={32} style={{ color: 'var(--text-muted)' }} />
                 <span style={{ fontWeight: 800, fontSize: '0.95rem' }}>{isTA ? 'படத்தைப் பதிவேற்றவும்' : 'UPLOAD PHOTO'}</span>
               </button>
             </div>
@@ -732,11 +731,11 @@ export const ReportCivicIssuePage: React.FC = () => {
           )}
 
           {/* Voice Record Section */}
-          <div style={{ backgroundColor: '#f8fafc', padding: '1rem', borderRadius: '12px', border: '1px solid #e2e8f0', marginBottom: '1.5rem' }}>
+          <div style={{ backgroundColor: 'var(--bg-surface)', padding: '1rem', borderRadius: '12px', border: '1px solid var(--border-subtle)', marginBottom: '1.5rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Mic size={20} style={{ color: '#dc2626' }} />
-                <span style={{ fontWeight: 700, fontSize: '0.9rem', color: '#1e293b' }}>
+                <span style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-main)' }}>
                   {isTA ? 'குரல் மூலம் கூறலாம் (விருப்பம்)' : 'RECORD VOICE OBSERVATION (OPTIONAL)'}
                 </span>
               </div>
@@ -745,7 +744,7 @@ export const ReportCivicIssuePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={startRecording}
-                  style={{ backgroundColor: '#fee2e2', color: '#991b1b', border: '1px solid #fca5a5', padding: '0.4rem 0.8rem', borderRadius: '8px', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
+                  style={{ backgroundColor: 'var(--color-red-light)', color: 'var(--color-red)', border: '1px solid var(--color-red-border)', padding: '0.4rem 0.8rem', borderRadius: '8px', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
                 >
                   <Mic size={14} /> {isTA ? 'பதிவுசெய்' : 'Record'}
                 </button>
@@ -769,7 +768,7 @@ export const ReportCivicIssuePage: React.FC = () => {
           {/* Short Description input with Speech Dictation */}
           <div style={{ marginBottom: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
-              <label style={{ fontWeight: 700, fontSize: '0.88rem', color: '#1e293b' }}>
+              <label style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--text-main)' }}>
                 {isTA ? 'சிறுகுறிப்பு (விருப்பம்)' : 'ADD SHORT DESCRIPTION (OPTIONAL)'}
               </label>
               <button
@@ -781,7 +780,7 @@ export const ReportCivicIssuePage: React.FC = () => {
                   gap: '0.35rem',
                   backgroundColor: isDictating ? '#dc2626' : 'rgba(251, 191, 36, 0.15)',
                   color: isDictating ? '#ffffff' : '#d97706',
-                  border: isDictating ? '1px solid #dc2626' : '1px solid #fde68a',
+                  border: isDictating ? '1px solid #dc2626' : '1px solid var(--color-amber-border)',
                   padding: '0.25rem 0.65rem',
                   borderRadius: '6px',
                   fontSize: '0.78rem',
@@ -799,7 +798,7 @@ export const ReportCivicIssuePage: React.FC = () => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder={isTA ? 'எடுத்துக்காட்டு: சாலையில் பெரிய குழி உள்ளது... (குரல் மூலமும் தட்டச்சு செய்யலாம்)' : 'e.g., Deep pothole near main bus stop area causing traffic blockage... (you can also dictate)'}
-              style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', minHeight: '80px' }}
+              style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', fontSize: '0.9rem', minHeight: '80px' }}
             />
           </div>
 
@@ -816,12 +815,12 @@ export const ReportCivicIssuePage: React.FC = () => {
 
       {/* STEP 2: LOCATION */}
       {step === 2 && (
-        <div className="card" style={{ padding: '1.75rem', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 4px 20px rgba(0,0,0,0.06)' }}>
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div className="card" style={{ padding: '1.75rem', borderRadius: '16px', border: '1px solid var(--border-subtle)', boxShadow: '0 4px 20px rgba(0,0,0,0.06)' }}>
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <MapPin style={{ color: '#dc2626' }} size={22} />
             {isTA ? 'பிரச்சினை எங்கே உள்ளது?' : 'WHERE IS THE PROBLEM?'}
           </h2>
-          <p style={{ color: '#64748b', fontSize: '0.88rem', marginBottom: '1.5rem' }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginBottom: '1.5rem' }}>
             {isTA ? 'உங்கள் சாதனத்தின் நேரடி GPS இருப்பிடத்தைப் பெறவும் அல்லது உங்கள் முகவரியைத் தேடவும்.' : 'Capture your live device GPS location, search your address, or specify details below.'}
           </p>
 
@@ -840,7 +839,7 @@ export const ReportCivicIssuePage: React.FC = () => {
               onClick={handleGetLocation}
               disabled={locatingGPS}
               className="btn btn-outline"
-              style={{ width: '100%', padding: '0.9rem', borderRadius: '12px', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', border: '2px solid #2563eb', color: '#2563eb', backgroundColor: '#eff6ff' }}
+              style={{ width: '100%', padding: '0.9rem', borderRadius: '12px', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', border: '2px solid #2563eb', color: '#2563eb', backgroundColor: 'var(--brand-primary-soft)' }}
             >
               <MapPin size={20} />
               {locatingGPS ? (isTA ? 'GPS பெறப்படுகிறது...' : 'Locating Real Device GPS...') : (isTA ? 'என் தற்போதைய நேரடி இருப்பிடத்தைப் பயன்படுத்து (GPS)' : 'USE MY LIVE GPS LOCATION')}
@@ -848,8 +847,8 @@ export const ReportCivicIssuePage: React.FC = () => {
           </div>
 
           {/* Option 2: Real Address Search Bar */}
-          <div style={{ backgroundColor: '#f8fafc', padding: '1rem', borderRadius: '12px', border: '1px solid #e2e8f0', marginBottom: '1.25rem' }}>
-            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 800, color: '#334155', marginBottom: '0.4rem' }}>
+          <div style={{ backgroundColor: 'var(--bg-surface)', padding: '1rem', borderRadius: '12px', border: '1px solid var(--border-subtle)', marginBottom: '1.25rem' }}>
+            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 800, color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
               🔍 {isTA ? 'உண்மையான முகவரி அல்லது இடத்தை தேடவும்' : 'SEARCH REAL ADDRESS OR PLACE'}
             </label>
             <div style={{ display: 'flex', gap: '0.5rem' }}>
@@ -859,7 +858,7 @@ export const ReportCivicIssuePage: React.FC = () => {
                 onChange={(e) => setSearchAddressQuery(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); handleSearchAddress(); } }}
                 placeholder={isTA ? 'எ.கா: அண்ணா நகர் சென்னை, அல்லது ராக்ஃபோர்ட் திருச்சி' : 'e.g., Anna Nagar Chennai, Rockfort Trichy, Ward 12 Coimbatore...'}
-                style={{ flex: 1, padding: '0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.88rem' }}
+                style={{ flex: 1, padding: '0.65rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', fontSize: '0.88rem' }}
               />
               <button
                 type="button"
@@ -912,9 +911,9 @@ export const ReportCivicIssuePage: React.FC = () => {
             </button>
 
             {showExactCoords && (
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', backgroundColor: '#f1f5f9', padding: '1rem', borderRadius: '10px', marginTop: '0.5rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', backgroundColor: 'var(--bg-card-secondary)', padding: '1rem', borderRadius: '10px', marginTop: '0.5rem' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#475569', marginBottom: '0.2rem' }}>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '0.2rem' }}>
                     {isTA ? 'அட்சரேகை (Latitude)' : 'Real Latitude (e.g. 13.0827)'}
                   </label>
                   <input
@@ -927,11 +926,11 @@ export const ReportCivicIssuePage: React.FC = () => {
                       setIsLiveGps(true);
                     }}
                     placeholder="e.g. 13.0827"
-                    style={{ width: '100%', padding: '0.6rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.88rem' }}
+                    style={{ width: '100%', padding: '0.6rem', borderRadius: '6px', border: '1px solid var(--border-subtle)', fontSize: '0.88rem' }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#475569', marginBottom: '0.2rem' }}>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '0.2rem' }}>
                     {isTA ? 'தீர்க்கரேகை (Longitude)' : 'Real Longitude (e.g. 80.2707)'}
                   </label>
                   <input
@@ -944,20 +943,20 @@ export const ReportCivicIssuePage: React.FC = () => {
                       setIsLiveGps(true);
                     }}
                     placeholder="e.g. 80.2707"
-                    style={{ width: '100%', padding: '0.6rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.88rem' }}
+                    style={{ width: '100%', padding: '0.6rem', borderRadius: '6px', border: '1px solid var(--border-subtle)', fontSize: '0.88rem' }}
                   />
                 </div>
               </div>
             )}
           </div>
 
-          <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: '1.25rem', marginBottom: '1.5rem' }}>
-            <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#1e293b', marginBottom: '0.75rem' }}>
+          <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '1.25rem', marginBottom: '1.5rem' }}>
+            <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '0.75rem' }}>
               {isTA ? 'இடம் / மைல்கல் விவரங்கள்' : 'CHOOSE / ENTER LOCATION DETAILS'}
             </h4>
 
             <div style={{ marginBottom: '1rem' }}>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#64748b', marginBottom: '0.2rem' }}>
+              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '0.2rem' }}>
                 {isTA ? 'அடையாளச் சின்னம் (Landmark / Street)' : 'Landmark / Nearby Building / Street'}
               </label>
               <input
@@ -965,13 +964,13 @@ export const ReportCivicIssuePage: React.FC = () => {
                 value={landmark}
                 onChange={(e) => setLandmark(e.target.value)}
                 placeholder={isTA ? 'எ.கா: பஸ் ஸ்டாண்ட் அருகில், காந்தி சாலை' : 'e.g., Near Main Bus Stand, Opp City Bank, Gandhi Road'}
-                style={{ width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }}
+                style={{ width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', fontSize: '0.9rem' }}
               />
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#64748b', marginBottom: '0.2rem' }}>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '0.2rem' }}>
                   {isTA ? 'பகுதி / வார்டு' : 'Area / Ward / Locality'}
                 </label>
                 <input
@@ -979,12 +978,12 @@ export const ReportCivicIssuePage: React.FC = () => {
                   value={areaLocality}
                   onChange={(e) => setAreaLocality(e.target.value)}
                   placeholder={isTA ? 'எ.கா: வார்டு 12, அண்ணா நகர்' : 'e.g., Ward 12, Anna Nagar'}
-                  style={{ width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }}
+                  style={{ width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', fontSize: '0.9rem' }}
                 />
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#64748b', marginBottom: '0.2rem' }}>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '0.2rem' }}>
                   {isTA ? 'நகரம் / மாவட்டம்' : 'City / District'}
                 </label>
                 <input
@@ -992,7 +991,7 @@ export const ReportCivicIssuePage: React.FC = () => {
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder={isTA ? 'எ.கா: திருச்சி, சென்னை, கோவை' : 'e.g., Tiruchirappalli, Chennai, Coimbatore'}
-                  style={{ width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }}
+                  style={{ width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', fontSize: '0.9rem' }}
                 />
               </div>
             </div>
@@ -1020,48 +1019,48 @@ export const ReportCivicIssuePage: React.FC = () => {
 
       {/* STEP 3 & STEP 4: AI DETECTION & CONFIRMATION */}
       {(step === 3 || step === 4) && (
-        <div className="card" style={{ padding: '1.75rem', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 4px 20px rgba(0,0,0,0.06)' }}>
+        <div className="card" style={{ padding: '1.75rem', borderRadius: '16px', border: '1px solid var(--border-subtle)', boxShadow: '0 4px 20px rgba(0,0,0,0.06)' }}>
           {isClassifying ? (
             <div style={{ textAlign: 'center', padding: '3rem 1rem' }}>
               <RefreshCw size={40} className="spin-animation" style={{ color: '#2563eb', marginBottom: '1rem' }} />
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-main)' }}>
                 {isTA ? 'AI பார்வை பகுப்பாய்வு நடைபெறுகிறது...' : 'AI-ASSISTED ISSUE DETECTION IN PROGRESS...'}
               </h3>
-              <p style={{ color: '#64748b', fontSize: '0.88rem', marginTop: '0.5rem' }}>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginTop: '0.5rem' }}>
                 Analyzing photo features and location parameters...
               </p>
             </div>
           ) : (
             <div>
               {/* AI Detection Result Header */}
-              <div style={{ backgroundColor: '#eff6ff', border: '1.5px solid #93c5fd', padding: '1.25rem', borderRadius: '12px', marginBottom: '1.5rem' }}>
+              <div style={{ backgroundColor: 'var(--brand-primary-soft)', border: '1.5px solid #93c5fd', padding: '1.25rem', borderRadius: '12px', marginBottom: '1.5rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
                   <Sparkles size={22} style={{ color: '#2563eb' }} />
-                  <span style={{ fontSize: '0.85rem', fontWeight: 800, color: '#1d4ed8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <span style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--brand-primary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     {isTA ? 'நாங்கள் கணித்த பிரிவு:' : 'WE THINK THIS MAY BE:'}
                   </span>
                 </div>
 
                 {aiResult ? (
                   <div>
-                    <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#0f172a', margin: '0.2rem 0 0.5rem 0' }}>
+                    <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: 'var(--text-main)', margin: '0.2rem 0 0.5rem 0' }}>
                       {CIVIC_CATEGORIES.find(c => c.key === selectedCategory)?.[isTA ? 'labelTA' : 'labelEN'] || selectedCategory}
                     </h2>
                     <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', marginBottom: '0.5rem' }}>
                       <span style={{ backgroundColor: '#2563eb', color: '#fff', fontSize: '0.75rem', fontWeight: 800, padding: '0.25rem 0.6rem', borderRadius: '6px' }}>
                         {selectedIssueType}
                       </span>
-                      <span style={{ backgroundColor: '#dcfce7', color: '#15803d', fontSize: '0.75rem', fontWeight: 800, padding: '0.25rem 0.6rem', borderRadius: '6px' }}>
+                      <span style={{ backgroundColor: 'var(--color-green-light)', color: 'var(--color-green)', fontSize: '0.75rem', fontWeight: 800, padding: '0.25rem 0.6rem', borderRadius: '6px' }}>
                         {Math.round((aiResult.confidence || 0.88) * 100)}% Confidence
                       </span>
                     </div>
-                    <p style={{ fontSize: '0.88rem', color: '#334155', margin: 0, fontStyle: 'italic' }}>
+                    <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', margin: 0, fontStyle: 'italic' }}>
                       "{aiResult.description || 'Civic issue detected from photo evidence.'}"
                     </p>
                   </div>
                 ) : (
                   <div>
-                    <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#0f172a', margin: '0.2rem 0 0.5rem 0' }}>
+                    <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: 'var(--text-main)', margin: '0.2rem 0 0.5rem 0' }}>
                       {CIVIC_CATEGORIES.find(c => c.key === selectedCategory)?.[isTA ? 'labelTA' : 'labelEN'] || 'Road & Pavement'}
                     </h2>
                     <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', marginBottom: '0.5rem' }}>
@@ -1075,42 +1074,42 @@ export const ReportCivicIssuePage: React.FC = () => {
 
               {/* CROSS-DEPARTMENT CASE DETECTION CARD */}
               {crossDomainResult && crossDomainResult.isMultiDomain && (
-                <div style={{ backgroundColor: '#f0fdf4', border: '1.5px solid #86efac', padding: '1.25rem', borderRadius: '12px', marginBottom: '1.5rem' }}>
+                <div style={{ backgroundColor: 'var(--color-green-light)', border: '1.5px solid #86efac', padding: '1.25rem', borderRadius: '12px', marginBottom: '1.5rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
                     <span style={{ fontSize: '1.2rem' }}>🧩</span>
-                    <span style={{ fontSize: '0.85rem', fontWeight: 800, color: '#15803d', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                    <span style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--color-green)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                       {isTA ? 'ஒருங்கிணைந்த குடிமை ஆய்வு பரிந்துரைக்கப்படுகிறது' : 'COORDINATED REVIEW SUGGESTED'}
                     </span>
                   </div>
 
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: 900, color: '#0f172a', margin: '0.2rem 0 0.75rem 0' }}>
+                  <h3 style={{ fontSize: '1.05rem', fontWeight: 900, color: 'var(--text-main)', margin: '0.2rem 0 0.75rem 0' }}>
                     {isTA ? 'நாங்கள் கண்டறிந்தவை (WE IDENTIFIED):' : 'WE IDENTIFIED:'}
                   </h3>
 
-                  <div style={{ backgroundColor: '#ffffff', padding: '0.85rem', borderRadius: '8px', border: '1px solid #bbf7d0', marginBottom: '0.75rem' }}>
-                    <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase' }}>
+                  <div style={{ backgroundColor: 'var(--bg-card)', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--color-green-border)', marginBottom: '0.75rem' }}>
+                    <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                       {isTA ? 'முதன்மை பிரிவு (PRIMARY ISSUE)' : 'PRIMARY ISSUE'}
                     </div>
-                    <div style={{ fontSize: '1rem', fontWeight: 800, color: '#0f172a' }}>
+                    <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-main)' }}>
                       {CIVIC_CATEGORIES.find(c => c.key === selectedCategory)?.[isTA ? 'labelTA' : 'labelEN'] || selectedCategory} ({selectedIssueType})
                     </div>
                   </div>
 
                   {crossDomainResult.relatedDomains.map((rel: any, idx: number) => (
-                    <div key={idx} style={{ backgroundColor: '#ffffff', padding: '0.85rem', borderRadius: '8px', border: '1px solid #bbf7d0', marginBottom: '0.75rem' }}>
+                    <div key={idx} style={{ backgroundColor: 'var(--bg-card)', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--color-green-border)', marginBottom: '0.75rem' }}>
                       <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#059669', textTransform: 'uppercase' }}>
                         {isTA ? 'தொடர்புடைய சாத்தியமான பிரிவு (POSSIBLY RELATED ISSUE)' : 'POSSIBLY RELATED ISSUE'}
                       </div>
-                      <div style={{ fontSize: '1rem', fontWeight: 800, color: '#0f172a' }}>
+                      <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-main)' }}>
                         {CIVIC_CATEGORIES.find(c => c.key === rel.domain)?.[isTA ? 'labelTA' : 'labelEN'] || rel.domain}
                       </div>
-                      <p style={{ fontSize: '0.82rem', color: '#475569', margin: '0.25rem 0 0 0', fontStyle: 'italic' }}>
+                      <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '0.25rem 0 0 0', fontStyle: 'italic' }}>
                         "{rel.reason}"
                       </p>
                     </div>
                   ))}
 
-                  <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#166534', margin: '0.75rem 0' }}>
+                  <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-green)', margin: '0.75rem 0' }}>
                     "{isTA ? 'இந்த பிரச்சினை ஒன்றுக்கும் மேற்பட்ட குடிமைச் சேவைகளுடன் தொடர்புடையதாக இருக்கலாம்.' : 'This issue may involve more than one civic service.'}"
                   </div>
 
@@ -1125,14 +1124,14 @@ export const ReportCivicIssuePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setShowCategoryPicker(true)}
-                      style={{ flex: 1, backgroundColor: '#f1f5f9', color: '#334155', border: '1px solid #cbd5e1', padding: '0.65rem', borderRadius: '8px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}
+                      style={{ flex: 1, backgroundColor: 'var(--bg-card-secondary)', color: 'var(--text-secondary)', border: '1px solid var(--border-subtle)', padding: '0.65rem', borderRadius: '8px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}
                     >
                       ✏️ {isTA ? 'மாற்று' : 'CHANGE'}
                     </button>
                     <button
                       type="button"
                       onClick={() => setCitizenConfirmedCrossDomain(false)}
-                      style={{ flex: 1, backgroundColor: !citizenConfirmedCrossDomain ? '#e2e8f0' : '#f8fafc', color: '#475569', border: '1px solid #cbd5e1', padding: '0.65rem', borderRadius: '8px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}
+                      style={{ flex: 1, backgroundColor: !citizenConfirmedCrossDomain ? '#e2e8f0' : '#f8fafc', color: 'var(--text-muted)', border: '1px solid var(--border-subtle)', padding: '0.65rem', borderRadius: '8px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}
                     >
                       ❓ {isTA ? 'நிச்சயமில்லை' : 'NOT SURE'}
                     </button>
@@ -1142,7 +1141,7 @@ export const ReportCivicIssuePage: React.FC = () => {
 
               {/* Confirmation / Change Category */}
               <div style={{ marginBottom: '1.5rem' }}>
-                <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.75rem' }}>
+                <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '0.75rem' }}>
                   {isTA ? 'இது சரியானதா?' : 'IS THIS CORRECT?'}
                 </h4>
 
@@ -1159,14 +1158,14 @@ export const ReportCivicIssuePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setShowCategoryPicker(true)}
-                      style={{ flex: 1, backgroundColor: '#f1f5f9', color: '#334155', border: '1px solid #cbd5e1', padding: '0.75rem', borderRadius: '10px', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem' }}
+                      style={{ flex: 1, backgroundColor: 'var(--bg-card-secondary)', color: 'var(--text-secondary)', border: '1px solid var(--border-subtle)', padding: '0.75rem', borderRadius: '10px', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem' }}
                     >
                       <Edit3 size={18} /> {isTA ? 'பிரிவை மாற்றவும்' : 'CHANGE CATEGORY'}
                     </button>
                   </div>
                 ) : (
-                  <div style={{ backgroundColor: '#f8fafc', padding: '1rem', borderRadius: '12px', border: '1px solid #cbd5e1' }}>
-                    <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '0.75rem' }}>
+                  <div style={{ backgroundColor: 'var(--bg-surface)', padding: '1rem', borderRadius: '12px', border: '1px solid var(--border-subtle)' }}>
+                    <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.75rem' }}>
                       {isTA ? 'பொருத்தமான குடிமைப் பிரிவைத் தேர்ந்தெடுக்கவும்:' : 'Select Closest Civic Category:'}
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: '0.65rem' }}>
@@ -1182,7 +1181,7 @@ export const ReportCivicIssuePage: React.FC = () => {
                           style={{
                             padding: '0.6rem',
                             borderRadius: '8px',
-                            border: selectedCategory === cat.key ? '2px solid #2563eb' : '1px solid #e2e8f0',
+                            border: selectedCategory === cat.key ? '2px solid #2563eb' : '1px solid var(--border-subtle)',
                             backgroundColor: selectedCategory === cat.key ? '#eff6ff' : '#ffffff',
                             color: selectedCategory === cat.key ? '#1d4ed8' : '#334155',
                             fontWeight: 700,
@@ -1200,7 +1199,7 @@ export const ReportCivicIssuePage: React.FC = () => {
               </div>
 
               {/* Authority Directory Result */}
-              <div style={{ backgroundColor: '#fafafa', border: '1px solid #e2e8f0', padding: '1.25rem', borderRadius: '12px', marginBottom: '1.5rem' }}>
+              <div style={{ backgroundColor: '#fafafa', border: '1px solid var(--border-subtle)', padding: '1.25rem', borderRadius: '12px', marginBottom: '1.5rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
                   <Building2 size={20} style={{ color: '#059669' }} />
                   <span style={{ fontSize: '0.85rem', fontWeight: 800, color: '#047857', textTransform: 'uppercase' }}>
@@ -1209,17 +1208,17 @@ export const ReportCivicIssuePage: React.FC = () => {
                 </div>
 
                 {isRouting ? (
-                  <div style={{ fontSize: '0.85rem', color: '#64748b' }}>Routing authority directory...</div>
+                  <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Routing authority directory...</div>
                 ) : authorityResult ? (
                   <div>
-                    <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', margin: '0.2rem 0' }}>
+                    <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-main)', margin: '0.2rem 0' }}>
                       {authorityResult.authority.name}
                     </h3>
-                    <div style={{ fontSize: '0.8rem', color: '#475569', margin: '0.2rem 0' }}>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '0.2rem 0' }}>
                       📍 Jurisdiction: <strong>{authorityResult.authority.jurisdiction}</strong> | Contact: {authorityResult.authority.contactMethod || 'Civic Helpdesk'}
                     </div>
                     {authorityResult.authority.isDemo && (
-                      <span style={{ fontSize: '0.7rem', backgroundColor: '#fef3c7', color: '#b45309', padding: '0.15rem 0.5rem', borderRadius: '4px', fontWeight: 800, display: 'inline-block', marginTop: '0.4rem' }}>
+                      <span style={{ fontSize: '0.7rem', backgroundColor: 'var(--color-amber-light)', color: '#b45309', padding: '0.15rem 0.5rem', borderRadius: '4px', fontWeight: 800, display: 'inline-block', marginTop: '0.4rem' }}>
                         DEMO AUTHORITY DIRECTORY MATCH
                       </span>
                     )}
@@ -1246,15 +1245,15 @@ export const ReportCivicIssuePage: React.FC = () => {
 
       {/* STEP 5 & STEP 6: COMPLAINT GENERATION, REVIEW & OUTPUT */}
       {(step === 5 || step === 6) && (
-        <div className="card" style={{ padding: '1.75rem', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 4px 20px rgba(0,0,0,0.06)' }}>
+        <div className="card" style={{ padding: '1.75rem', borderRadius: '16px', border: '1px solid var(--border-subtle)', boxShadow: '0 4px 20px rgba(0,0,0,0.06)' }}>
           {!submissionSuccess ? (
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '0.75rem' }}>
                 <div>
                   <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase' }}>
                     {isTA ? 'அறிக்கை ஐடி:' : 'MAKKALSAANTRU REPORT ID:'}
                   </span>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0f172a', margin: 0 }}>
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--text-main)', margin: 0 }}>
                     {reportCode || 'MS-CIV-2026-00124'}
                   </h3>
                 </div>
@@ -1263,14 +1262,14 @@ export const ReportCivicIssuePage: React.FC = () => {
                 </span>
               </div>
 
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#1e293b', marginBottom: '0.75rem' }}>
+              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '0.75rem' }}>
                 {isTA ? 'புகாரைச் சரிபார்க்கவும்:' : 'REVIEW YOUR FORMAL COMPLAINT DRAFT:'}
               </h3>
 
               {/* Formated Complaint Box */}
               <div style={{
-                backgroundColor: '#f8fafc',
-                border: '1px solid #cbd5e1',
+                backgroundColor: 'var(--bg-surface)',
+                border: '1px solid var(--border-subtle)',
                 borderLeft: '4px solid #2563eb',
                 borderRadius: '8px',
                 padding: '1.25rem',
@@ -1334,19 +1333,19 @@ export const ReportCivicIssuePage: React.FC = () => {
           ) : (
             /* SUCCESS SCREEN */
             <div style={{ textAlign: 'center', padding: '1.5rem 0' }}>
-              <div style={{ width: '64px', height: '64px', backgroundColor: '#dcfce7', color: '#16a34a', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem auto' }}>
+              <div style={{ width: '64px', height: '64px', backgroundColor: 'var(--color-green-light)', color: '#16a34a', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem auto' }}>
                 <CheckCircle2 size={36} />
               </div>
 
-              <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#0f172a', marginBottom: '0.5rem' }}>
+              <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: 'var(--text-main)', marginBottom: '0.5rem' }}>
                 {isTA ? 'மக்கள் சான்று அறிக்கை தயாராக உள்ளது!' : 'YOUR MAKKALSAANTRU REPORT IS READY'}
               </h2>
 
-              <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
                 MakkalSaantru Report ID: <strong>{reportCode}</strong>
               </p>
 
-              <div style={{ backgroundColor: '#f8fafc', padding: '1.25rem', borderRadius: '12px', border: '1px solid #e2e8f0', textAlign: 'left', marginBottom: '1.5rem', fontSize: '0.88rem' }}>
+              <div style={{ backgroundColor: 'var(--bg-surface)', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-subtle)', textAlign: 'left', marginBottom: '1.5rem', fontSize: '0.88rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#16a34a', fontWeight: 700, marginBottom: '0.4rem' }}>
                   ✓ Issue classified ({selectedCategory} - {selectedIssueType})
                 </div>

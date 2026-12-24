@@ -49,12 +49,12 @@ export const MyAssignedCasesPage: React.FC = () => {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
               <span className="badge badge-review">ROLE: INSPECTOR</span>
-              <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Assigned Cases Scope</span>
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Assigned Cases Scope</span>
             </div>
-            <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a' }}>
+            <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-main)' }}>
               My Assigned Inspection Cases
             </h1>
-            <p style={{ color: '#64748b', fontSize: '0.95rem' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>
               Authorized cases assigned specifically to your inspector account for site audit & decision recording.
             </p>
           </div>
@@ -65,11 +65,11 @@ export const MyAssignedCasesPage: React.FC = () => {
         </div>
 
         {loading ? (
-          <div className="card" style={{ padding: '3rem', textAlign: 'center', color: '#64748b' }}>
+          <div className="card" style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
             Loading your assigned inspection cases...
           </div>
         ) : cases.length === 0 ? (
-          <div className="card" style={{ padding: '3rem', textAlign: 'center', color: '#64748b' }}>
+          <div className="card" style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
             No cases assigned to your account yet.
           </div>
         ) : (
@@ -78,17 +78,17 @@ export const MyAssignedCasesPage: React.FC = () => {
               <div key={c.id} className="card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-                    <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', backgroundColor: '#eff6ff', padding: '0.2rem 0.6rem', borderRadius: '4px' }}>
+                    <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563eb', backgroundColor: 'var(--brand-primary-soft)', padding: '0.2rem 0.6rem', borderRadius: '4px' }}>
                       {c.category} • Code: {c.verificationCode || c.id}
                     </span>
                     <span className="badge badge-consistent">Priority Score: {c.priorityScore}/100</span>
                   </div>
 
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.5rem' }}>
+                  <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.5rem' }}>
                     {c.title}
                   </h3>
 
-                  <div style={{ backgroundColor: '#f8fafc', padding: '0.75rem', borderRadius: '6px', border: '1px solid #f1f5f9', marginBottom: '1rem', fontSize: '0.82rem', color: '#334155' }}>
+                  <div style={{ backgroundColor: 'var(--bg-surface)', padding: '0.75rem', borderRadius: '6px', border: '1px solid #f1f5f9', marginBottom: '1rem', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
                     <div>Reported Milestone: <strong>{c.reportedProgress}%</strong></div>
                     <div>AI Pattern Result: <strong>{c.result}</strong></div>
                     <div>Human Status: <strong>{c.humanStatus}</strong></div>

@@ -336,7 +336,7 @@ export const VerificationPage: React.FC = () => {
         await savePendingEvidence(localItem);
         setOfflineSavedItem(localItem);
       } catch (err: any) {
-        setError(isTA ? 'ஆஃப்லைன் அறிக்கை சேமிப்பில் தவறு ஏற்பட்டது.' : 'Failed to save report offline in IndexedDB.');
+        setError(isTA ? 'ஆஃப்லைன் அறிக்கை சேமிப்பில் தவறு ஏற்பட்டது.' : 'Failed to save report offline on this device.');
       } finally {
         setSubmitting(false);
       }
@@ -462,7 +462,7 @@ export const VerificationPage: React.FC = () => {
                 fontSize: '0.82rem',
                 backgroundColor: lowDataMode ? '#16a34a' : '#ffffff',
                 color: lowDataMode ? '#ffffff' : '#475569',
-                border: lowDataMode ? '1px solid #16a34a' : '1px solid #cbd5e1',
+                border: lowDataMode ? '1px solid #16a34a' : '1px solid var(--border-subtle)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.4rem',
@@ -480,9 +480,9 @@ export const VerificationPage: React.FC = () => {
               borderRadius: '8px',
               fontWeight: 700,
               fontSize: '0.85rem',
-              backgroundColor: '#eff6ff',
-              color: '#1e40af',
-              border: '1px solid #bfdbfe',
+              backgroundColor: 'var(--brand-primary-soft)',
+              color: 'var(--brand-primary)',
+              border: '1px solid var(--border-strong)',
               display: 'flex',
               alignItems: 'center',
               gap: '0.4rem',
@@ -493,20 +493,20 @@ export const VerificationPage: React.FC = () => {
         </div>
 
         {/* Main Verification Card */}
-        <div className="card" style={{ boxShadow: 'var(--shadow-lg)', border: simpleMode ? '3px solid #0f172a' : '1px solid #cbd5e1' }}>
+        <div className="card" style={{ boxShadow: 'var(--shadow-lg)', border: simpleMode ? '3px solid #0f172a' : '1px solid var(--border-subtle)' }}>
           {/* Header */}
-          <div style={{ borderBottom: '1px solid #e2e8f0', paddingBottom: '1.25rem', marginBottom: '1.75rem' }}>
+          <div style={{ borderBottom: '1px solid var(--border-subtle)', paddingBottom: '1.25rem', marginBottom: '1.75rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span className="badge badge-consistent" style={{ fontSize: '0.8rem' }}>
                 {isTA ? `வேலை இலக்கு: ${currentMilestone}%` : `MILESTONE TARGET: ${currentMilestone}%`}
               </span>
-              <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                 {isTA ? 'பொதுமக்கள் ஆதாரப் படிவம்' : 'PUBLIC PROOF FORM'}
               </span>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.5rem' }}>
-              <h1 style={{ fontSize: simpleMode ? '2.2rem' : '1.75rem', fontWeight: 800, color: '#0f172a' }}>
+              <h1 style={{ fontSize: simpleMode ? '2.2rem' : '1.75rem', fontWeight: 800, color: 'var(--text-main)' }}>
                 {t('verify_project')}
               </h1>
               <button
@@ -518,8 +518,8 @@ export const VerificationPage: React.FC = () => {
                 <Volume2 size={20} />
               </button>
             </div>
-            <p style={{ color: '#64748b', fontSize: simpleMode ? '1.1rem' : '0.95rem', marginTop: '0.25rem' }}>
-              {translatedProject?.title || (isTA ? 'கிராமச் சாலை மேம்பாட்டுத் திட்டம்' : 'Village Road Improvement (DEMO)')}
+            <p style={{ color: 'var(--text-muted)', fontSize: simpleMode ? '1.1rem' : '0.95rem', marginTop: '0.25rem' }}>
+              {translatedProject?.title || (isTA ? 'கிராமச் சாலை மேம்பாட்டுத் திட்டம்' : 'Village Road Improvement')}
             </p>
           </div>
 
@@ -528,11 +528,11 @@ export const VerificationPage: React.FC = () => {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            backgroundColor: '#f8fafc',
+            backgroundColor: 'var(--bg-surface)',
             padding: '0.75rem 1rem',
             borderRadius: '8px',
             marginBottom: '1.75rem',
-            border: '1px solid #e2e8f0',
+            border: '1px solid var(--border-subtle)',
             flexWrap: 'wrap',
             gap: '0.5rem'
           }}>
@@ -559,7 +559,7 @@ export const VerificationPage: React.FC = () => {
                 }}>
                   {step.num}
                 </div>
-                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#1e293b' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-main)' }}>
                   {step.label}
                 </span>
                 {idx < 5 && <span style={{ color: '#cbd5e1', fontSize: '0.8rem', marginLeft: '0.25rem' }}>→</span>}
@@ -571,21 +571,21 @@ export const VerificationPage: React.FC = () => {
           {project?.contractorSubmissions && project.contractorSubmissions.length > 0 && (
             <div
               style={{
-                backgroundColor: '#fffbeb',
+                backgroundColor: 'var(--color-amber-light)',
                 border: '2px solid #fde68a',
                 borderRadius: '12px',
                 padding: '1.25rem',
                 marginBottom: '1.75rem',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', color: '#92400e', fontWeight: 800, fontSize: '0.85rem', textTransform: 'uppercase' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', color: 'var(--color-amber)', fontWeight: 800, fontSize: '0.85rem', textTransform: 'uppercase' }}>
                 <HardHat size={18} style={{ color: '#d97706' }} />
                 {isTA ? 'ஒப்பந்ததாரர் பணி முன்னேற்ற சான்று சரிபார்ப்பு' : 'CORROBORATING CONTRACTOR PROGRESS EVIDENCE'}
               </div>
-              <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', marginBottom: '4px' }}>
+              <div style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '4px' }}>
                 {project.contractorSubmissions[0].title}
               </div>
-              <div style={{ backgroundColor: '#ffffff', border: '1px solid #fef08a', padding: '8px 12px', borderRadius: '6px', fontSize: '0.9rem', fontStyle: 'italic', color: '#334155', marginBottom: '10px' }}>
+              <div style={{ backgroundColor: 'var(--bg-card)', border: '1px solid #fef08a', padding: '8px 12px', borderRadius: '6px', fontSize: '0.9rem', fontStyle: 'italic', color: 'var(--text-secondary)', marginBottom: '10px' }}>
                 "{project.contractorSubmissions[0].claim}"
               </div>
               <div style={{ fontSize: '0.8rem', color: '#78350f', display: 'flex', alignItems: 'center', gap: '4px' }}>
@@ -596,9 +596,9 @@ export const VerificationPage: React.FC = () => {
 
           <form onSubmit={handleSubmit}>
             {/* STEP 1: PHOTO EVIDENCE */}
-            <div style={{ marginBottom: '2.25rem', backgroundColor: '#f8fafc', padding: '1.25rem', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
+            <div style={{ marginBottom: '2.25rem', backgroundColor: 'var(--bg-surface)', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-subtle)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
-                <h3 style={{ fontSize: simpleMode ? '1.3rem' : '1.05rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <h3 style={{ fontSize: simpleMode ? '1.3rem' : '1.05rem', fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <Camera size={20} style={{ color: '#2563eb' }} /> 📷 1. {t('take_photo')}
                 </h3>
                 <button
@@ -638,15 +638,15 @@ export const VerificationPage: React.FC = () => {
 
               {photoPreview && (
                 <div style={{ marginTop: '1rem' }}>
-                  <img src={photoPreview} alt="Ground Evidence Preview" style={{ width: '100%', maxHeight: '280px', objectFit: 'cover', borderRadius: '8px', border: '1px solid #cbd5e1' }} />
+                  <img src={photoPreview} alt="Ground Evidence Preview" style={{ width: '100%', maxHeight: '280px', objectFit: 'cover', borderRadius: '8px', border: '1px solid var(--border-subtle)' }} />
                 </div>
               )}
             </div>
 
             {/* STEP 2: VOICE OBSERVATION */}
-            <div style={{ marginBottom: '2.25rem', backgroundColor: '#f8fafc', padding: '1.25rem', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
+            <div style={{ marginBottom: '2.25rem', backgroundColor: 'var(--bg-surface)', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-subtle)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
-                <h3 style={{ fontSize: simpleMode ? '1.3rem' : '1.05rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <h3 style={{ fontSize: simpleMode ? '1.3rem' : '1.05rem', fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <Mic size={20} style={{ color: '#d97706' }} /> 🎤 2. {t('voice_observation')}
                 </h3>
                 <button
@@ -699,7 +699,7 @@ export const VerificationPage: React.FC = () => {
               </div>
 
               {audioUrl && (
-                <div style={{ marginTop: '0.75rem', backgroundColor: '#ffffff', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
+                <div style={{ marginTop: '0.75rem', backgroundColor: 'var(--bg-card)', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
                   <audio src={audioUrl} controls style={{ width: '80%' }} />
                   <button type="button" onClick={clearAudio} style={{ color: '#dc2626', fontWeight: 600, fontSize: '0.85rem' }}>
                     {isTA ? 'நீக்கு' : 'Clear'}
@@ -711,15 +711,15 @@ export const VerificationPage: React.FC = () => {
             {/* STEP 3: SIMPLE QUESTIONS */}
             <div style={{ marginBottom: '2.25rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <h3 style={{ fontSize: simpleMode ? '1.3rem' : '1.05rem', fontWeight: 800, color: '#0f172a' }}>
+                <h3 style={{ fontSize: simpleMode ? '1.3rem' : '1.05rem', fontWeight: 800, color: 'var(--text-main)' }}>
                   {t('simple_questions')}
                 </h3>
               </div>
 
               {/* Q1 */}
-              <div style={{ marginBottom: '1.25rem', padding: '1rem', backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
+              <div style={{ marginBottom: '1.25rem', padding: '1rem', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: '10px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-                  <p style={{ fontWeight: 700, fontSize: simpleMode ? '1.1rem' : '0.95rem', color: '#0f172a' }}>
+                  <p style={{ fontWeight: 700, fontSize: simpleMode ? '1.1rem' : '0.95rem', color: 'var(--text-main)' }}>
                     1. {t('q1')}
                   </p>
                   <button type="button" onClick={() => speakGuidance(t('q1'), language)} style={{ color: '#2563eb' }}>
@@ -741,7 +741,7 @@ export const VerificationPage: React.FC = () => {
                         fontSize: simpleMode ? '1.1rem' : '0.9rem',
                         fontWeight: 800,
                         borderRadius: '8px',
-                        border: visibleWork === item.val ? '2px solid #2563eb' : '1px solid #cbd5e1',
+                        border: visibleWork === item.val ? '2px solid #2563eb' : '1px solid var(--border-subtle)',
                         backgroundColor: visibleWork === item.val ? '#eff6ff' : '#ffffff',
                         color: visibleWork === item.val ? '#1e40af' : '#334155',
                       }}
@@ -753,9 +753,9 @@ export const VerificationPage: React.FC = () => {
               </div>
 
               {/* Q2 */}
-              <div style={{ marginBottom: '1.25rem', padding: '1rem', backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
+              <div style={{ marginBottom: '1.25rem', padding: '1rem', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: '10px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-                  <p style={{ fontWeight: 700, fontSize: simpleMode ? '1.1rem' : '0.95rem', color: '#0f172a' }}>
+                  <p style={{ fontWeight: 700, fontSize: simpleMode ? '1.1rem' : '0.95rem', color: 'var(--text-main)' }}>
                     2. {t('q2')}
                   </p>
                   <button type="button" onClick={() => speakGuidance(t('q2'), language)} style={{ color: '#2563eb' }}>
@@ -777,7 +777,7 @@ export const VerificationPage: React.FC = () => {
                         fontSize: simpleMode ? '1.1rem' : '0.9rem',
                         fontWeight: 800,
                         borderRadius: '8px',
-                        border: milestoneMatch === item.val ? '2px solid #2563eb' : '1px solid #cbd5e1',
+                        border: milestoneMatch === item.val ? '2px solid #2563eb' : '1px solid var(--border-subtle)',
                         backgroundColor: milestoneMatch === item.val ? '#eff6ff' : '#ffffff',
                         color: milestoneMatch === item.val ? '#1e40af' : '#334155',
                       }}
@@ -789,9 +789,9 @@ export const VerificationPage: React.FC = () => {
               </div>
 
               {/* Q3 */}
-              <div style={{ marginBottom: '1.25rem', padding: '1rem', backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
+              <div style={{ marginBottom: '1.25rem', padding: '1rem', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: '10px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-                  <p style={{ fontWeight: 700, fontSize: simpleMode ? '1.1rem' : '0.95rem', color: '#0f172a' }}>
+                  <p style={{ fontWeight: 700, fontSize: simpleMode ? '1.1rem' : '0.95rem', color: 'var(--text-main)' }}>
                     3. {t('q3')}
                   </p>
                   <button type="button" onClick={() => speakGuidance(t('q3'), language)} style={{ color: '#2563eb' }}>
@@ -813,7 +813,7 @@ export const VerificationPage: React.FC = () => {
                         fontSize: simpleMode ? '1.1rem' : '0.9rem',
                         fontWeight: 800,
                         borderRadius: '8px',
-                        border: usableMaintained === item.val ? '2px solid #2563eb' : '1px solid #cbd5e1',
+                        border: usableMaintained === item.val ? '2px solid #2563eb' : '1px solid var(--border-subtle)',
                         backgroundColor: usableMaintained === item.val ? '#eff6ff' : '#ffffff',
                         color: usableMaintained === item.val ? '#1e40af' : '#334155',
                       }}
@@ -828,7 +828,7 @@ export const VerificationPage: React.FC = () => {
             {/* STEP 4: OPTIONAL COMMENT */}
             <div style={{ marginBottom: '2.25rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
-                <h3 style={{ fontSize: simpleMode ? '1.3rem' : '1.05rem', fontWeight: 800, color: '#0f172a' }}>
+                <h3 style={{ fontSize: simpleMode ? '1.3rem' : '1.05rem', fontWeight: 800, color: 'var(--text-main)' }}>
                   {t('optional_comment')}
                 </h3>
                 <button
@@ -848,16 +848,16 @@ export const VerificationPage: React.FC = () => {
                   width: '100%',
                   padding: '0.75rem',
                   borderRadius: '8px',
-                  border: '1px solid #cbd5e1',
+                  border: '1px solid var(--border-subtle)',
                   fontSize: simpleMode ? '1.1rem' : '0.95rem',
                 }}
               />
             </div>
 
             {/* GPS LOCATION SECTION */}
-            <div style={{ marginBottom: '2rem', backgroundColor: '#f0fdf4', border: '1.5px solid #bbf7d0', padding: '1.25rem', borderRadius: '12px', boxShadow: '0 2px 8px rgba(22, 163, 74, 0.08)' }}>
+            <div style={{ marginBottom: '2rem', backgroundColor: 'var(--color-green-light)', border: '1.5px solid #bbf7d0', padding: '1.25rem', borderRadius: '12px', boxShadow: '0 2px 8px rgba(22, 163, 74, 0.08)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.65rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#166534', margin: 0, display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                <h4 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--color-green)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                   <MapPin size={19} style={{ color: '#16a34a' }} /> {t('location')}
                 </h4>
                 {locationProvided && (
@@ -866,7 +866,7 @@ export const VerificationPage: React.FC = () => {
                   </span>
                 )}
               </div>
-              <p style={{ fontSize: '0.88rem', color: '#15803d', marginBottom: '1rem', fontWeight: 600 }}>
+              <p style={{ fontSize: '0.88rem', color: 'var(--color-green)', marginBottom: '1rem', fontWeight: 600 }}>
                 {locationStatus}
               </p>
               <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
@@ -875,7 +875,7 @@ export const VerificationPage: React.FC = () => {
                   onClick={requestLocation}
                   disabled={locating}
                   className="btn-outline"
-                  style={{ backgroundColor: '#ffffff', borderColor: '#16a34a', color: '#15803d', fontSize: '0.85rem', fontWeight: 700, gap: '0.4rem', padding: '0.5rem 1rem', borderRadius: '6px' }}
+                  style={{ backgroundColor: 'var(--bg-card)', borderColor: '#16a34a', color: 'var(--color-green)', fontSize: '0.85rem', fontWeight: 700, gap: '0.4rem', padding: '0.5rem 1rem', borderRadius: '6px' }}
                 >
                   <Globe size={15} /> {locating ? (isTA ? 'GPS பெறப்படுகிறது...' : 'Capturing GPS...') : (isTA ? 'என் நேரடி இடத்தைப் பயன்படுத்து' : 'Use My Live Location')}
                 </button>
@@ -883,7 +883,7 @@ export const VerificationPage: React.FC = () => {
             </div>
 
             {/* PRIVACY NOTICE */}
-            <div style={{ backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '8px', padding: '0.85rem 1rem', marginBottom: '2rem', fontSize: '0.82rem', color: '#1e40af', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div style={{ backgroundColor: 'var(--brand-primary-soft)', border: '1px solid var(--border-strong)', borderRadius: '8px', padding: '0.85rem 1rem', marginBottom: '2rem', fontSize: '0.82rem', color: 'var(--brand-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <Lock size={16} style={{ flexShrink: 0 }} />
               <span>
                 <strong>{isTA ? 'தனியுரிமை அறிவிப்பு:' : 'Privacy Notice:'}</strong> {t('privacy_notice')}
@@ -914,15 +914,15 @@ export const VerificationPage: React.FC = () => {
         <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.75)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, padding: '1rem' }}>
           <div className="card" style={{ maxWidth: '520px', width: '100%', borderTop: '5px solid #16a34a', boxShadow: 'var(--shadow-lg)' }}>
             <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-              <div style={{ display: 'inline-flex', padding: '0.75rem', backgroundColor: '#f0fdf4', borderRadius: '50%', marginBottom: '0.75rem' }}>
+              <div style={{ display: 'inline-flex', padding: '0.75rem', backgroundColor: 'var(--color-green-light)', borderRadius: '50%', marginBottom: '0.75rem' }}>
                 <CheckCircle2 size={36} style={{ color: '#16a34a' }} />
               </div>
-              <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a' }}>
+              <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-main)' }}>
                 {isTA ? 'ஆதாரம் வெற்றிகரமாக சமர்ப்பிக்கப்பட்டது' : 'Evidence Submitted Successfully'}
               </h2>
             </div>
 
-            <div style={{ backgroundColor: '#f8fafc', padding: '1rem', borderRadius: '8px', border: '1px solid #e2e8f0', marginBottom: '1.5rem', fontSize: '0.85rem' }}>
+            <div style={{ backgroundColor: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', marginBottom: '1.5rem', fontSize: '0.85rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                 <span>{isTA ? 'ஆதார எண்:' : 'Evidence ID:'}</span>
                 <strong style={{ fontFamily: 'monospace' }}>{submittedResult.evidence?.id}</strong>
@@ -949,18 +949,18 @@ export const VerificationPage: React.FC = () => {
         <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.75)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, padding: '1rem' }}>
           <div className="card" style={{ maxWidth: '520px', width: '100%', borderTop: '5px solid #d97706', boxShadow: 'var(--shadow-lg)' }}>
             <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-              <div style={{ display: 'inline-flex', padding: '0.75rem', backgroundColor: '#fffbeb', borderRadius: '50%', marginBottom: '0.75rem' }}>
+              <div style={{ display: 'inline-flex', padding: '0.75rem', backgroundColor: 'var(--color-amber-light)', borderRadius: '50%', marginBottom: '0.75rem' }}>
                 <Clock size={36} style={{ color: '#d97706' }} />
               </div>
-              <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0f172a' }}>
+              <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-main)' }}>
                 {isTA ? 'இந்தச் சாதனத்தில் பாதுகாப்பாகச் சேமிக்கப்பட்டது' : 'Saved Securely on This Device'}
               </h2>
-              <p style={{ color: '#64748b', fontSize: '0.9rem', marginTop: '0.25rem' }}>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '0.25rem' }}>
                 {isTA ? 'இணைய இணைப்பு கிடைத்ததும் சேவையகத்திற்கு அனுப்பப்படும்.' : 'Waiting for internet connection to transmit to backend server.'}
               </p>
             </div>
 
-            <div style={{ backgroundColor: '#fffbeb', border: '1px solid #fde68a', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem', fontSize: '0.85rem' }}>
+            <div style={{ backgroundColor: 'var(--color-amber-light)', border: '1px solid var(--color-amber-border)', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem', fontSize: '0.85rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                 <span>{isTA ? 'உள்ளூர் வரிசை எண்:' : 'Local Queue ID:'}</span>
                 <strong style={{ fontFamily: 'monospace' }}>{offlineSavedItem.localId}</strong>
@@ -975,7 +975,7 @@ export const VerificationPage: React.FC = () => {
               <Link to="/citizen/pending" className="btn-primary" style={{ flex: 1, justifyContent: 'center', backgroundColor: '#d97706' }}>
                 {isTA ? 'நிலுவை வரிசையைப் பார்க்க' : 'View Pending Queue'}
               </Link>
-              <button onClick={() => setOfflineSavedItem(null)} className="btn-outline" style={{ flex: 1, borderColor: '#cbd5e1', color: '#0f172a' }}>
+              <button onClick={() => setOfflineSavedItem(null)} className="btn-outline" style={{ flex: 1, borderColor: 'var(--border-subtle)', color: 'var(--text-main)' }}>
                 {isTA ? 'மூடுக' : 'Close'}
               </button>
             </div>

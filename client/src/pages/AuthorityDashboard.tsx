@@ -406,52 +406,36 @@ export const AuthorityDashboard: React.FC = () => {
 
   return (
     <div style={{ paddingBottom: '3rem' }}>
-      {/* Official Government Authority & PWD Inspection Banner */}
+      {/* Clean Architectural DPI Header */}
       <div style={{
-        background: `linear-gradient(135deg, rgba(2, 24, 43, 0.94) 0%, rgba(0, 43, 73, 0.88) 50%, rgba(2, 24, 43, 0.96) 100%), url('/hero_bg.png')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        background: '#060D1F',
         color: '#ffffff',
-        padding: '3rem 0 3.5rem',
-        marginBottom: '2.5rem',
-        borderBottom: '4px solid #FBBF24',
-        boxShadow: 'inset 0 -30px 40px rgba(0,0,0,0.5)',
+        padding: '3rem 0 3.25rem',
+        marginBottom: '2.25rem',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
       }}>
         <div className="container">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1.5rem' }}>
             <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.3rem 0.85rem', backgroundColor: 'rgba(251, 191, 36, 0.2)', border: '1px solid rgba(251, 191, 36, 0.4)', borderRadius: '9999px', color: '#fbbf24', fontSize: '0.8rem', fontWeight: 800, marginBottom: '1rem' }}>
-                <TnEmblem size={24} /> {isTA ? 'தமிழ்நாடு அரசு • PWD செயற்பொறியாளர் கள ஆய்வு தளம்' : 'GOVERNMENT OF TAMIL NADU • EXECUTIVE ENGINEER PORTAL'}
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', color: '#38BDF8', fontSize: '0.74rem', fontWeight: 600, letterSpacing: '0.07em', textTransform: 'uppercase', marginBottom: '0.65rem' }}>
+                <ShieldCheck size={14} /> {isTA ? 'ஆய்வாளர் & அதிகாரிகள் மையம்' : 'Authority Intelligence Suite'}
               </div>
-              <h1 style={{ fontSize: '2.4rem', fontWeight: 900, color: '#ffffff', margin: '0 0 0.5rem', letterSpacing: '-0.02em' }}>
+              <h1 style={{ fontSize: '2.35rem', fontWeight: 700, color: '#ffffff', margin: '0 0 0.5rem' }}>
                 {isTA ? 'அதிகாரிகள் கள ஆய்வுக் கூடம்' : 'Authority Inspection Dashboard'}
               </h1>
-              <p style={{ color: '#cbd5e1', fontSize: '1rem', margin: 0, maxWidth: '680px' }}>
-                {isTA 
-                  ? 'நேரலை AI இடர் பகுப்பாய்வு வரிசை, புவி-குறிச்சொல் சான்றளிப்பு தொகுப்பு மற்றும் அதிகாரப்பூர்வ மனித ஆய்வுக் கூடம்.' 
-                  : 'Real-time AI risk queues, geotagged evidence synthesis, explanatory cards, and official human milestone approval.'}
+              <p style={{ color: '#94A3B8', fontSize: '0.98rem', margin: 0, maxWidth: '640px' }}>
+                {isTA
+                  ? 'மூன்று ஆதார ஒப்பீடு, முன்னுரிமைப் பட்டியல் மற்றும் கள ஆய்வு ஒப்புதல்.'
+                  : 'Three-source evidence comparison, priority triage queues, and human milestone sign-off.'}
               </p>
             </div>
 
-            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-              <Link 
-                to="/authority/trust-view" 
-                className="btn" 
-                style={{ 
-                  backgroundColor: '#fbbf24', 
-                  color: '#002B49', 
-                  borderColor: '#f59e0b', 
-                  fontWeight: 800,
-                  fontSize: '0.92rem',
-                  gap: '0.5rem', 
-                  padding: '0.75rem 1.35rem', 
-                  borderRadius: '8px',
-                  boxShadow: '0 4px 12px rgba(251, 191, 36, 0.3)',
-                  display: 'inline-flex',
-                  alignItems: 'center'
-                }}
-              >
-                <ShieldCheck size={18} style={{ color: '#002B49' }} /> {isTA ? 'AI இடர் வரைபடம் & ஆய்வு →' : 'AI Explainability & Risk Map →'}
+            <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
+              <Link to="/authority/inspection-routes" className="btn-secondary-glass">
+                <Navigation size={15} /> {isTA ? 'ஆய்வுப் பாதை' : 'Route Planner'}
+              </Link>
+              <Link to="/authority/civic-map" className="btn-accent">
+                <MapPin size={15} /> {isTA ? 'புவிசார் வரைபடம்' : 'Civic GIS Map'}
               </Link>
             </div>
           </div>
@@ -464,14 +448,14 @@ export const AuthorityDashboard: React.FC = () => {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
               <span className="badge badge-review">{isTA ? 'கள ஆய்வு அதிகாரம்' : 'ROLE: INSPECTION AUTHORITY'}</span>
-              <span style={{ fontSize: '0.8rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                 <ShieldCheck size={14} style={{ color: '#2563eb' }} /> {isTA ? 'கட்டுப்பாட்டு அறை & ஆய்வு வரிசை' : 'Command Dashboard & Inspection Queue'}
               </span>
             </div>
-            <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0f172a', margin: '0.2rem 0' }}>
+            <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--text-main)', margin: '0.2rem 0' }}>
               {isTA ? 'கள ஆய்வு & தணிக்கை கட்டுப்பாட்டு அறை' : 'Field Inspection & Audit Command Center'}
             </h2>
-            <p style={{ color: '#64748b', fontSize: '0.92rem', margin: 0 }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', margin: 0 }}>
               {isTA 
                 ? 'பொதுமக்கள் பதிவேற்றிய சான்றுகள் மற்றும் AI ஒப்பீட்டு முடிவுகளை அடிப்படையாகக் கொண்டு கள ஆய்வுகளை மேற்கொள்ளலாம்.' 
                 : 'Transform citizen evidence & AI verification patterns into prioritized human inspection decisions.'}
@@ -485,10 +469,10 @@ export const AuthorityDashboard: React.FC = () => {
             <Link to="/authority/inspection-routes" className="btn-primary" style={{ backgroundColor: '#16a34a', color: '#ffffff', display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '0.5rem 1rem', borderRadius: '6px', fontSize: '0.88rem', fontWeight: 800 }}>
               <Navigation size={16} /> {isTA ? 'ஆய்வுப் பாதை திட்டமிடுபவர்' : 'Route Planner'}
             </Link>
-            <Link to="/authority/my-cases" className="btn-outline" style={{ borderColor: '#cbd5e1', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '0.5rem 1rem', borderRadius: '6px', fontSize: '0.88rem' }}>
+            <Link to="/authority/my-cases" className="btn-outline" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '0.5rem 1rem', borderRadius: '6px', fontSize: '0.88rem' }}>
               <UserCheck size={16} /> {isTA ? 'எனக்கு ஒதுக்கீடு செய்யப்பட்டவை' : 'My Assigned Cases'}
             </Link>
-            <Link to="/admin/audit" className="btn-outline" style={{ borderColor: '#cbd5e1', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '0.5rem 1rem', borderRadius: '6px', fontSize: '0.88rem' }}>
+            <Link to="/admin/audit" className="btn-outline" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '0.5rem 1rem', borderRadius: '6px', fontSize: '0.88rem' }}>
               <ListOrdered size={16} /> {isTA ? 'தணிக்கைப் பதிவேடு' : 'Audit Logs'}
             </Link>
           </div>
@@ -497,16 +481,16 @@ export const AuthorityDashboard: React.FC = () => {
         {/* TOP SUMMARY METRIC CARDS */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem', marginBottom: '2rem' }}>
           <div className="card" style={{ padding: '1.25rem' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
               {isTA ? 'மொத்த திட்டங்கள்' : 'Total Public Projects'}
             </span>
-            <div style={{ fontSize: '2rem', fontWeight: 900, color: '#0f172a', marginTop: '0.2rem' }}>
+            <div style={{ fontSize: '2rem', fontWeight: 900, color: 'var(--text-main)', marginTop: '0.2rem' }}>
               {summary ? summary.totalProjects : 5}
             </div>
-            <span style={{ fontSize: '0.75rem', color: '#64748b' }}>{isTA ? 'கண்காணிக்கப்படும் பணிகள்' : 'Monitored Infrastructure'}</span>
+            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{isTA ? 'கண்காணிக்கப்படும் பணிகள்' : 'Monitored Infrastructure'}</span>
           </div>
 
-          <div className="card" style={{ padding: '1.25rem', backgroundColor: '#fffbeb', border: '1px solid #fde68a' }}>
+          <div className="card" style={{ padding: '1.25rem', backgroundColor: 'var(--color-amber-light)', border: '1px solid var(--color-amber-border)' }}>
             <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#b45309', textTransform: 'uppercase' }}>
               {isTA ? 'ஆய்வுக்குரியவை' : 'Requiring Review'}
             </span>
@@ -516,40 +500,40 @@ export const AuthorityDashboard: React.FC = () => {
             <span style={{ fontSize: '0.75rem', color: '#b45309' }}>{isTA ? 'சான்று வேறுபாடு உள்ளவை' : 'Pattern Discrepancies'}</span>
           </div>
 
-          <div className="card" style={{ padding: '1.25rem', backgroundColor: '#fef2f2', border: '1px solid #fecaca' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#b91c1c', textTransform: 'uppercase' }}>
+          <div className="card" style={{ padding: '1.25rem', backgroundColor: 'var(--color-red-light)', border: '1px solid var(--color-red-border)' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-red)', textTransform: 'uppercase' }}>
               {isTA ? 'உயர் இடர் எச்சரிக்கை' : 'High Priority Alerts'}
             </span>
             <div style={{ fontSize: '2rem', fontWeight: 900, color: '#dc2626', marginTop: '0.2rem' }}>
               {summary ? summary.highPriorityCount : 1}
             </div>
-            <span style={{ fontSize: '0.75rem', color: '#b91c1c' }}>{isTA ? 'இடர் மதிப்பெண் ≥ 60' : 'Score ≥ 60 / Mismatch'}</span>
+            <span style={{ fontSize: '0.75rem', color: 'var(--color-red)' }}>{isTA ? 'இடர் மதிப்பெண் ≥ 60' : 'Score ≥ 60 / Mismatch'}</span>
           </div>
 
-          <div className="card" style={{ padding: '1.25rem', backgroundColor: '#eff6ff', border: '1px solid #bfdbfe' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#1e40af', textTransform: 'uppercase' }}>
+          <div className="card" style={{ padding: '1.25rem', backgroundColor: 'var(--brand-primary-soft)', border: '1px solid var(--border-strong)' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--brand-primary)', textTransform: 'uppercase' }}>
               {isTA ? 'நிலுவையில் உள்ள ஆய்வுகள்' : 'Pending Inspections'}
             </span>
             <div style={{ fontSize: '2rem', fontWeight: 900, color: '#2563eb', marginTop: '0.2rem' }}>
               {summary ? summary.pendingInspectionsCount : 2}
             </div>
-            <span style={{ fontSize: '0.75rem', color: '#1e40af' }}>{isTA ? 'கள ஆய்வு எதிர்பார்க்கப்படுகிறது' : 'Awaiting Site Audit'}</span>
+            <span style={{ fontSize: '0.75rem', color: 'var(--brand-primary)' }}>{isTA ? 'கள ஆய்வு எதிர்பார்க்கப்படுகிறது' : 'Awaiting Site Audit'}</span>
           </div>
 
-          <div className="card" style={{ padding: '1.25rem', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#15803d', textTransform: 'uppercase' }}>
+          <div className="card" style={{ padding: '1.25rem', backgroundColor: 'var(--color-green-light)', border: '1px solid var(--color-green-border)' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-green)', textTransform: 'uppercase' }}>
               {isTA ? 'ஒப்புதல் அளிக்கப்பட்டவை' : 'Resolved Cases'}
             </span>
             <div style={{ fontSize: '2rem', fontWeight: 900, color: '#16a34a', marginTop: '0.2rem' }}>
               {summary ? summary.resolvedCount : 2}
             </div>
-            <span style={{ fontSize: '0.75rem', color: '#15803d' }}>{isTA ? 'அதிகாரி உறுதி செய்தது' : 'Human Confirmed / Closed'}</span>
+            <span style={{ fontSize: '0.75rem', color: 'var(--color-green)' }}>{isTA ? 'அதிகாரி உறுதி செய்தது' : 'Human Confirmed / Closed'}</span>
           </div>
         </div>
 
         {/* RESOURCE INTELLIGENCE METRICS BANNER */}
         {resourceMetrics && (
-          <div style={{ backgroundColor: '#0f172a', borderRadius: '12px', padding: '1.25rem 1.5rem', color: '#ffffff', marginBottom: '1.5rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '1rem', border: '1px solid #1e293b' }}>
+          <div style={{ backgroundColor: '#0B1224', borderRadius: '12px', padding: '1.25rem 1.5rem', color: '#ffffff', marginBottom: '1.5rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '1rem', border: '1px solid #1e293b' }}>
             <div>
               <div style={{ fontSize: '0.75rem', color: '#94a3b8', fontWeight: 700, textTransform: 'uppercase' }}>{isTA ? 'திறந்த புகார்கள்' : 'Open Reports'}</div>
               <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#38bdf8', marginTop: '2px' }}>{resourceMetrics.openCases || priorityQueue.length}</div>
@@ -588,7 +572,7 @@ export const AuthorityDashboard: React.FC = () => {
               fontWeight: 800,
               fontSize: '0.9rem',
               cursor: 'pointer',
-              border: activeTab === 'PRIORITY_QUEUE' ? '2px solid #dc2626' : '1px solid #cbd5e1',
+              border: activeTab === 'PRIORITY_QUEUE' ? '2px solid #dc2626' : '1px solid var(--border-subtle)',
               backgroundColor: activeTab === 'PRIORITY_QUEUE' ? '#fef2f2' : '#ffffff',
               color: activeTab === 'PRIORITY_QUEUE' ? '#991b1b' : '#475569',
               display: 'flex',
@@ -614,7 +598,7 @@ export const AuthorityDashboard: React.FC = () => {
               fontWeight: 800,
               fontSize: '0.9rem',
               cursor: 'pointer',
-              border: activeTab === 'RESOLUTION_QUEUE' ? '2px solid #2563eb' : '1px solid #cbd5e1',
+              border: activeTab === 'RESOLUTION_QUEUE' ? '2px solid #2563eb' : '1px solid var(--border-subtle)',
               backgroundColor: activeTab === 'RESOLUTION_QUEUE' ? '#eff6ff' : '#ffffff',
               color: activeTab === 'RESOLUTION_QUEUE' ? '#1e40af' : '#475569',
               display: 'flex',
@@ -640,7 +624,7 @@ export const AuthorityDashboard: React.FC = () => {
               fontWeight: 800,
               fontSize: '0.9rem',
               cursor: 'pointer',
-              border: activeTab === 'PROJECTS' ? '2px solid #475569' : '1px solid #cbd5e1',
+              border: activeTab === 'PROJECTS' ? '2px solid #475569' : '1px solid var(--border-subtle)',
               backgroundColor: activeTab === 'PROJECTS' ? '#f8fafc' : '#ffffff',
               color: activeTab === 'PROJECTS' ? '#0f172a' : '#475569',
               display: 'flex',
@@ -661,7 +645,7 @@ export const AuthorityDashboard: React.FC = () => {
               fontWeight: 800,
               fontSize: '0.9rem',
               cursor: 'pointer',
-              border: activeTab === 'CITIZEN_SUBMISSIONS' ? '2px solid #16a34a' : '1px solid #cbd5e1',
+              border: activeTab === 'CITIZEN_SUBMISSIONS' ? '2px solid #16a34a' : '1px solid var(--border-subtle)',
               backgroundColor: activeTab === 'CITIZEN_SUBMISSIONS' ? '#f0fdf4' : '#ffffff',
               color: activeTab === 'CITIZEN_SUBMISSIONS' ? '#15803d' : '#475569',
               display: 'flex',
@@ -685,7 +669,7 @@ export const AuthorityDashboard: React.FC = () => {
               fontWeight: 800,
               fontSize: '0.9rem',
               cursor: 'pointer',
-              border: activeTab === 'CROSS_DOMAIN' ? '2px solid #059669' : '1px solid #cbd5e1',
+              border: activeTab === 'CROSS_DOMAIN' ? '2px solid #059669' : '1px solid var(--border-subtle)',
               backgroundColor: activeTab === 'CROSS_DOMAIN' ? '#ecfdf5' : '#ffffff',
               color: activeTab === 'CROSS_DOMAIN' ? '#047857' : '#475569',
               display: 'flex',
@@ -713,7 +697,7 @@ export const AuthorityDashboard: React.FC = () => {
               fontWeight: 800,
               fontSize: '0.9rem',
               cursor: 'pointer',
-              border: activeTab === 'CONTRACTOR_PROGRESS' ? '2px solid #d97706' : '1px solid #cbd5e1',
+              border: activeTab === 'CONTRACTOR_PROGRESS' ? '2px solid #d97706' : '1px solid var(--border-subtle)',
               backgroundColor: activeTab === 'CONTRACTOR_PROGRESS' ? '#fef3c7' : '#ffffff',
               color: activeTab === 'CONTRACTOR_PROGRESS' ? '#92400e' : '#475569',
               display: 'flex',
@@ -734,7 +718,7 @@ export const AuthorityDashboard: React.FC = () => {
         {/* TAB 0: CONTRACTOR PROGRESS VERIFICATION QUEUE */}
         {activeTab === 'CONTRACTOR_PROGRESS' && (
           <div className="card" style={{ padding: '0', overflow: 'hidden', marginBottom: '2.5rem', borderTop: '4px solid #d97706' }}>
-            <div style={{ padding: '1.25rem 1.5rem', backgroundColor: '#0f172a', color: '#ffffff', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+            <div style={{ padding: '1.25rem 1.5rem', backgroundColor: '#0B1224', color: '#ffffff', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
               <div>
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 900, margin: 0, color: '#ffffff', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <FileText size={22} style={{ color: '#fbbf24' }} />
@@ -752,7 +736,7 @@ export const AuthorityDashboard: React.FC = () => {
                   {
                     id: 'sub-demo-1',
                     projectId: 'proj-demo-1',
-                    projectTitle: 'Village Road Improvement (DEMO)',
+                    projectTitle: 'Village Road Improvement',
                     stageName: 'Road Base Work',
                     title: 'Road base layer completed for approximately 500 metres',
                     claim: 'Crushed stone aggregate base layer laid, compacted, and ready for asphalt surfacing.',
@@ -770,7 +754,7 @@ export const AuthorityDashboard: React.FC = () => {
                   {
                     id: 'sub-demo-2',
                     projectId: 'proj-demo-3',
-                    projectTitle: 'Public Streetlight Installation (DEMO)',
+                    projectTitle: 'Public Streetlight Installation',
                     stageName: 'Auto-Dimming Sensor Calibration',
                     title: 'Solar streetlight poles & smart sensors installed',
                     claim: 'All 120 solar LED streetlights erected with auto-dimming sensors active.',
@@ -786,21 +770,21 @@ export const AuthorityDashboard: React.FC = () => {
                     aiConfidence: 0.88,
                   }
                 ]).map((sub: any) => (
-                  <div key={sub.id} style={{ border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1.25rem', backgroundColor: '#ffffff', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+                  <div key={sub.id} style={{ border: '1px solid var(--border-subtle)', borderRadius: '12px', padding: '1.25rem', backgroundColor: 'var(--bg-card)', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-                      <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#d97706', backgroundColor: '#fef3c7', padding: '0.2rem 0.6rem', borderRadius: '9999px' }}>
+                      <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#d97706', backgroundColor: 'var(--color-amber-light)', padding: '0.2rem 0.6rem', borderRadius: '9999px' }}>
                         STAGE: {sub.stageName || sub.stage?.name || 'Road Base Work'}
                       </span>
-                      <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                      <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                         v{sub.version || 1} • {sub.submittedAt ? new Date(sub.submittedAt).toLocaleDateString() : 'Today'}
                       </span>
                     </div>
 
-                    <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.35rem' }}>
+                    <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '0.35rem' }}>
                       {sub.title}
                     </h4>
 
-                    <div style={{ fontSize: '0.85rem', color: '#475569', backgroundColor: '#f8fafc', padding: '0.75rem', borderRadius: '8px', fontStyle: 'italic', marginBottom: '1rem' }}>
+                    <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', backgroundColor: 'var(--bg-surface)', padding: '0.75rem', borderRadius: '8px', fontStyle: 'italic', marginBottom: '1rem' }}>
                       "{sub.claim}"
                     </div>
 
@@ -810,11 +794,11 @@ export const AuthorityDashboard: React.FC = () => {
                           src={getEvidenceImageUrl(sub.evidences[0])}
                           alt="Contractor Proof"
                           onError={handleImageError}
-                          style={{ width: '80px', height: '60px', objectFit: 'cover', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+                          style={{ width: '80px', height: '60px', objectFit: 'cover', borderRadius: '6px', border: '1px solid var(--border-subtle)' }}
                         />
                       )}
-                      <div style={{ fontSize: '0.8rem', color: '#64748b' }}>
-                        <div>Contractor: <strong style={{ color: '#0f172a' }}>{sub.contractorName || 'Suresh Infrastructure Pvt Ltd'}</strong></div>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                        <div>Contractor: <strong style={{ color: 'var(--text-main)' }}>{sub.contractorName || 'Suresh Infrastructure Pvt Ltd'}</strong></div>
                         <div style={{ marginTop: '2px' }}>Citizen Corroborations: <strong style={{ color: '#2563eb' }}>{sub.verificationsCount || sub.verifications?.length || 4} submissions</strong></div>
                       </div>
                     </div>
@@ -831,7 +815,7 @@ export const AuthorityDashboard: React.FC = () => {
                           setShowProgressModal(true);
                         }}
                         style={{
-                          backgroundColor: '#0f172a',
+                          backgroundColor: '#0B1224',
                           color: '#ffffff',
                           border: 'none',
                           padding: '0.5rem 1rem',
@@ -857,7 +841,7 @@ export const AuthorityDashboard: React.FC = () => {
         {/* TAB 1: ACTION PRIORITY QUEUE */}
         {activeTab === 'PRIORITY_QUEUE' && (
           <div className="card" style={{ padding: '0', overflow: 'hidden', marginBottom: '2.5rem' }}>
-            <div style={{ padding: '1.25rem 1.5rem', backgroundColor: '#0f172a', color: '#ffffff', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+            <div style={{ padding: '1.25rem 1.5rem', backgroundColor: '#0B1224', color: '#ffffff', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
               <div>
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 900, margin: 0, color: '#ffffff', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <AlertTriangle size={20} style={{ color: '#f43f5e' }} />
@@ -874,25 +858,25 @@ export const AuthorityDashboard: React.FC = () => {
                 type="button"
                 onClick={fetchDashboardData}
                 className="btn-outline"
-                style={{ color: '#ffffff', borderColor: '#334155', fontSize: '0.8rem', padding: '0.35rem 0.75rem' }}
+                style={{ color: '#ffffff', borderColor: 'var(--text-secondary)', fontSize: '0.8rem', padding: '0.35rem 0.75rem' }}
               >
                 ↻ Refresh Queue
               </button>
             </div>
 
             {loading ? (
-              <div style={{ textAlign: 'center', padding: '3rem', color: '#64748b' }}>
+              <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>
                 Loading priority queue...
               </div>
             ) : priorityQueue.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '3rem', color: '#64748b' }}>
+              <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>
                 No active civic reports in the priority queue.
               </div>
             ) : (
               <div style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.88rem' }}>
                   <thead>
-                    <tr style={{ backgroundColor: '#f8fafc', borderBottom: '2px solid #e2e8f0', color: '#475569', fontWeight: 700 }}>
+                    <tr style={{ backgroundColor: 'var(--bg-surface)', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)', fontWeight: 700 }}>
                       <th style={{ padding: '0.85rem 1.25rem' }}>{isTA ? 'புகார் குறியீடு & விவரம்' : 'Report Code & Title'}</th>
                       <th style={{ padding: '0.85rem 1rem' }}>{isTA ? 'பிரிவு & இடம்' : 'Category & District'}</th>
                       <th style={{ padding: '0.85rem 1rem' }}>{isTA ? 'அவசர மதிப்பெண்' : 'Action Priority Score'}</th>
@@ -903,18 +887,18 @@ export const AuthorityDashboard: React.FC = () => {
                   </thead>
                   <tbody>
                     {priorityQueue.map((item) => (
-                      <tr key={item.id} style={{ borderBottom: '1px solid #e2e8f0', backgroundColor: item.priorityLevel === 'URGENT_REVIEW' ? '#fff1f2' : 'transparent' }}>
+                      <tr key={item.id} style={{ borderBottom: '1px solid var(--border-subtle)', backgroundColor: item.priorityLevel === 'URGENT_REVIEW' ? '#fff1f2' : 'transparent' }}>
                         <td style={{ padding: '1rem 1.25rem' }}>
-                          <div style={{ fontWeight: 800, color: '#0f172a' }}>{item.title}</div>
-                          <div style={{ fontSize: '0.75rem', color: '#64748b', fontFamily: 'monospace', marginTop: '2px' }}>
+                          <div style={{ fontWeight: 800, color: 'var(--text-main)' }}>{item.title}</div>
+                          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontFamily: 'monospace', marginTop: '2px' }}>
                             {item.reportCode} {item.isDemoCase && <span style={{ color: '#2563eb', fontWeight: 700 }}>[DEMO CASE]</span>}
                           </div>
                         </td>
                         <td style={{ padding: '1rem' }}>
-                          <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#2563eb', backgroundColor: '#eff6ff', padding: '0.2rem 0.5rem', borderRadius: '4px' }}>
+                          <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#2563eb', backgroundColor: 'var(--brand-primary-soft)', padding: '0.2rem 0.5rem', borderRadius: '4px' }}>
                             {item.category}
                           </span>
-                          <div style={{ fontSize: '0.78rem', color: '#475569', marginTop: '4px' }}>
+                          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px' }}>
                             📍 {item.district || item.locationText || 'Tamil Nadu'}
                           </div>
                         </td>
@@ -931,7 +915,7 @@ export const AuthorityDashboard: React.FC = () => {
                             }}>
                               {item.actionPriorityScore} / 100
                             </div>
-                            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b' }}>
+                            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)' }}>
                               ({item.priorityLevel})
                             </span>
                           </div>
@@ -940,7 +924,7 @@ export const AuthorityDashboard: React.FC = () => {
                           </div>
                         </td>
                         <td style={{ padding: '1rem', maxWidth: '240px' }}>
-                          <div style={{ fontSize: '0.78rem', color: '#334155', lineHeight: 1.3 }}>
+                          <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.3 }}>
                             {item.priorityReasons?.[0] || 'High citizen confirmation count & unaddressed duration'}
                           </div>
                           {item.priorityReasons?.length > 1 && (
@@ -970,7 +954,7 @@ export const AuthorityDashboard: React.FC = () => {
                                 setShowOverrideModal(true);
                               }}
                               className="btn-outline"
-                              style={{ padding: '0.35rem 0.65rem', fontSize: '0.75rem', borderColor: '#cbd5e1', color: '#334155' }}
+                              style={{ padding: '0.35rem 0.65rem', fontSize: '0.75rem', borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
                             >
                               Override Score
                             </button>
@@ -983,7 +967,7 @@ export const AuthorityDashboard: React.FC = () => {
                                   setShowActionModal(true);
                                 }}
                                 className="btn-primary"
-                                style={{ padding: '0.35rem 0.75rem', fontSize: '0.78rem', backgroundColor: '#dc2626', borderColor: '#b91c1c' }}
+                                style={{ padding: '0.35rem 0.75rem', fontSize: '0.78rem', backgroundColor: '#dc2626', borderColor: 'var(--color-red)' }}
                               >
                                 Record Action
                               </button>
@@ -1014,44 +998,44 @@ export const AuthorityDashboard: React.FC = () => {
         {/* TAB 2: RESOLUTION VERIFICATION QUEUE */}
         {activeTab === 'RESOLUTION_QUEUE' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '2.5rem' }}>
-            <div className="card" style={{ padding: '1.25rem 1.5rem', backgroundColor: '#0f172a', color: '#ffffff' }}>
+            <div className="card" style={{ padding: '1.25rem 1.5rem', backgroundColor: '#0B1224', color: '#ffffff' }}>
               <h3 style={{ fontSize: '1.15rem', fontWeight: 900, margin: 0, color: '#ffffff', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <CheckCircle2 size={20} style={{ color: '#60a5fa' }} />
-                {isTA ? 'தீர்வு சரிபார்ப்பு & SHA-256 தணிக்கைக் கூடம்' : 'BEFORE → AFTER RESOLUTION PROOF & INTEGRITY QUEUE'}
+                {isTA ? 'தீர்வு சரிபார்ப்பு & பாதுகாப்பு தணிக்கைக் கூடம்' : 'BEFORE → AFTER RESOLUTION PROOF & INTEGRITY QUEUE'}
               </h3>
               <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: '4px 0 0' }}>
                 {isTA 
-                  ? 'அதிகாரிகளின் புகைப்படச் சான்றுகள், SHA-256 குறியாக்கம் மற்றும் AI ஒப்பீட்டுத் தரவுகள் மனித ஆய்வாளர் தணிக்கைக்கு சமர்ப்பிக்கப்படுகின்றன.' 
-                  : 'Every resolution requires Before photo, Authority After photo (SHA-256 validated), AI Vision observation, and Human Inspector Verdict.'}
+                  ? 'அதிகாரிகளின் புகைப்படச் சான்றுகள், பாதுகாப்பு முத்திரை மற்றும் AI ஒப்பீட்டுத் தரவுகள் மனித ஆய்வாளர் தணிக்கைக்கு சமர்ப்பிக்கப்படுகின்றன.' 
+                  : 'Every resolution requires Before photo, Authority After photo (authenticity verified), AI Vision observation, and Human Inspector Verdict.'}
               </p>
             </div>
 
             {resolutionQueue.length === 0 ? (
-              <div className="card" style={{ textAlign: 'center', padding: '3rem', color: '#64748b' }}>
+              <div className="card" style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>
                 No civic cases currently awaiting resolution proof or audit.
               </div>
             ) : (
               resolutionQueue.map((report) => (
-                <div key={report.id} className="card" style={{ padding: '1.5rem', border: '1px solid #cbd5e1' }}>
+                <div key={report.id} className="card" style={{ padding: '1.5rem', border: '1px solid var(--border-subtle)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.3rem' }}>
-                        <span style={{ fontSize: '0.78rem', fontWeight: 800, padding: '0.2rem 0.5rem', borderRadius: '4px', backgroundColor: '#eff6ff', color: '#1d4ed8' }}>
+                        <span style={{ fontSize: '0.78rem', fontWeight: 800, padding: '0.2rem 0.5rem', borderRadius: '4px', backgroundColor: 'var(--brand-primary-soft)', color: 'var(--brand-primary)' }}>
                           {report.category}
                         </span>
-                        <span style={{ fontSize: '0.78rem', fontWeight: 800, padding: '0.2rem 0.5rem', borderRadius: '4px', backgroundColor: '#f1f5f9', color: '#334155' }}>
+                        <span style={{ fontSize: '0.78rem', fontWeight: 800, padding: '0.2rem 0.5rem', borderRadius: '4px', backgroundColor: 'var(--bg-card-secondary)', color: 'var(--text-secondary)' }}>
                           STATUS: {report.status}
                         </span>
                         {report.isDemoCase && (
-                          <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#dc2626', backgroundColor: '#fef2f2', border: '1px solid #fecaca', padding: '0.15rem 0.45rem', borderRadius: '4px' }}>
+                          <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#dc2626', backgroundColor: 'var(--color-red-light)', border: '1px solid var(--color-red-border)', padding: '0.15rem 0.45rem', borderRadius: '4px' }}>
                             DEMO CASE
                           </span>
                         )}
                       </div>
-                      <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+                      <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>
                         {report.title} ({report.reportCode})
                       </h3>
-                      <p style={{ fontSize: '0.85rem', color: '#64748b', margin: '4px 0 0' }}>
+                      <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '4px 0 0' }}>
                         📍 {report.locationText || 'Tamil Nadu'} • Reported by: {report.reporterName || 'Citizen'}
                       </p>
                     </div>
@@ -1076,7 +1060,7 @@ export const AuthorityDashboard: React.FC = () => {
                           setShowHumanVerifyModal(true);
                         }}
                         className="btn-primary"
-                        style={{ padding: '0.45rem 0.95rem', fontSize: '0.82rem', backgroundColor: '#15803d', borderColor: '#166534' }}
+                        style={{ padding: '0.45rem 0.95rem', fontSize: '0.82rem', backgroundColor: '#059669', borderColor: 'var(--color-green)' }}
                       >
                         🔍 Inspector Site Audit Verdict
                       </button>
@@ -1117,16 +1101,16 @@ export const AuthorityDashboard: React.FC = () => {
                     placeholder={isTA ? "திட்டத்தின் பெயர் அல்லது குறியீட்டைத் தேடுக..." : "Search project title or verification code (e.g. MS-ROAD)..."}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    style={{ width: '100%', padding: '0.55rem 0.75rem 0.55rem 2.25rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+                    style={{ width: '100%', padding: '0.55rem 0.75rem 0.55rem 2.25rem', borderRadius: '6px', border: '1px solid var(--border-subtle)', fontSize: '0.85rem' }}
                   />
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>{isTA ? 'நிலை:' : 'Status:'}</span>
+                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>{isTA ? 'நிலை:' : 'Status:'}</span>
                   <select
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
-                    style={{ padding: '0.5rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem', backgroundColor: '#ffffff' }}
+                    style={{ padding: '0.5rem', borderRadius: '6px', border: '1px solid var(--border-subtle)', fontSize: '0.85rem', backgroundColor: 'var(--bg-card)' }}
                   >
                     <option value="ALL">{isTA ? 'அனைத்து நிலைகளும்' : 'All Statuses'}</option>
                     <option value="HIGH">🔴 {isTA ? 'உயர் முன்னுரிமை' : 'High Priority'}</option>
@@ -1136,11 +1120,11 @@ export const AuthorityDashboard: React.FC = () => {
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>{isTA ? 'பிரிவு:' : 'Category:'}</span>
+                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>{isTA ? 'பிரிவு:' : 'Category:'}</span>
                   <select
                     value={categoryFilter}
                     onChange={(e) => setCategoryFilter(e.target.value)}
-                    style={{ padding: '0.5rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem', backgroundColor: '#ffffff' }}
+                    style={{ padding: '0.5rem', borderRadius: '6px', border: '1px solid var(--border-subtle)', fontSize: '0.85rem', backgroundColor: 'var(--bg-card)' }}
                   >
                     <option value="ALL">{isTA ? 'அனைத்துப் பிரிவுகளும்' : 'All Categories'}</option>
                     <option value="ROAD">{isTA ? 'சாலைப் பணி' : 'Road'}</option>
@@ -1155,28 +1139,28 @@ export const AuthorityDashboard: React.FC = () => {
 
             {/* PRIORITY VERIFICATION QUEUE TABLE */}
             <div className="card" style={{ padding: '0', overflow: 'hidden' }}>
-              <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
+              <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-main)' }}>
                   {isTA ? `முன்னுரிமை ஆய்வு வரிசை (${translatedProjects.length})` : `PRIORITY VERIFICATION QUEUE (${translatedProjects.length})`}
                 </h3>
-                <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
+                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                   {isTA ? 'அவசர இடர் மதிப்பெண் அடிப்படையில் வரிசைப்படுத்தப்பட்டது' : 'Sorted by Priority Score (Highest Review Urgency First)'}
                 </span>
               </div>
 
               {loading ? (
-                <div style={{ textAlign: 'center', padding: '3rem', color: '#64748b' }}>
+                <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>
                   Loading project priority queue...
                 </div>
               ) : translatedProjects.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '3rem', color: '#64748b' }}>
+                <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>
                   No public projects match the selected filters.
                 </div>
               ) : (
                 <div style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.88rem' }}>
                     <thead>
-                      <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569', fontWeight: 700 }}>
+                      <tr style={{ backgroundColor: 'var(--bg-surface)', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)', fontWeight: 700 }}>
                         <th style={{ padding: '0.85rem 1.25rem' }}>{isTA ? 'திட்டம் & குறியீடு' : 'Project & Code'}</th>
                         <th style={{ padding: '0.85rem 1rem' }}>{isTA ? 'பிரிவு' : 'Category'}</th>
                         <th style={{ padding: '0.85rem 1rem' }}>{isTA ? 'அறிவிக்கப்பட்ட நிலை' : 'Milestone & Progress'}</th>
@@ -1189,20 +1173,20 @@ export const AuthorityDashboard: React.FC = () => {
                     </thead>
                     <tbody>
                       {translatedProjects.map((proj) => (
-                        <tr key={proj.id} style={{ borderBottom: '1px solid #e2e8f0' }}>
+                        <tr key={proj.id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
                           <td style={{ padding: '1rem 1.25rem' }}>
-                            <div style={{ fontWeight: 700, color: '#0f172a' }}>{proj.title}</div>
-                            <div style={{ fontSize: '0.75rem', color: '#64748b', fontFamily: 'monospace', marginTop: '2px' }}>
+                            <div style={{ fontWeight: 700, color: 'var(--text-main)' }}>{proj.title}</div>
+                            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontFamily: 'monospace', marginTop: '2px' }}>
                               {isTA ? 'குறியீடு:' : 'Code:'} {proj.verificationCode || proj.id}
                             </div>
                           </td>
                           <td style={{ padding: '1rem' }}>
-                            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#2563eb', backgroundColor: '#eff6ff', padding: '0.25rem 0.6rem', borderRadius: '4px' }}>
+                            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#2563eb', backgroundColor: 'var(--brand-primary-soft)', padding: '0.25rem 0.6rem', borderRadius: '4px' }}>
                               {getCategoryLabel(proj.category, language)}
                             </span>
                           </td>
                           <td style={{ padding: '1rem' }}>
-                            <div style={{ fontWeight: 700, color: '#334155' }}>
+                            <div style={{ fontWeight: 700, color: 'var(--text-secondary)' }}>
                               {getReportedStatusLabel(proj.reportedProgress, language)}
                             </div>
                             <div style={{ width: '80px', height: '6px', backgroundColor: '#e2e8f0', borderRadius: '9999px', marginTop: '0.3rem', overflow: 'hidden' }}>
@@ -1212,7 +1196,7 @@ export const AuthorityDashboard: React.FC = () => {
                           <td style={{ padding: '1rem' }}>
                             {getPrioritySeverityBadge(proj.priorityScore, proj.result)}
                           </td>
-                          <td style={{ padding: '1rem', color: '#475569', fontSize: '0.82rem' }}>
+                          <td style={{ padding: '1rem', color: 'var(--text-muted)', fontSize: '0.82rem' }}>
                             <div>{proj.evidenceCount} {isTA ? 'சான்றுகள்' : 'Submissions'}</div>
                             <div style={{ color: '#2563eb', fontWeight: 600 }}>{proj.independentCitizens} {isTA ? 'சுயாதீன குடிமக்கள்' : 'Independent'}</div>
                           </td>
@@ -1227,7 +1211,7 @@ export const AuthorityDashboard: React.FC = () => {
                               <span className="badge badge-mismatch">{isTA ? 'வேறுபாடு உள்ளது' : 'POTENTIAL MISMATCH'}</span>
                             )}
                           </td>
-                          <td style={{ padding: '1rem', fontSize: '0.82rem', fontWeight: 600, color: '#334155' }}>
+                          <td style={{ padding: '1rem', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
                             {proj.humanStatus}
                           </td>
                           <td style={{ padding: '1rem 1.25rem', textAlign: 'right' }}>
@@ -1251,15 +1235,15 @@ export const AuthorityDashboard: React.FC = () => {
 
         {/* TAB 4: CITIZEN SUBMISSIONS */}
         {activeTab === 'CITIZEN_SUBMISSIONS' && (
-          <div className="card" style={{ padding: '0', overflow: 'hidden', marginBottom: '2.5rem', border: '1px solid #cbd5e1' }}>
-            <div style={{ padding: '1.25rem 1.5rem', backgroundColor: '#0f172a', color: '#ffffff', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <div className="card" style={{ padding: '0', overflow: 'hidden', marginBottom: '2.5rem', border: '1px solid var(--border-subtle)' }}>
+            <div style={{ padding: '1.25rem 1.5rem', backgroundColor: '#0B1224', color: '#ffffff', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
               <div>
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 900, margin: 0, color: '#ffffff', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <Camera size={20} style={{ color: '#60a5fa' }} />
                   {isTA ? 'பொதுமக்கள் சான்றுகள் நேரலைப் பதிவேடு (38 மாவட்டங்கள்)' : 'STATEWIDE CITIZEN EVIDENCE SUBMISSIONS FEED'}
                 </h3>
                 <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: '4px 0 0' }}>
-                  {isTA ? 'தமிழ்நாடு பொதுமக்களிடமிருந்து பெறப்பட்ட புகைப்படச் சான்றுகள் & SHA-256 பாதுகாப்பு முத்திரைகள்' : 'Real-time ground-level photo proofs, EXIF timestamps & SHA-256 cryptographic signatures submitted by citizens.'}
+                  {isTA ? 'தமிழ்நாடு பொதுமக்களிடமிருந்து பெறப்பட்ட புகைப்படச் சான்றுகள் & பாதுகாப்பு முத்திரைகள்' : 'Real-time ground-level photo proofs, timestamps & verified authenticity seals submitted by citizens.'}
                 </p>
               </div>
 
@@ -1271,7 +1255,7 @@ export const AuthorityDashboard: React.FC = () => {
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.88rem' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '2px solid #e2e8f0', color: '#475569', fontWeight: 700 }}>
+                  <tr style={{ backgroundColor: 'var(--bg-surface)', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)', fontWeight: 700 }}>
                     <th style={{ padding: '0.85rem 1.25rem' }}>{isTA ? 'சான்று குறியீடு / நேரம்' : 'Submission ID / Time'}</th>
                     <th style={{ padding: '0.85rem 1rem' }}>{isTA ? 'சான்றளிப்பவர் & இடம்' : 'Citizen & Location'}</th>
                     <th style={{ padding: '0.85rem 1rem' }}>{isTA ? 'தொடர்புடைய திட்டம்' : 'Associated Project'}</th>
@@ -1282,21 +1266,21 @@ export const AuthorityDashboard: React.FC = () => {
                 </thead>
                 <tbody>
                   {citizenSubmissionsFeed.map((ev) => (
-                    <tr key={ev.id} style={{ borderBottom: '1px solid #e2e8f0' }}>
+                    <tr key={ev.id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
                       <td style={{ padding: '1rem 1.25rem' }}>
-                        <div style={{ fontWeight: 800, color: '#0f172a', fontFamily: 'monospace', fontSize: '0.85rem' }}>{ev.id}</div>
-                        <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{ev.capturedAt}</div>
+                        <div style={{ fontWeight: 800, color: 'var(--text-main)', fontFamily: 'monospace', fontSize: '0.85rem' }}>{ev.id}</div>
+                        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{ev.capturedAt}</div>
                       </td>
                       <td style={{ padding: '1rem' }}>
-                        <div style={{ fontWeight: 700, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                        <div style={{ fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                           <UserCheck size={14} style={{ color: '#2563eb' }} /> {ev.citizenName}
                         </div>
-                        <div style={{ fontSize: '0.78rem', color: '#475569', display: 'flex', alignItems: 'center', gap: '0.25rem', marginTop: '2px' }}>
+                        <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.25rem', marginTop: '2px' }}>
                           <MapPin size={13} style={{ color: '#dc2626' }} /> {ev.location} ({ev.distanceFromProject})
                         </div>
                       </td>
                       <td style={{ padding: '1rem' }}>
-                        <div style={{ fontWeight: 700, color: '#0f172a', maxWidth: '240px', lineHeight: 1.3 }}>{ev.projectTitle}</div>
+                        <div style={{ fontWeight: 700, color: 'var(--text-main)', maxWidth: '240px', lineHeight: 1.3 }}>{ev.projectTitle}</div>
                         <div style={{ fontSize: '0.75rem', color: '#2563eb', fontWeight: 600, marginTop: '2px' }}>
                           {ev.category} • Claimed: {ev.reportedProgress}% Progress
                         </div>
@@ -1311,17 +1295,17 @@ export const AuthorityDashboard: React.FC = () => {
                         {ev.aiVerdict === 'CONSISTENT' && (
                           <span className="badge badge-consistent">🟢 CONSISTENT</span>
                         )}
-                        <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '4px', maxWidth: '200px', lineHeight: 1.2 }}>
+                        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '4px', maxWidth: '200px', lineHeight: 1.2 }}>
                           {ev.notes}
                         </div>
                       </td>
                       <td style={{ padding: '1rem' }}>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                          <span style={{ fontSize: '0.72rem', backgroundColor: '#f0fdf4', color: '#15803d', border: '1px solid #bbf7d0', padding: '0.15rem 0.4rem', borderRadius: '4px', fontWeight: 700 }}>
+                          <span style={{ fontSize: '0.72rem', backgroundColor: 'var(--color-green-light)', color: 'var(--color-green)', border: '1px solid var(--color-green-border)', padding: '0.15rem 0.4rem', borderRadius: '4px', fontWeight: 700 }}>
                             ✓ Geofence Verified
                           </span>
-                          <span style={{ fontSize: '0.72rem', backgroundColor: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', padding: '0.15rem 0.4rem', borderRadius: '4px', fontWeight: 700, fontFamily: 'monospace' }}>
-                            SHA-256: {ev.sha256Hash.substring(0, 10)}...
+                          <span style={{ fontSize: '0.72rem', backgroundColor: 'var(--brand-primary-soft)', color: 'var(--brand-primary)', border: '1px solid var(--border-strong)', padding: '0.15rem 0.4rem', borderRadius: '4px', fontWeight: 700, fontFamily: 'monospace' }}>
+                            Seal: {ev.sha256Hash.substring(0, 10)}...
                           </span>
                         </div>
                       </td>
@@ -1346,7 +1330,7 @@ export const AuthorityDashboard: React.FC = () => {
         {activeTab === 'CROSS_DOMAIN' && (
           <div style={{ marginBottom: '2.5rem' }}>
             {/* WORKSPACE HEADER */}
-            <div style={{ backgroundColor: '#0f172a', borderRadius: '14px', padding: '1.75rem', color: '#ffffff', marginBottom: '1.5rem', border: '1px solid #1e293b' }}>
+            <div style={{ backgroundColor: '#0B1224', borderRadius: '14px', padding: '1.75rem', color: '#ffffff', marginBottom: '1.5rem', border: '1px solid #1e293b' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.4rem' }}>
                 <span style={{ fontSize: '1.5rem' }}>🧩</span>
                 <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
@@ -1370,11 +1354,11 @@ export const AuthorityDashboard: React.FC = () => {
 
             {/* METRICS GRID */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
-              <div className="card" style={{ padding: '1.25rem', backgroundColor: '#f0fdf4', border: '1px solid #86efac' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#166534', textTransform: 'uppercase' }}>
+              <div className="card" style={{ padding: '1.25rem', backgroundColor: 'var(--color-green-light)', border: '1px solid #86efac' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-green)', textTransform: 'uppercase' }}>
                   Total Coordinated Cases
                 </span>
-                <div style={{ fontSize: '2rem', fontWeight: 900, color: '#15803d', marginTop: '0.2rem' }}>
+                <div style={{ fontSize: '2rem', fontWeight: 900, color: 'var(--color-green)', marginTop: '0.2rem' }}>
                   {crossDomainAnalytics?.summary?.totalCrossDomainCases || 3}
                 </div>
               </div>
@@ -1388,8 +1372,8 @@ export const AuthorityDashboard: React.FC = () => {
                 </div>
               </div>
 
-              <div className="card" style={{ padding: '1.25rem', backgroundColor: '#eff6ff', border: '1px solid #93c5fd' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#1e40af', textTransform: 'uppercase' }}>
+              <div className="card" style={{ padding: '1.25rem', backgroundColor: 'var(--brand-primary-soft)', border: '1px solid #93c5fd' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--brand-primary)', textTransform: 'uppercase' }}>
                   Coordinated Actions In Progress
                 </span>
                 <div style={{ fontSize: '2rem', fontWeight: 900, color: '#2563eb', marginTop: '0.2rem' }}>
@@ -1406,8 +1390,8 @@ export const AuthorityDashboard: React.FC = () => {
                 </div>
               </div>
 
-              <div className="card" style={{ padding: '1.25rem', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#15803d', textTransform: 'uppercase' }}>
+              <div className="card" style={{ padding: '1.25rem', backgroundColor: 'var(--color-green-light)', border: '1px solid var(--color-green-border)' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-green)', textTransform: 'uppercase' }}>
                   Fully Resolved
                 </span>
                 <div style={{ fontSize: '2rem', fontWeight: 900, color: '#16a34a', marginTop: '0.2rem' }}>
@@ -1421,7 +1405,7 @@ export const AuthorityDashboard: React.FC = () => {
               <div style={{ backgroundColor: '#fffbe6', border: '1.5px solid #ffe58f', padding: '1rem 1.25rem', borderRadius: '12px', color: '#78350f', fontSize: '0.88rem', fontWeight: 700, marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                 <span style={{ fontSize: '1.2rem' }}>🔁</span>
                 <div>
-                  <strong style={{ color: '#92400e' }}>RECURRING CROSS-DOMAIN PATTERN DETECTED:</strong> {crossDomainAnalytics.recurringPatternMessage}
+                  <strong style={{ color: 'var(--color-amber)' }}>RECURRING CROSS-DOMAIN PATTERN DETECTED:</strong> {crossDomainAnalytics.recurringPatternMessage}
                 </div>
               </div>
             )}
@@ -1435,15 +1419,15 @@ export const AuthorityDashboard: React.FC = () => {
                     <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#2563eb', fontSize: '0.9rem' }}>
                       MS-CIV-2026-142
                     </span>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0f172a', margin: '0.1rem 0' }}>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--text-main)', margin: '0.1rem 0' }}>
                       Drainage Overflow Affecting Main Bus Stand Outer Ring Road
                     </h3>
                   </div>
                   <CrossDomainBadge primaryDomain="DRAINAGE" relatedDomains={['ROAD']} />
                 </div>
 
-                <p style={{ fontSize: '0.88rem', color: '#475569', marginBottom: '1.25rem' }}>
-                  Severe stormwater drain overflow resulting in standing water on road surface near Main Bus Stand. [DEMO DATA]
+                <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
+                  Severe stormwater drain overflow resulting in standing water on road surface near Main Bus Stand.
                 </p>
 
                 <CrossDomainIntelligenceCard
@@ -1474,15 +1458,15 @@ export const AuthorityDashboard: React.FC = () => {
                     <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#d97706', fontSize: '0.9rem' }}>
                       MS-CIV-2026-143
                     </span>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0f172a', margin: '0.1rem 0' }}>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--text-main)', margin: '0.1rem 0' }}>
                       Underground Water Pipe Leakage at Thillai Nagar
                     </h3>
                   </div>
                   <CrossDomainBadge primaryDomain="WATER_SUPPLY" relatedDomains={['ROAD']} />
                 </div>
 
-                <p style={{ fontSize: '0.88rem', color: '#475569', marginBottom: '1.25rem' }}>
-                  Underground main water pipe leakage creating continuous water accumulation on asphalt road near Thillai Nagar. [DEMO DATA]
+                <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
+                  Underground main water pipe leakage creating continuous water accumulation on asphalt road near Thillai Nagar.
                 </p>
 
                 <CrossDomainIntelligenceCard
@@ -1500,20 +1484,20 @@ export const AuthorityDashboard: React.FC = () => {
               <div className="card" style={{ padding: '1.5rem', borderLeft: '5px solid #64748b' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                   <div>
-                    <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#64748b', fontSize: '0.9rem' }}>
+                    <span style={{ fontFamily: 'monospace', fontWeight: 800, color: 'var(--text-muted)', fontSize: '0.9rem' }}>
                       MS-CIV-2026-144 (FALSE-POSITIVE REJECTION DEMO)
                     </span>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0f172a', margin: '0.1rem 0' }}>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--text-main)', margin: '0.1rem 0' }}>
                       Road Surface Pothole near Salai Road Junction
                     </h3>
                   </div>
-                  <span style={{ backgroundColor: '#f1f5f9', color: '#475569', padding: '0.35rem 0.75rem', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 800 }}>
+                  <span style={{ backgroundColor: 'var(--bg-card-secondary)', color: 'var(--text-muted)', padding: '0.35rem 0.75rem', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 800 }}>
                     SINGLE DOMAIN (RELATED REJECTED)
                   </span>
                 </div>
 
-                <p style={{ fontSize: '0.88rem', color: '#475569', marginBottom: '1.25rem' }}>
-                  Road surface pothole near Salai Road junction. System suggested potential drainage relation, but field inspector rejected the suggestion after verifying no drain involvement. [DEMO DATA]
+                <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
+                  Road surface pothole near Salai Road junction. System suggested potential drainage relation, but field inspector rejected the suggestion after verifying no drain involvement.
                 </p>
 
                 <CrossDomainIntelligenceCard
@@ -1546,19 +1530,19 @@ export const AuthorityDashboard: React.FC = () => {
         {/* MODAL 2: RECORD ACTION STARTED MODAL */}
         {showActionModal && selectedReport && (
           <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.75)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' }}>
-            <div style={{ backgroundColor: '#ffffff', borderRadius: '12px', width: '100%', maxWidth: '540px', overflow: 'hidden', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.3)' }}>
-              <div style={{ backgroundColor: '#0f172a', padding: '1.25rem 1.5rem', color: '#ffffff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '12px', width: '100%', maxWidth: '540px', overflow: 'hidden', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.3)' }}>
+              <div style={{ backgroundColor: '#0B1224', padding: '1.25rem 1.5rem', color: '#ffffff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: 0 }}>Record Authority Remedial Action Started</h3>
                 <button type="button" onClick={() => setShowActionModal(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: '1.25rem', cursor: 'pointer' }}>✕</button>
               </div>
 
               <form onSubmit={handleRecordActionSubmit} style={{ padding: '1.5rem' }}>
                 <div style={{ marginBottom: '1rem' }}>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>Action Type / Remedial Work</label>
+                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>Action Type / Remedial Work</label>
                   <select
                     value={actionType}
                     onChange={(e) => setActionType(e.target.value)}
-                    style={{ width: '100%', padding: '0.6rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }}
+                    style={{ width: '100%', padding: '0.6rem', borderRadius: '6px', border: '1px solid var(--border-subtle)', fontSize: '0.9rem' }}
                   >
                     <option value="BITUMEN_PATCHWORK">Road Bitumen Patchwork & Resurfacing</option>
                     <option value="DRAIN_DESILTATION">Storm Drain Desiltation & Clearing</option>
@@ -1570,20 +1554,20 @@ export const AuthorityDashboard: React.FC = () => {
                 </div>
 
                 <div style={{ marginBottom: '1.25rem' }}>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>Action Description & Contractor Work Order</label>
+                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>Action Description & Contractor Work Order</label>
                   <textarea
                     rows={4}
                     value={actionDescription}
                     onChange={(e) => setActionDescription(e.target.value)}
                     placeholder="Provide details on dispatched repair crew, contractor work order #, and expected completion timeline..."
                     required
-                    style={{ width: '100%', padding: '0.6rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.88rem' }}
+                    style={{ width: '100%', padding: '0.6rem', borderRadius: '6px', border: '1px solid var(--border-subtle)', fontSize: '0.88rem' }}
                   />
                 </div>
 
                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
                   <button type="button" onClick={() => setShowActionModal(false)} className="btn-outline">Cancel</button>
-                  <button type="submit" disabled={actionSubmitting} className="btn-primary" style={{ backgroundColor: '#dc2626', borderColor: '#b91c1c' }}>
+                  <button type="submit" disabled={actionSubmitting} className="btn-primary" style={{ backgroundColor: '#dc2626', borderColor: 'var(--color-red)' }}>
                     {actionSubmitting ? 'Recording...' : 'Mark Action In Progress'}
                   </button>
                 </div>
@@ -1595,15 +1579,15 @@ export const AuthorityDashboard: React.FC = () => {
         {/* MODAL 3: UPLOAD AFTER EVIDENCE MODAL */}
         {showAfterEvidenceModal && selectedReport && (
           <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.75)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' }}>
-            <div style={{ backgroundColor: '#ffffff', borderRadius: '12px', width: '100%', maxWidth: '560px', overflow: 'hidden', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.3)' }}>
-              <div style={{ backgroundColor: '#0f172a', padding: '1.25rem 1.5rem', color: '#ffffff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '12px', width: '100%', maxWidth: '560px', overflow: 'hidden', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.3)' }}>
+              <div style={{ backgroundColor: '#0B1224', padding: '1.25rem 1.5rem', color: '#ffffff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: 0 }}>Upload Resolution AFTER Photo Evidence</h3>
                 <button type="button" onClick={() => setShowAfterEvidenceModal(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: '1.25rem', cursor: 'pointer' }}>✕</button>
               </div>
 
               <form onSubmit={handleAfterEvidenceSubmit} style={{ padding: '1.5rem' }}>
                 <div style={{ marginBottom: '1.25rem' }}>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>Completed Work Photo (AFTER Evidence)</label>
+                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>Completed Work Photo (AFTER Evidence)</label>
                   <input
                     type="file"
                     accept="image/*"
@@ -1617,26 +1601,26 @@ export const AuthorityDashboard: React.FC = () => {
                     required
                     style={{ width: '100%', padding: '0.5rem', border: '1px dashed #94a3b8', borderRadius: '6px', fontSize: '0.85rem' }}
                   />
-                  <p style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '4px' }}>
-                    Photo will undergo server-side SHA-256 cryptographic hashing and AI vision comparison with original BEFORE photo.
+                  <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '4px' }}>
+                    Photo will undergo server-side authenticity verification and AI visual comparison with the original BEFORE photo.
                   </p>
                 </div>
 
                 {afterPhotoPreview && (
                   <div style={{ marginBottom: '1rem', textAlign: 'center' }}>
-                    <img src={afterPhotoPreview} alt="After Preview" style={{ maxHeight: '180px', borderRadius: '8px', border: '1px solid #cbd5e1' }} />
+                    <img src={afterPhotoPreview} alt="After Preview" style={{ maxHeight: '180px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }} />
                   </div>
                 )}
 
                 <div style={{ marginBottom: '1.25rem' }}>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>Authority Action Summary Note</label>
+                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>Authority Action Summary Note</label>
                   <textarea
                     rows={3}
                     value={afterActionNote}
                     onChange={(e) => setAfterActionNote(e.target.value)}
                     placeholder="Describe completed work (e.g., Cold mix asphalt laid, 4.5 tonnes garbage cleared, site disinfected)..."
                     required
-                    style={{ width: '100%', padding: '0.6rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.88rem' }}
+                    style={{ width: '100%', padding: '0.6rem', borderRadius: '6px', border: '1px solid var(--border-subtle)', fontSize: '0.88rem' }}
                   />
                 </div>
 
@@ -1654,19 +1638,19 @@ export const AuthorityDashboard: React.FC = () => {
         {/* MODAL 4: INSPECTOR HUMAN VERIFICATION VERDICT MODAL */}
         {showHumanVerifyModal && selectedReport && (
           <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.75)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' }}>
-            <div style={{ backgroundColor: '#ffffff', borderRadius: '12px', width: '100%', maxWidth: '560px', overflow: 'hidden', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.3)' }}>
-              <div style={{ backgroundColor: '#0f172a', padding: '1.25rem 1.5rem', color: '#ffffff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '12px', width: '100%', maxWidth: '560px', overflow: 'hidden', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.3)' }}>
+              <div style={{ backgroundColor: '#0B1224', padding: '1.25rem 1.5rem', color: '#ffffff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: 0 }}>Human Inspector Site Audit Verdict</h3>
                 <button type="button" onClick={() => setShowHumanVerifyModal(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: '1.25rem', cursor: 'pointer' }}>✕</button>
               </div>
 
               <form onSubmit={handleHumanVerifySubmit} style={{ padding: '1.5rem' }}>
                 <div style={{ marginBottom: '1.25rem' }}>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>Inspector Verification Verdict</label>
+                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>Inspector Verification Verdict</label>
                   <select
                     value={verdict}
                     onChange={(e: any) => setVerdict(e.target.value)}
-                    style={{ width: '100%', padding: '0.6rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.9rem', fontWeight: 700 }}
+                    style={{ width: '100%', padding: '0.6rem', borderRadius: '6px', border: '1px solid var(--border-subtle)', fontSize: '0.9rem', fontWeight: 700 }}
                   >
                     <option value="RESOLUTION_CONFIRMED">🟢 RESOLUTION CONFIRMED (Mark Report RESOLVED)</option>
                     <option value="ISSUE_STILL_PRESENT">🔴 ISSUE STILL PRESENT (REOPEN Report & Alert Department)</option>
@@ -1675,14 +1659,14 @@ export const AuthorityDashboard: React.FC = () => {
                 </div>
 
                 <div style={{ marginBottom: '1.25rem' }}>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>Inspector Audit Notes & Findings</label>
+                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>Inspector Audit Notes & Findings</label>
                   <textarea
                     rows={4}
                     value={inspectorNote}
                     onChange={(e) => setInspectorNote(e.target.value)}
                     placeholder="Provide official inspection details, physical site measurements, quality check results..."
                     required
-                    style={{ width: '100%', padding: '0.6rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.88rem' }}
+                    style={{ width: '100%', padding: '0.6rem', borderRadius: '6px', border: '1px solid var(--border-subtle)', fontSize: '0.88rem' }}
                   />
                 </div>
 
@@ -1700,19 +1684,19 @@ export const AuthorityDashboard: React.FC = () => {
         {/* THREE-SOURCE EVIDENCE COMPARISON & HUMAN DECISION MODAL */}
         {showProgressModal && selectedProgressSubmission && (
           <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15,23,42,0.85)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, padding: '1.5rem', overflowY: 'auto' }}>
-            <div style={{ backgroundColor: '#ffffff', borderRadius: '16px', maxWidth: '1100px', width: '100%', maxHeight: '90vh', overflowY: 'auto', padding: '2rem', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)', border: '1px solid #cbd5e1', margin: 'auto' }}>
+            <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', maxWidth: '1100px', width: '100%', maxHeight: '90vh', overflowY: 'auto', padding: '2rem', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)', border: '1px solid var(--border-subtle)', margin: 'auto' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.5rem', borderBottom: '2px solid #f1f5f9', paddingBottom: '1rem' }}>
                 <div>
                   <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#d97706', textTransform: 'uppercase' }}>
                     THREE-SOURCE EVIDENCE COMPARISON ENGINE
                   </div>
-                  <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#0f172a', margin: '0.2rem 0' }}>
+                  <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: 'var(--text-main)', margin: '0.2rem 0' }}>
                     {selectedProgressSubmission.title}
                   </h2>
                 </div>
                 <button
                   onClick={() => setShowProgressModal(false)}
-                  style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: '#64748b' }}
+                  style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: 'var(--text-muted)' }}
                 >
                   ✕
                 </button>
@@ -1722,13 +1706,13 @@ export const AuthorityDashboard: React.FC = () => {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
                 {/* COLUMN 1: CONTRACTOR EVIDENCE */}
                 <div style={{ backgroundColor: '#fffbe finished', padding: '1.25rem', borderRadius: '12px', border: '1px solid #fef3c7' }}>
-                  <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#92400e', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--color-amber)', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                     <HardHat size={18} /> 1. CONTRACTOR EVIDENCE
                   </div>
-                  <div style={{ fontSize: '0.85rem', color: '#334155', marginBottom: '0.5rem' }}>
+                  <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>
                     <strong>Contractor:</strong> {selectedProgressSubmission.contractorName || 'Suresh Infrastructure Pvt Ltd'}
                   </div>
-                  <div style={{ fontSize: '0.85rem', color: '#334155', marginBottom: '0.75rem', fontStyle: 'italic', backgroundColor: '#ffffff', padding: '0.75rem', borderRadius: '8px', border: '1px solid #fde68a' }}>
+                  <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '0.75rem', fontStyle: 'italic', backgroundColor: 'var(--bg-card)', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--color-amber-border)' }}>
                     "{selectedProgressSubmission.claim}"
                   </div>
                   {selectedProgressSubmission.evidences && selectedProgressSubmission.evidences[0] && (
@@ -1737,58 +1721,58 @@ export const AuthorityDashboard: React.FC = () => {
                         src={getEvidenceImageUrl(selectedProgressSubmission.evidences[0])}
                         alt="Contractor Upload"
                         onError={handleImageError}
-                        style={{ width: '100%', height: '180px', objectFit: 'cover', borderRadius: '8px', border: '1px solid #cbd5e1', marginBottom: '0.5rem' }}
+                        style={{ width: '100%', height: '180px', objectFit: 'cover', borderRadius: '8px', border: '1px solid var(--border-subtle)', marginBottom: '0.5rem' }}
                       />
                       <div style={{ fontSize: '0.75rem', color: '#059669', fontFamily: 'monospace' }}>
-                        SHA-256: {selectedProgressSubmission.evidences[0].sha256Hash?.slice(0, 24)}...
+                        Seal: {selectedProgressSubmission.evidences[0].sha256Hash?.slice(0, 24)}...
                       </div>
                     </div>
                   )}
                 </div>
 
                 {/* COLUMN 2: CITIZEN GROUND EVIDENCE */}
-                <div style={{ backgroundColor: '#eff6ff', padding: '1.25rem', borderRadius: '12px', border: '1px solid #bfdbfe' }}>
-                  <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#1e40af', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <div style={{ backgroundColor: 'var(--brand-primary-soft)', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-strong)' }}>
+                  <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--brand-primary)', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                     <UserCheck size={18} /> 2. CITIZEN GROUND EVIDENCE
                   </div>
-                  <div style={{ fontSize: '0.85rem', color: '#1e3a8a', marginBottom: '0.5rem' }}>
+                  <div style={{ fontSize: '0.85rem', color: 'var(--brand-primary)', marginBottom: '0.5rem' }}>
                     <strong>Corroborations:</strong> {selectedProgressSubmission.verificationsCount || 4} independent citizen observations
                   </div>
-                  <div style={{ backgroundColor: '#ffffff', padding: '0.75rem', borderRadius: '8px', border: '1px solid #93c5fd', marginBottom: '0.75rem', fontSize: '0.8rem', color: '#1e40af' }}>
+                  <div style={{ backgroundColor: 'var(--bg-card)', padding: '0.75rem', borderRadius: '8px', border: '1px solid #93c5fd', marginBottom: '0.75rem', fontSize: '0.8rem', color: 'var(--brand-primary)' }}>
                     ✓ 75% Citizens observe visible work at project GPS location<br />
                     ✓ 75% Citizens report work generally consistent with claim
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: '#475569', fontStyle: 'italic' }}>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
                     "Base stone layer is visible. Road compaction appears ongoing near the village junction."
                   </div>
                 </div>
 
                 {/* COLUMN 3: AI-ASSISTED COMPARISON */}
-                <div style={{ backgroundColor: '#f0fdf4', padding: '1.25rem', borderRadius: '12px', border: '1px solid #bbf7d0' }}>
-                  <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#15803d', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <div style={{ backgroundColor: 'var(--color-green-light)', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--color-green-border)' }}>
+                  <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--color-green)', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                     <ShieldCheck size={18} /> 3. AI EVIDENCE COMPARISON
                   </div>
                   <div style={{ marginBottom: '0.75rem' }}>
                     <span className={`badge ${selectedProgressSubmission.aiResult === 'POTENTIAL_MISMATCH' ? 'badge-mismatch' : 'badge-consistent'}`}>
                       RESULT: {selectedProgressSubmission.aiResult || 'CONSISTENT'}
                     </span>
-                    <span style={{ fontSize: '0.8rem', color: '#15803d', marginLeft: '0.5rem', fontWeight: 700 }}>
+                    <span style={{ fontSize: '0.8rem', color: 'var(--color-green)', marginLeft: '0.5rem', fontWeight: 700 }}>
                       Confidence: {Math.round((selectedProgressSubmission.aiConfidence || 0.81) * 100)}%
                     </span>
                   </div>
-                  <ul style={{ fontSize: '0.8rem', color: '#166534', paddingLeft: '1.2rem', marginBottom: '0.75rem', lineHeight: 1.5 }}>
+                  <ul style={{ fontSize: '0.8rem', color: 'var(--color-green)', paddingLeft: '1.2rem', marginBottom: '0.75rem', lineHeight: 1.5 }}>
                     <li>Contractor photos show road base layer aggregate.</li>
                     <li>Citizen ground photos align with contractor location coordinates.</li>
                     <li>No exact image file duplication detected across submissions.</li>
                   </ul>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#14532d', backgroundColor: '#ffffff', padding: '0.5rem 0.75rem', borderRadius: '6px', border: '1px solid #86efac' }}>
+                  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#14532d', backgroundColor: 'var(--bg-card)', padding: '0.5rem 0.75rem', borderRadius: '6px', border: '1px solid #86efac' }}>
                     Recommended Action: Review ground photos and confirm progress update.
                   </div>
                 </div>
               </div>
 
               {/* HUMAN AUTHORITY DECISION PANEL */}
-              <div style={{ backgroundColor: '#0f172a', color: '#ffffff', padding: '1.5rem', borderRadius: '12px' }}>
+              <div style={{ backgroundColor: '#0B1224', color: '#ffffff', padding: '1.5rem', borderRadius: '12px' }}>
                 <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#ffffff', margin: '0 0 0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <UserCheck size={20} style={{ color: '#fbbf24' }} /> HUMAN AUTHORITY DECISION
                 </h4>
@@ -1805,7 +1789,7 @@ export const AuthorityDashboard: React.FC = () => {
                     placeholder="Enter official verification remarks..."
                     value={progressDecisionReason}
                     onChange={(e) => setProgressDecisionReason(e.target.value)}
-                    style={{ width: '100%', padding: '0.75rem', backgroundColor: '#1e293b', border: '1px solid #334155', borderRadius: '8px', color: '#ffffff', fontSize: '0.9rem' }}
+                    style={{ width: '100%', padding: '0.75rem', backgroundColor: '#0B1224', border: '1px solid #334155', borderRadius: '8px', color: '#ffffff', fontSize: '0.9rem' }}
                   />
                 </div>
 

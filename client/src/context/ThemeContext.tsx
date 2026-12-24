@@ -19,10 +19,10 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<ThemeMode>(() => {
-    const saved = localStorage.getItem('makkalsaantru_theme');
+    const saved = localStorage.getItem('makkalsaantru_theme_v2');
     if (saved === 'dark' || saved === 'light') return saved;
-    // Default to authentic Indian Government White & Navy Blue Portal Theme
-    return 'light';
+    // Default to Dramatic Dark Cinematic Obsidian & Gold theme
+    return 'dark';
   });
 
   const [simpleMode, setSimpleModeState] = useState<boolean>(() => {
@@ -60,6 +60,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     root.classList.remove('font-scale-normal', 'font-scale-large', 'font-scale-xlarge');
     root.classList.add(`font-scale-${fontScale}`);
 
+    localStorage.setItem('makkalsaantru_theme_v2', theme);
     localStorage.setItem('makkalsaantru_theme', theme);
     localStorage.setItem('makkalsaantru_simple_mode', simpleMode ? 'true' : 'false');
     localStorage.setItem('makkalsaantru_font_scale', fontScale);

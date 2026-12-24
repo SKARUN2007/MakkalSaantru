@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, Clock, AlertCircle, RefreshCw, FileText } from 'lucide-react';
+import { CheckCircle2, Clock, RefreshCw } from 'lucide-react';
 
 interface TimelineStep {
   title: string;
@@ -30,8 +30,8 @@ export const ResolutionTimeline: React.FC<ResolutionTimelineProps> = ({
   afterCapturedAt,
   resolvedAt,
   reopenedAt,
-  priorityLevel = 'HIGH',
-  priorityScore = 84,
+  priorityLevel,
+  priorityScore,
 }) => {
   const rCode = reportCode || report?.reportCode || report?.id || 'MS-CIV-2026';
   const cDate = createdAt || report?.createdAt || new Date();
@@ -41,93 +41,98 @@ export const ResolutionTimeline: React.FC<ResolutionTimelineProps> = ({
   const resDate = resolvedAt || report?.humanVerifiedAt;
   const reopDate = reopenedAt || report?.reopenedAt;
   const pLevel = priorityLevel || report?.priorityLevel || 'HIGH';
-  const pScore = priorityScore || report?.actionPriorityScore || 75;
+  const pScore = priorityScore ?? report?.actionPriorityScore ?? 75;
+
   const steps: TimelineStep[] = [
     {
       title: 'Issue Reported',
-      description: `Report ${reportCode} submitted with geotagged evidence`,
-      timestamp: createdAt,
+      description: `Report ${rCode} submitted with geotagged evidence`,
+      timestamp: cDate,
       status: 'completed',
     },
     {
       title: 'Classified & Prioritized',
-      description: `Domain classified. Action Priority: ${Math.round(priorityScore)}/100 (${priorityLevel})`,
-      timestamp: createdAt,
+      description: `Action Priority: ${Math.round(pScore)}/100 (${pLevel})`,
+      timestamp: cDate,
       status: 'completed',
     },
     {
-      title: 'Authority Review',
-      description: 'Routed to configured authority directory queue',
-      timestamp: createdAt,
+      title: 'Authority Routed',
+      description: 'Assigned to responsible department queue',
+      timestamp: cDate,
       status: 'completed',
     },
     {
       title: 'Action Started',
-      description: actionStartedAt ? 'Public Works Department initiated corrective action' : 'Awaiting authority action start',
-      timestamp: actionStartedAt,
-      status: actionStartedAt ? 'completed' : status === 'ACTION_IN_PROGRESS' ? 'current' : 'pending',
+      description: actDate ? 'Department initiated corrective work' : 'Awaiting field action start',
+      timestamp: actDate,
+      status: actDate ? 'completed' : st === 'ACTION_IN_PROGRESS' ? 'current' : 'pending',
     },
     {
       title: 'After Evidence Uploaded',
-      description: afterCapturedAt ? 'Corrective work photo evidence uploaded with SHA-256 hash' : 'Awaiting AFTER photo evidence',
-      timestamp: afterCapturedAt,
-      status: afterCapturedAt ? 'completed' : status === 'AWAITING_AFTER_EVIDENCE' ? 'current' : 'pending',
+      description: aftDate ? 'Resolution photo sealed with SHA-256 hash' : 'Awaiting after-action photo',
+      timestamp: aftDate,
+      status: aftDate ? 'completed' : st === 'AWAITING_AFTER_EVIDENCE' ? 'current' : 'pending',
     },
     {
-      title: 'Re-Verification',
-      description: resolvedAt || reopenedAt ? 'Inspector site audit & citizen feedback completed' : 'Awaiting inspector site re-verification',
-      timestamp: resolvedAt || reopenedAt || afterCapturedAt,
-      status: status === 'RESOLVED' || status === 'REOPENED' ? 'completed' : status === 'AWAITING_REVERIFICATION' ? 'current' : 'pending',
+      title: 'Human Re-Verification',
+      description: resDate || reopDate ? 'Inspector audit completed' : 'Awaiting inspector review',
+      timestamp: resDate || reopDate || aftDate,
+      status: st === 'RESOLVED' || st === 'REOPENED' ? 'completed' : st === 'AWAITING_REVERIFICATION' ? 'current' : 'pending',
     },
     {
-      title: status === 'REOPENED' ? 'Case Reopened' : 'Resolution Confirmed',
-      description: status === 'RESOLVED' ? 'Issue address verified with before/after proof' : status === 'REOPENED' ? 'Issue requires secondary cleanup' : 'Final resolution status pending',
-      timestamp: resolvedAt || reopenedAt,
-      status: status === 'RESOLVED' ? 'completed' : status === 'REOPENED' ? 'reopened' : 'pending',
+      title: st === 'REOPENED' ? 'Case Reopened' : 'Resolution Confirmed',
+      description: st === 'RESOLVED' ? 'Verified resolved with before/after proof' : st === 'REOPENED' ? 'Returned for secondary remediation' : 'Pending final sign-off',
+      timestamp: resDate || reopDate,
+      status: st === 'RESOLVED' ? 'completed' : st === 'REOPENED' ? 'reopened' : 'pending',
     },
   ];
 
   return (
-    <div className="card" style={{ padding: '1.25rem', borderRadius: '16px', border: '1px solid #cbd5e1', backgroundColor: '#ffffff', marginBottom: '1.5rem' }}>
-      <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#0f172a', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-        <Clock size={18} style={{ color: '#2563eb' }} /> RESOLUTION TIMELINE ({reportCode})
+    <div className="civic-card" style={{ marginBottom: '1.5rem' }}>
+      <h4 style={{ fontSize: '0.94rem', fontWeight: 700, marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+        <Clock size={17} style={{ color: 'var(--brand-primary)' }} />
+        <span>Resolution Timeline</span>
+        <span className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--text-subtle)', fontWeight: 500 }}>({rCode})</span>
       </h4>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', position: 'relative', paddingLeft: '0.5rem' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
         {steps.map((step, idx) => {
-          let icon = <CheckCircle2 size={18} style={{ color: '#16a34a' }} />;
-          let circleBg = '#dcfce7';
-          let textColor = '#0f172a';
-
+          const isLast = idx === steps.length - 1;
+          let icon = <CheckCircle2 size={16} color="#0B7A4B" />;
+          let bg = 'var(--color-green-light)';
           if (step.status === 'reopened') {
-            icon = <RefreshCw size={18} style={{ color: '#dc2626' }} />;
-            circleBg = '#fee2e2';
-            textColor = '#991b1b';
+            icon = <RefreshCw size={16} color="#DC2626" />;
+            bg = 'var(--color-red-light)';
           } else if (step.status === 'current') {
-            icon = <Clock size={18} style={{ color: '#2563eb' }} />;
-            circleBg = '#dbeafe';
-            textColor = '#1e40af';
+            icon = <Clock size={16} style={{ color: 'var(--brand-primary)' }} />;
+            bg = 'var(--brand-primary-soft)';
           } else if (step.status === 'pending') {
-            icon = <Clock size={18} style={{ color: '#94a3b8' }} />;
-            circleBg = '#f1f5f9';
-            textColor = '#64748b';
+            icon = <Clock size={16} style={{ color: 'var(--text-subtle)' }} />;
+            bg = 'var(--bg-card-secondary)';
           }
 
           return (
-            <div key={idx} style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-              <div style={{ backgroundColor: circleBg, padding: '0.35rem', borderRadius: '50%', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                {icon}
+            <div key={idx} style={{ display: 'flex', gap: '0.9rem', alignItems: 'flex-start' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                <div style={{ width: '30px', height: '30px', borderRadius: '50%', background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  {icon}
+                </div>
+                {!isLast && <div style={{ width: '1px', flex: 1, minHeight: '22px', background: 'var(--border-subtle)', marginTop: '4px' }} />}
               </div>
-              <div style={{ flex: 1, borderBottom: idx === steps.length - 1 ? 'none' : '1px dashed #e2e8f0', paddingBottom: '0.75rem' }}>
+
+              <div style={{ flex: 1, paddingBottom: isLast ? 0 : '0.4rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '0.4rem' }}>
-                  <span style={{ fontSize: '0.88rem', fontWeight: 800, color: textColor }}>{step.title}</span>
+                  <span style={{ fontSize: '0.88rem', fontWeight: 700, color: step.status === 'pending' ? 'var(--text-muted)' : 'var(--text-main)' }}>
+                    {step.title}
+                  </span>
                   {step.timestamp && (
-                    <span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 600 }}>
+                    <span className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-subtle)' }}>
                       {new Date(step.timestamp).toLocaleString()}
                     </span>
                   )}
                 </div>
-                <p style={{ fontSize: '0.82rem', color: '#475569', margin: '0.2rem 0 0 0' }}>
+                <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>
                   {step.description}
                 </p>
               </div>

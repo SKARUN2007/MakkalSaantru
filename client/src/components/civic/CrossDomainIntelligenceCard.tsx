@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShieldCheck, CheckCircle2, XCircle, PlusCircle, AlertCircle, Building2 } from 'lucide-react';
+import { CheckCircle2, XCircle, PlusCircle, Building2, Layers, X } from 'lucide-react';
 import { CaseDomainAssignmentUI, authorityDomainAction } from '../../services/crossDomainService';
 
 interface CrossDomainIntelligenceCardProps {
@@ -13,7 +13,7 @@ export const CrossDomainIntelligenceCard: React.FC<CrossDomainIntelligenceCardPr
   reportId,
   assignments,
   userRole = 'CITIZEN',
-  onActionComplete
+  onActionComplete,
 }) => {
   const [showModal, setShowModal] = useState<boolean>(false);
   const [modalAction, setModalAction] = useState<'CONFIRM' | 'REJECT' | 'ADD'>('CONFIRM');
@@ -22,8 +22,8 @@ export const CrossDomainIntelligenceCard: React.FC<CrossDomainIntelligenceCardPr
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const primaryAssignment = assignments.find(a => a.relationshipRole === 'PRIMARY') || assignments[0];
-  const relatedAssignments = assignments.filter(a => a.id !== primaryAssignment?.id);
+  const primaryAssignment = assignments.find((a) => a.relationshipRole === 'PRIMARY') || assignments[0];
+  const relatedAssignments = assignments.filter((a) => a.id !== primaryAssignment?.id);
 
   const handleOpenModal = (action: 'CONFIRM' | 'REJECT' | 'ADD', domain: string) => {
     setModalAction(action);
@@ -35,7 +35,7 @@ export const CrossDomainIntelligenceCard: React.FC<CrossDomainIntelligenceCardPr
 
   const handleExecuteAction = async () => {
     if (!reasonInput || reasonInput.trim().length < 5) {
-      setErrorMsg('Please provide a detailed reason (at least 5 characters).');
+      setErrorMsg('Please provide a reason (at least 5 characters).');
       return;
     }
 
@@ -55,86 +55,93 @@ export const CrossDomainIntelligenceCard: React.FC<CrossDomainIntelligenceCardPr
   };
 
   return (
-    <div style={{ backgroundColor: '#f8fafc', border: '1.5px solid #cbd5e1', borderRadius: '14px', padding: '1.5rem', marginBottom: '1.5rem', boxShadow: '0 4px 14px rgba(0,0,0,0.03)' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <span style={{ fontSize: '1.3rem' }}>🧩</span>
+    <div className="civic-card" style={{ marginBottom: '1.5rem' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.15rem', flexWrap: 'wrap', gap: '0.6rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+          <Layers size={19} style={{ color: 'var(--brand-primary)' }} />
           <div>
-            <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              CROSS-DEPARTMENT INTELLIGENCE
-            </span>
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 900, color: '#0f172a', margin: 0 }}>
-              Multi-Domain Relationship & Authority Routing
+            <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--brand-primary)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              Cross-Department Intelligence
+            </div>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, margin: 0 }}>
+              Multi-Domain Routing & Dependencies
             </h3>
           </div>
         </div>
 
-        <span style={{ backgroundColor: '#eff6ff', color: '#1d4ed8', border: '1px solid #93c5fd', padding: '0.25rem 0.7rem', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 800 }}>
-          COORDINATED REVIEW RECOMMENDATION
-        </span>
+        <span className="badge badge-review">Coordinated Review</span>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem', marginBottom: '1rem' }}>
-        {/* Primary Domain Box */}
+      <div className="grid-2" style={{ gap: '0.9rem', marginBottom: '1rem' }}>
         {primaryAssignment && (
-          <div style={{ backgroundColor: '#ffffff', border: '1.5px solid #bfdbfe', padding: '1rem', borderRadius: '10px' }}>
-            <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#1d4ed8', textTransform: 'uppercase', marginBottom: '0.2rem' }}>
-              PRIMARY DOMAIN
+          <div style={{ background: 'var(--bg-subtle)', border: '1px solid var(--border-strong)', padding: '1rem', borderRadius: '12px' }}>
+            <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--brand-primary)', textTransform: 'uppercase', marginBottom: '0.2rem' }}>
+              Primary Domain
             </div>
-            <div style={{ fontSize: '1.1rem', fontWeight: 900, color: '#0f172a' }}>
+            <div style={{ fontSize: '1.05rem', fontWeight: 700 }}>
               {primaryAssignment.domainLabel || primaryAssignment.domain}
             </div>
-            <div style={{ fontSize: '0.82rem', color: '#475569', marginTop: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <Building2 size={16} style={{ color: '#2563eb' }} />
-              <strong>Authority:</strong> {primaryAssignment.authorityName || 'DEMO Municipal Drainage Unit'}
+            <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <Building2 size={14} style={{ color: 'var(--brand-primary)' }} />
+              <span>{primaryAssignment.authorityName || 'Municipal Engineering Unit'}</span>
             </div>
           </div>
         )}
 
-        {/* Related Domains Box */}
         {relatedAssignments.map((rel) => (
-          <div key={rel.id} style={{ backgroundColor: '#ffffff', border: `1.5px solid ${rel.status === 'CONFIRMED' ? '#86efac' : rel.status === 'REJECTED' ? '#fca5a5' : '#fde047'}`, padding: '1rem', borderRadius: '10px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.2rem' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#059669', textTransform: 'uppercase' }}>
-                POSSIBLY RELATED DOMAIN
+          <div
+            key={rel.id}
+            style={{
+              background: 'var(--bg-subtle)',
+              border: `1px solid ${rel.status === 'CONFIRMED' ? 'var(--color-green-border)' : rel.status === 'REJECTED' ? 'var(--color-red-border)' : 'var(--color-amber-border)'}`,
+              padding: '1rem',
+              borderRadius: '12px',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.25rem', gap: '0.4rem' }}>
+              <span style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--color-green)', textTransform: 'uppercase' }}>
+                Related Domain
               </span>
-              <span style={{ backgroundColor: rel.status === 'CONFIRMED' ? '#dcfce7' : rel.status === 'REJECTED' ? '#fee2e2' : '#fef9c3', color: rel.status === 'CONFIRMED' ? '#15803d' : rel.status === 'REJECTED' ? '#991b1b' : '#854d0e', padding: '0.15rem 0.5rem', borderRadius: '4px', fontSize: '0.7rem', fontWeight: 800 }}>
-                {rel.status === 'SUGGESTED' ? 'AWAITING HUMAN CONFIRMATION' : rel.status}
+              <span className={rel.status === 'CONFIRMED' ? 'badge badge-consistent' : rel.status === 'REJECTED' ? 'badge badge-mismatch' : 'badge badge-review'}>
+                {rel.status === 'SUGGESTED' ? 'Awaiting Confirmation' : rel.status}
               </span>
             </div>
 
-            <div style={{ fontSize: '1.1rem', fontWeight: 900, color: '#0f172a' }}>
-              {rel.domainLabel || rel.domain} Infrastructure
+            <div style={{ fontSize: '1.02rem', fontWeight: 700 }}>
+              {rel.domainLabel || rel.domain}
             </div>
 
-            <div style={{ fontSize: '0.82rem', color: '#475569', marginTop: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <Building2 size={16} style={{ color: '#059669' }} />
-              <strong>Authority:</strong> {rel.authorityName || 'DEMO Road / Engineering Unit'}
+            <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <Building2 size={14} />
+              <span>{rel.authorityName || 'Related Engineering Unit'}</span>
             </div>
 
-            <p style={{ fontSize: '0.82rem', color: '#475569', fontStyle: 'italic', margin: '0.5rem 0 0.75rem 0', backgroundColor: '#f8fafc', padding: '0.5rem', borderRadius: '6px' }}>
-              "{rel.reason}"
-            </p>
+            {rel.reason && (
+              <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: '0.55rem 0 0.7rem', background: 'var(--bg-card)', padding: '0.5rem 0.65rem', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
+                {rel.reason}
+              </p>
+            )}
 
-            {/* Inspector Action Controls */}
             {(userRole === 'INSPECTOR' || userRole === 'ADMIN') && (
               <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem' }}>
                 {rel.status !== 'CONFIRMED' && (
                   <button
                     type="button"
                     onClick={() => handleOpenModal('CONFIRM', rel.domain)}
-                    style={{ flex: 1, backgroundColor: '#16a34a', color: '#ffffff', border: 'none', padding: '0.45rem', borderRadius: '6px', fontWeight: 800, fontSize: '0.75rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.3rem' }}
+                    className="btn-primary"
+                    style={{ flex: 1, background: '#0B7A4B', color: '#FFFFFF', padding: '0.42rem 0.65rem', fontSize: '0.76rem' }}
                   >
-                    <CheckCircle2 size={14} /> CONFIRM
+                    <CheckCircle2 size={13} /> Confirm
                   </button>
                 )}
                 {rel.status !== 'REJECTED' && (
                   <button
                     type="button"
                     onClick={() => handleOpenModal('REJECT', rel.domain)}
-                    style={{ flex: 1, backgroundColor: '#dc2626', color: '#ffffff', border: 'none', padding: '0.45rem', borderRadius: '6px', fontWeight: 800, fontSize: '0.75rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.3rem' }}
+                    className="btn-outline"
+                    style={{ flex: 1, borderColor: 'var(--color-red)', color: 'var(--color-red)', padding: '0.42rem 0.65rem', fontSize: '0.76rem' }}
                   >
-                    <XCircle size={14} /> REJECT
+                    <XCircle size={13} /> Reject
                   </button>
                 )}
               </div>
@@ -143,40 +150,48 @@ export const CrossDomainIntelligenceCard: React.FC<CrossDomainIntelligenceCardPr
         ))}
       </div>
 
-      {/* Add Permitted Related Domain Button for Authorities */}
       {(userRole === 'INSPECTOR' || userRole === 'ADMIN') && (
-        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '0.5rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
           <button
             type="button"
             onClick={() => handleOpenModal('ADD', 'ROAD')}
-            style={{ backgroundColor: '#ffffff', color: '#2563eb', border: '1.5px solid #2563eb', padding: '0.45rem 0.9rem', borderRadius: '8px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
+            className="btn-outline"
+            style={{ fontSize: '0.78rem', padding: '0.42rem 0.85rem' }}
           >
-            <PlusCircle size={16} /> ADD PERMITTED RELATED DOMAIN
+            <PlusCircle size={14} /> Add Related Domain
           </button>
         </div>
       )}
 
-      {/* Required Human Confirmation Modal */}
       {showModal && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10000, padding: '1rem' }}>
-          <div style={{ backgroundColor: '#ffffff', borderRadius: '16px', maxWidth: '500px', width: '100%', padding: '1.75rem', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1)' }}>
-            <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#0f172a', marginBottom: '0.5rem' }}>
-              {modalAction === 'CONFIRM' ? 'CONFIRM RELATED DOMAIN ROUTING' : modalAction === 'REJECT' ? 'REJECT RELATED DOMAIN SUGGESTION' : 'ADD PERMITTED SERVICE DOMAIN'}
-            </h3>
+        <div
+          onClick={() => setShowModal(false)}
+          style={{ position: 'fixed', inset: 0, background: 'rgba(6, 10, 20, 0.65)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10000, padding: '1rem' }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{ background: 'var(--bg-elevated)', color: 'var(--text-main)', borderRadius: '18px', maxWidth: '480px', width: '100%', padding: '1.65rem', border: '1px solid var(--border-strong)', boxShadow: 'var(--shadow-lg)' }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 700 }}>
+                {modalAction === 'CONFIRM' ? 'Confirm Related Domain' : modalAction === 'REJECT' ? 'Reject Domain Suggestion' : 'Add Service Domain'}
+              </h3>
+              <button type="button" onClick={() => setShowModal(false)} style={{ color: 'var(--text-subtle)' }}>
+                <X size={18} />
+              </button>
+            </div>
 
-            <p style={{ fontSize: '0.88rem', color: '#64748b', marginBottom: '1.25rem' }}>
-              Inspectors determine final multi-domain routing decisions. Please document your inspection observations below.
+            <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginBottom: '1.1rem' }}>
+              Document your field inspection rationale to update multi-domain routing.
             </p>
 
             {modalAction === 'ADD' && (
-              <div style={{ marginBottom: '1rem' }}>
-                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 800, color: '#334155', marginBottom: '0.3rem' }}>
-                  SELECT DOMAIN TO ADD:
-                </label>
+              <div style={{ marginBottom: '0.9rem' }}>
+                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '0.3rem' }}>Domain</label>
                 <select
                   value={targetDomain}
                   onChange={(e) => setTargetDomain(e.target.value)}
-                  style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }}
+                  style={{ width: '100%', padding: '0.55rem 0.75rem', borderRadius: '8px', border: '1px solid var(--border-strong)', background: 'var(--bg-card)', color: 'var(--text-main)' }}
                 >
                   <option value="ROAD">Road Infrastructure</option>
                   <option value="WATER_SUPPLY">Water Supply</option>
@@ -189,40 +204,34 @@ export const CrossDomainIntelligenceCard: React.FC<CrossDomainIntelligenceCardPr
               </div>
             )}
 
-            <div style={{ marginBottom: '1.25rem' }}>
-              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 800, color: '#334155', marginBottom: '0.3rem' }}>
-                REASON / INSPECTOR FIELD OBSERVATIONS (REQUIRED):
-              </label>
+            <div style={{ marginBottom: '1rem' }}>
+              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '0.3rem' }}>Inspector Observations</label>
               <textarea
                 value={reasonInput}
                 onChange={(e) => setReasonInput(e.target.value)}
-                placeholder={modalAction === 'REJECT' ? 'e.g., No drainage involvement observed during physical inspection. Issue is isolated to road pavement.' : 'e.g., Confirmed standing water overflow affecting adjacent tarmac.'}
-                style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.88rem', minHeight: '90px' }}
+                placeholder="Enter concise field inspection notes..."
+                style={{ width: '100%', padding: '0.65rem 0.75rem', borderRadius: '8px', border: '1px solid var(--border-strong)', background: 'var(--bg-card)', color: 'var(--text-main)', minHeight: '84px', fontSize: '0.86rem' }}
               />
             </div>
 
             {errorMsg && (
-              <div style={{ backgroundColor: '#fef2f2', border: '1px solid #fecaca', color: '#dc2626', padding: '0.65rem 0.85rem', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 700, marginBottom: '1rem' }}>
+              <div style={{ background: 'var(--color-red-light)', border: '1px solid var(--color-red-border)', color: 'var(--color-red)', padding: '0.6rem 0.8rem', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 600, marginBottom: '0.9rem' }}>
                 {errorMsg}
               </div>
             )}
 
-            <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
-              <button
-                type="button"
-                onClick={() => setShowModal(false)}
-                style={{ backgroundColor: '#f1f5f9', color: '#334155', border: '1px solid #cbd5e1', padding: '0.6rem 1.2rem', borderRadius: '8px', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer' }}
-              >
+            <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end' }}>
+              <button type="button" onClick={() => setShowModal(false)} className="btn-outline" style={{ padding: '0.5rem 1rem', fontSize: '0.82rem' }}>
                 Cancel
               </button>
-
               <button
                 type="button"
                 disabled={submitting}
                 onClick={handleExecuteAction}
-                style={{ backgroundColor: modalAction === 'REJECT' ? '#dc2626' : '#16a34a', color: '#ffffff', border: 'none', padding: '0.6rem 1.2rem', borderRadius: '8px', fontWeight: 800, fontSize: '0.85rem', cursor: 'pointer' }}
+                className="btn-primary"
+                style={{ background: modalAction === 'REJECT' ? '#DC2626' : '#0B7A4B', color: '#FFFFFF', padding: '0.5rem 1rem', fontSize: '0.82rem' }}
               >
-                {submitting ? 'Saving...' : 'Submit Human Decision'}
+                {submitting ? 'Saving...' : 'Submit Decision'}
               </button>
             </div>
           </div>

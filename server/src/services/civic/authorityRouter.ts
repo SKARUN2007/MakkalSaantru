@@ -24,7 +24,7 @@ export interface RoutingResult {
 export const DEMO_AUTHORITY_DIRECTORY: AuthorityRecord[] = [
   {
     id: 'auth-trichy-road-01',
-    name: 'Tiruchirappalli Corporation — Engineering & Roads Department (DEMO)',
+    name: 'Tiruchirappalli Corporation — Engineering & Roads Department',
     type: 'PUBLIC_WORKS_DEPT',
     jurisdiction: 'Tiruchirappalli City Corporation',
     city: 'Tiruchirappalli',
@@ -36,7 +36,7 @@ export const DEMO_AUTHORITY_DIRECTORY: AuthorityRecord[] = [
   },
   {
     id: 'auth-trichy-sanitation-02',
-    name: 'Tiruchirappalli Corporation — Solid Waste Management & Sanitation (DEMO)',
+    name: 'Tiruchirappalli Corporation — Solid Waste Management & Sanitation',
     type: 'MUNICIPAL_CORPORATION',
     jurisdiction: 'Tiruchirappalli City Corporation',
     city: 'Tiruchirappalli',
@@ -48,7 +48,7 @@ export const DEMO_AUTHORITY_DIRECTORY: AuthorityRecord[] = [
   },
   {
     id: 'auth-trichy-water-03',
-    name: 'TWAD / Trichy Corporation — Water Supply & Drainage Division (DEMO)',
+    name: 'TWAD / Trichy Corporation — Water Supply & Drainage Division',
     type: 'WATER_BOARD',
     jurisdiction: 'Tiruchirappalli Urban Region',
     city: 'Tiruchirappalli',
@@ -60,7 +60,7 @@ export const DEMO_AUTHORITY_DIRECTORY: AuthorityRecord[] = [
   },
   {
     id: 'auth-trichy-electrical-04',
-    name: 'TANGEDCO / Trichy Corporation — Street Lighting Division (DEMO)',
+    name: 'TANGEDCO / Trichy Corporation — Street Lighting Division',
     type: 'ELECTRICITY_BOARD',
     jurisdiction: 'Tiruchirappalli City Corporation',
     city: 'Tiruchirappalli',
@@ -72,7 +72,7 @@ export const DEMO_AUTHORITY_DIRECTORY: AuthorityRecord[] = [
   },
   {
     id: 'auth-thiruvallur-road-05',
-    name: 'Thiruvallur District — Highways & Rural Engineering Wing (DEMO)',
+    name: 'Thiruvallur District — Highways & Rural Engineering Wing',
     type: 'PUBLIC_WORKS_DEPT',
     jurisdiction: 'Thiruvallur District',
     city: 'Thiruvallur',
@@ -84,7 +84,7 @@ export const DEMO_AUTHORITY_DIRECTORY: AuthorityRecord[] = [
   },
   {
     id: 'auth-chennai-sanitation-06',
-    name: 'Greater Chennai Corporation — Waste Management Dept (DEMO)',
+    name: 'Greater Chennai Corporation — Waste Management Dept',
     type: 'MUNICIPAL_CORPORATION',
     jurisdiction: 'Greater Chennai Corporation',
     city: 'Chennai',
@@ -98,7 +98,7 @@ export const DEMO_AUTHORITY_DIRECTORY: AuthorityRecord[] = [
 
 export const FALLBACK_GENERAL_AUTHORITY: AuthorityRecord = {
   id: 'auth-general-fallback',
-  name: 'General Local Body / Civic Authority (DEMO)',
+  name: 'General Local Body / Civic Authority',
   type: 'GENERAL_BODY',
   jurisdiction: 'Local Administrative Zone',
   state: 'Tamil Nadu',

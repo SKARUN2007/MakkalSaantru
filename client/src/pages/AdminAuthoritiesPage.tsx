@@ -103,63 +103,65 @@ export const AdminAuthoritiesPage: React.FC = () => {
   return (
     <div className="container" style={{ padding: '2rem 1rem', maxWidth: '1000px', margin: '0 auto' }}>
       
-      {/* Header */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Building2 style={{ color: '#2563eb' }} size={28} />
-            <h1 style={{ fontSize: '1.6rem', fontWeight: 900, color: '#0f172a', margin: 0 }}>
-              {isTA ? 'அதிகாரிகள் துறை வழிகாட்டி மேலாண்மை' : 'Authority Directory Management'}
-            </h1>
+      {/* Living DPI Header */}
+      <div style={{ background: '#050B1A', color: '#FFFFFF', borderRadius: '18px', padding: '2rem', marginBottom: '1.75rem', position: 'relative', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.1)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', position: 'relative', zIndex: 2 }}>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
+              <Building2 style={{ color: '#38BDF8' }} size={22} />
+              <h1 style={{ fontSize: '1.75rem', fontWeight: 700, color: '#FFFFFF', margin: 0 }}>
+                {isTA ? 'அதிகாரிகள் துறை வழிகாட்டி மேலாண்மை' : 'Authority Directory Management'}
+              </h1>
+            </div>
+            <p style={{ color: '#94A3B8', fontSize: '0.9rem', margin: 0 }}>
+              {isTA ? 'குடிமைப் பிரச்சினைகள் எந்தத் துறைக்குச் செல்ல வேண்டும் என்ற வழிகாட்டுதலை நிர்வகிக்கவும்.' : 'Configure deterministic routing rules for civic issue categories and jurisdictions.'}
+            </p>
           </div>
-          <p style={{ color: '#64748b', fontSize: '0.88rem', margin: '0.2rem 0 0 0' }}>
-            {isTA ? 'குடிமைப் பிரச்சினைகள் எந்தத் துறைக்குச் செல்ல வேண்டும் என்ற வழிகாட்டுதலை நிர்வகிக்கவும்.' : 'Configure deterministic routing rules for civic issue categories and jurisdictions.'}
-          </p>
-        </div>
 
-        <button
-          onClick={() => setShowAddModal(true)}
-          className="btn btn-primary"
-          style={{ backgroundColor: '#2563eb', padding: '0.7rem 1.2rem', borderRadius: '10px', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '0.5rem' }}
-        >
-          <PlusCircle size={18} /> {isTA ? 'புதிய துறை சேர்' : 'Add Authority Entry'}
-        </button>
+          <button
+            type="button"
+            onClick={() => setShowAddModal(true)}
+            className="btn-accent"
+          >
+            <PlusCircle size={16} /> {isTA ? 'புதிய துறை சேர்' : 'Add Authority Entry'}
+          </button>
+        </div>
       </div>
 
       {/* Directory Table / Cards */}
       {loading ? (
-        <div style={{ textAlign: 'center', padding: '3rem 0', color: '#64748b' }}>Loading authority mappings...</div>
+        <div style={{ textAlign: 'center', padding: '3rem 0', color: 'var(--text-muted)' }}>Loading authority mappings...</div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.25rem' }}>
           {authorities.map((auth) => (
-            <div key={auth.id} className="card" style={{ padding: '1.25rem', borderRadius: '14px', border: '1px solid #e2e8f0', boxShadow: '0 4px 12px rgba(0,0,0,0.04)' }}>
+            <div key={auth.id} className="card" style={{ padding: '1.25rem', borderRadius: '14px', border: '1px solid var(--border-subtle)', boxShadow: '0 4px 12px rgba(0,0,0,0.04)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem' }}>
-                <span style={{ backgroundColor: '#eff6ff', color: '#1d4ed8', fontSize: '0.72rem', fontWeight: 800, padding: '0.2rem 0.6rem', borderRadius: '6px' }}>
+                <span style={{ backgroundColor: 'var(--brand-primary-soft)', color: 'var(--brand-primary)', fontSize: '0.72rem', fontWeight: 800, padding: '0.2rem 0.6rem', borderRadius: '6px' }}>
                   {auth.type}
                 </span>
                 {auth.isDemo && (
-                  <span style={{ backgroundColor: '#fef3c7', color: '#b45309', fontSize: '0.7rem', fontWeight: 800, padding: '0.15rem 0.5rem', borderRadius: '4px' }}>
+                  <span style={{ backgroundColor: 'var(--color-amber-light)', color: '#b45309', fontSize: '0.7rem', fontWeight: 800, padding: '0.15rem 0.5rem', borderRadius: '4px' }}>
                     DEMO
                   </span>
                 )}
               </div>
 
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', margin: '0.3rem 0' }}>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-main)', margin: '0.3rem 0' }}>
                 {auth.name}
               </h3>
 
-              <div style={{ fontSize: '0.85rem', color: '#475569', marginBottom: '0.75rem' }}>
+              <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>
                 <div>📍 Jurisdiction: <strong>{auth.jurisdiction}</strong></div>
                 <div>🏛️ City/State: {auth.city || 'General'}, {auth.state || 'Tamil Nadu'}</div>
               </div>
 
-              <div style={{ backgroundColor: '#f8fafc', padding: '0.65rem', borderRadius: '8px', border: '1px solid #f1f5f9', marginBottom: '1rem' }}>
-                <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase', marginBottom: '0.3rem' }}>
+              <div style={{ backgroundColor: 'var(--bg-surface)', padding: '0.65rem', borderRadius: '8px', border: '1px solid #f1f5f9', marginBottom: '1rem' }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '0.3rem' }}>
                   Supported Categories:
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
                   {(Array.isArray(auth.supportedCategories) ? auth.supportedCategories : String(auth.supportedCategories).split(',')).map((cat: string) => (
-                    <span key={cat} style={{ backgroundColor: '#e2e8f0', color: '#334155', fontSize: '0.72rem', fontWeight: 700, padding: '0.15rem 0.45rem', borderRadius: '4px' }}>
+                    <span key={cat} style={{ backgroundColor: '#e2e8f0', color: 'var(--text-secondary)', fontSize: '0.72rem', fontWeight: 700, padding: '0.15rem 0.45rem', borderRadius: '4px' }}>
                       {cat}
                     </span>
                   ))}
@@ -170,7 +172,7 @@ export const AdminAuthoritiesPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleDeleteAuthority(auth.id)}
-                  style={{ backgroundColor: '#fee2e2', color: '#dc2626', border: 'none', padding: '0.4rem 0.75rem', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.3rem' }}
+                  style={{ backgroundColor: 'var(--color-red-light)', color: '#dc2626', border: 'none', padding: '0.4rem 0.75rem', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.3rem' }}
                 >
                   <Trash2 size={14} /> Remove
                 </button>
@@ -183,8 +185,8 @@ export const AdminAuthoritiesPage: React.FC = () => {
       {/* Add Modal */}
       {showAddModal && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, padding: '1rem' }}>
-          <div className="card" style={{ width: '100%', maxWidth: '520px', padding: '1.75rem', borderRadius: '16px', backgroundColor: '#ffffff' }}>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginBottom: '1rem' }}>
+          <div className="card" style={{ width: '100%', maxWidth: '520px', padding: '1.75rem', borderRadius: '16px', backgroundColor: 'var(--bg-card)' }}>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '1rem' }}>
               Add Authority Directory Mapping
             </h2>
 
@@ -196,8 +198,8 @@ export const AdminAuthoritiesPage: React.FC = () => {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g., Trichy Corporation Roads Department (DEMO)"
-                  style={{ width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+                  placeholder="e.g., Trichy Corporation Roads Department"
+                  style={{ width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}
                 />
               </div>
 
@@ -207,7 +209,7 @@ export const AdminAuthoritiesPage: React.FC = () => {
                   <select
                     value={type}
                     onChange={(e) => setType(e.target.value)}
-                    style={{ width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+                    style={{ width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}
                   >
                     <option value="PUBLIC_WORKS_DEPT">Public Works Dept</option>
                     <option value="MUNICIPAL_CORPORATION">Municipal Corporation</option>
@@ -225,7 +227,7 @@ export const AdminAuthoritiesPage: React.FC = () => {
                     value={jurisdiction}
                     onChange={(e) => setJurisdiction(e.target.value)}
                     placeholder="e.g., Tiruchirappalli City Corporation"
-                    style={{ width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+                    style={{ width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}
                   />
                 </div>
               </div>
@@ -238,7 +240,7 @@ export const AdminAuthoritiesPage: React.FC = () => {
                   value={supportedCategories}
                   onChange={(e) => setSupportedCategories(e.target.value)}
                   placeholder="ROAD,DRAINAGE,SANITATION"
-                  style={{ width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+                  style={{ width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}
                 />
               </div>
 

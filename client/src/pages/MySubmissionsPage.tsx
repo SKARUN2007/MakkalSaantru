@@ -52,35 +52,35 @@ export const MySubmissionsPage: React.FC = () => {
         <div style={{ marginBottom: '2rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
             <span className="badge badge-consistent">{isTA ? 'சுய ஆதார சமர்ப்பிப்புகள்' : 'PRIVATE SUBMISSION TRAIL'}</span>
-            <span style={{ fontSize: '0.8rem', color: '#64748b', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
               <Lock size={14} /> {isTA ? 'அங்கீகரிக்கப்பட்ட அணுகல் மட்டுமே' : 'Server Authorized Access Only'}
             </span>
           </div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a' }}>
+          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-main)' }}>
             {isTA ? 'என் ஆதாரச் சமர்ப்பிப்புகள்' : 'My Evidence Submissions'}
           </h1>
-          <p style={{ color: '#64748b', fontSize: '0.95rem' }}>
-            {isTA ? 'சமர்ப்பிக்கப்பட்ட களப் புகைப்படங்கள், குரல் பதிவுகள் மற்றும் SHA-256 பாதுகாப்பு குறியீடுகளைக் கண்காணிக்கவும்.' : 'Track submitted ground photos, audio observations, and cryptographic SHA-256 integrity references.'}
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>
+            {isTA ? 'சமர்ப்பிக்கப்பட்ட களப் புகைப்படங்கள், குரல் பதிவுகள் மற்றும் பாதுகாப்பு முத்திரைகளைக் கண்காணிக்கவும்.' : 'Track submitted ground photos, audio observations, and verified authenticity references.'}
           </p>
         </div>
 
         {error && (
-          <div style={{ backgroundColor: '#fef2f2', border: '1px solid #fecaca', color: '#dc2626', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div style={{ backgroundColor: 'var(--color-red-light)', border: '1px solid var(--color-red-border)', color: '#dc2626', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <AlertCircle size={20} /> {error}
           </div>
         )}
 
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '3rem', color: '#64748b' }}>
+          <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>
             {isTA ? 'உங்கள் சமர்ப்பிப்புகள் பதிவேற்றப்படுகின்றன...' : 'Loading your submissions...'}
           </div>
         ) : submissions.length === 0 ? (
           <div className="card" style={{ textAlign: 'center', padding: '3rem' }}>
             <FileCheck size={40} style={{ color: '#94a3b8', margin: '0 auto 1rem' }} />
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.5rem' }}>
+            <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.5rem' }}>
               {isTA ? 'இன்னும் ஆதாரங்கள் சமர்ப்பிக்கப்படவில்லை' : 'No Evidence Submissions Yet'}
             </h3>
-            <p style={{ color: '#64748b', marginBottom: '1.5rem' }}>
+            <p style={{ color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
               {isTA ? 'நீங்கள் இன்னும் எந்த திட்டத்திற்கும் களச் சான்று சமர்ப்பிக்கவில்லை. தொடங்க ஒரு பொதுப்பணித் திட்டத்தைத் தேர்ந்தெடுக்கவும்.' : "You haven't submitted any project ground proof yet. Select a public work project to begin."}
             </p>
             <Link to="/citizen" className="btn-primary">{isTA ? 'அருகிலுள்ள திட்டங்களை உலாவு' : 'Browse Nearby Projects'}</Link>
@@ -93,10 +93,10 @@ export const MySubmissionsPage: React.FC = () => {
                 <div key={sub.id} className="card">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.75rem' }}>
                     <div>
-                      <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b', fontFamily: 'monospace' }}>
+                      <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', fontFamily: 'monospace' }}>
                         {isTA ? 'ஆதார எண்:' : 'EVIDENCE ID:'} {sub.id}
                       </span>
-                      <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0f172a', marginTop: '0.2rem' }}>
+                      <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '0.2rem' }}>
                         {proj ? proj.title : (isTA ? 'பொதுத் திட்டம்' : 'Public Project')}
                       </h3>
                     </div>
@@ -104,7 +104,7 @@ export const MySubmissionsPage: React.FC = () => {
                     <span className="badge badge-consistent">{isTA ? 'நிலை:' : 'STATUS:'} {sub.status === 'SUBMITTED' ? (isTA ? 'சமர்ப்பிக்கப்பட்டது' : 'SUBMITTED') : sub.status}</span>
                   </div>
 
-                  <div style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: '1rem', display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
+                  <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1rem', display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
                     <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                       <Clock size={15} /> {isTA ? 'சமர்ப்பிக்கப்பட்ட தேதி:' : 'Submitted:'} {new Date(sub.capturedAt || sub.createdAt).toLocaleString()}
                     </span>
@@ -120,15 +120,15 @@ export const MySubmissionsPage: React.FC = () => {
                   </div>
 
                   {/* Submissions Details Grid */}
-                  <div style={{ backgroundColor: '#f8fafc', padding: '1rem', borderRadius: '8px', border: '1px solid #e2e8f0', marginBottom: '1rem' }}>
+                  <div style={{ backgroundColor: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', marginBottom: '1rem' }}>
                     {sub.notes && (
-                      <p style={{ fontSize: '0.9rem', color: '#334155', marginBottom: '0.75rem' }}>
+                      <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '0.75rem' }}>
                         <strong>{isTA ? 'கருத்து:' : 'Comment:'}</strong> "{sub.notes}"
                       </p>
                     )}
 
-                    <div style={{ fontSize: '0.78rem', color: '#15803d', fontFamily: 'monospace', wordBreak: 'break-all' }}>
-                      {isTA ? 'SHA-256 பாதுகாப்பு குறியீடு:' : 'SHA-256 Integrity Reference:'} {sub.evidenceHash}
+                    <div style={{ fontSize: '0.78rem', color: 'var(--color-green)', fontFamily: 'monospace', wordBreak: 'break-all' }}>
+                      {isTA ? 'பாதுகாப்பு முத்திரை:' : 'Verification Seal:'} {sub.evidenceHash}
                     </div>
                   </div>
 

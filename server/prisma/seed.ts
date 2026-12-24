@@ -56,7 +56,7 @@ async function main() {
     {
       id: 'proj-demo-1',
       verificationCode: 'MS-ROAD-001',
-      title: 'Village Road Improvement (DEMO)',
+      title: 'Village Road Improvement',
       description: 'Bituminous paving and stormwater drain side wall construction across 4.2 km village connectivity road.',
       category: 'ROAD',
       location: 'Thirumazhisai Panchayat, Thiruvallur District, TN',
@@ -75,7 +75,7 @@ async function main() {
     {
       id: 'proj-demo-2',
       verificationCode: 'MS-WATER-002',
-      title: 'Community Drinking Water Facility (DEMO)',
+      title: 'Community Drinking Water Facility',
       description: 'Overhead tank installation, RO filtration plant setup, and distribution pipeline network.',
       category: 'WATER',
       location: 'Pennagaram Village, Dharmapuri District, TN',
@@ -94,7 +94,7 @@ async function main() {
     {
       id: 'proj-demo-3',
       verificationCode: 'MS-STREET-003',
-      title: 'Public Streetlight Installation (DEMO)',
+      title: 'Public Streetlight Installation',
       description: 'Erection of 120 solar LED streetlights with smart auto-dimming sensors along main arterial routes.',
       category: 'STREETLIGHT',
       location: 'Ward 12, Dindigul Municipality, TN',
@@ -113,7 +113,7 @@ async function main() {
     {
       id: 'proj-demo-4',
       verificationCode: 'MS-SAN-004',
-      title: 'Community Sanitation Facility (DEMO)',
+      title: 'Community Sanitation Facility',
       description: 'Construction of 8-seater public sanitary complex with continuous water supply and bio-digester tank.',
       category: 'SANITATION',
       location: 'Sirumugai Town Panchayat, Coimbatore District, TN',
@@ -132,7 +132,7 @@ async function main() {
     {
       id: 'proj-demo-5',
       verificationCode: 'MS-SCHOOL-005',
-      title: 'Government School Building Renovation (DEMO)',
+      title: 'Government School Building Renovation',
       description: 'Roof slab waterproofing, smart classroom wiring, laboratory refurbishing, and exterior plastering.',
       category: 'PUBLIC_BUILDING',
       location: 'Orathanadu Block, Thanjavur District, TN',

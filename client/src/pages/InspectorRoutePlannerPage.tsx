@@ -242,16 +242,16 @@ export const InspectorRoutePlannerPage: React.FC = () => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.2rem' }}>
-            <span style={{ fontSize: '0.72rem', fontWeight: 900, letterSpacing: '0.05em', color: '#2563eb', textTransform: 'uppercase', backgroundColor: '#eff6ff', padding: '0.2rem 0.6rem', borderRadius: '999px', border: '1px solid #bfdbfe' }}>
+            <span style={{ fontSize: '0.72rem', fontWeight: 900, letterSpacing: '0.05em', color: '#2563eb', textTransform: 'uppercase', backgroundColor: 'var(--brand-primary-soft)', padding: '0.2rem 0.6rem', borderRadius: '999px', border: '1px solid var(--border-strong)' }}>
               RESOURCE INTELLIGENCE • DECISION SUPPORT
             </span>
-            <span style={{ fontSize: '0.75rem', color: '#64748b' }}>[DEMO DATA PRE-SEEDED]</span>
+            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Live Ward Queue</span>
           </div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 900, color: '#0f172a', margin: 0, display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+          <h1 style={{ fontSize: '1.75rem', fontWeight: 900, color: 'var(--text-main)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
             <Navigation style={{ color: '#2563eb' }} size={28} />
             {isTA ? 'ஆய்வாளர் பாதை திட்டமிடல்' : 'Inspector Route Planner'}
           </h1>
-          <p style={{ color: '#64748b', fontSize: '0.9rem', margin: '0.2rem 0 0 0' }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: '0.2rem 0 0 0' }}>
             {isTA
               ? 'அருகிலுள்ள முன்னுரிமைப் புகார்களைத் திறமையான கள ஆய்வுத் தொகுதிகளாகக் குழுவாக்குங்கள்.'
               : 'Group nearby priority cases into efficient field inspection batches.'}
@@ -270,28 +270,28 @@ export const InspectorRoutePlannerPage: React.FC = () => {
 
       {/* TOP SUMMARY BAR */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
-        <div className="card" style={{ padding: '1rem 1.25rem', borderRadius: '12px', borderLeft: '4px solid #2563eb', backgroundColor: '#ffffff' }}>
-          <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase' }}>
+        <div className="card" style={{ padding: '1rem 1.25rem', borderRadius: '12px', borderLeft: '4px solid #2563eb', backgroundColor: 'var(--bg-card)' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
             {isTA ? 'ஆய்வு செய்ய வேண்டிய புகார்கள்' : 'CASES NEEDING INSPECTION'}
           </div>
-          <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#0f172a', marginTop: '0.2rem' }}>
+          <div style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--text-main)', marginTop: '0.2rem' }}>
             {metrics.casesNeedingInspection}
           </div>
           <div style={{ fontSize: '0.75rem', color: '#2563eb', fontWeight: 600 }}>Eligible for field verification</div>
         </div>
 
-        <div className="card" style={{ padding: '1rem 1.25rem', borderRadius: '12px', borderLeft: '4px solid #dc2626', backgroundColor: '#ffffff' }}>
-          <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase' }}>
+        <div className="card" style={{ padding: '1rem 1.25rem', borderRadius: '12px', borderLeft: '4px solid #dc2626', backgroundColor: 'var(--bg-card)' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
             {isTA ? 'அவசர முன்னுரிமை' : 'HIGH PRIORITY'}
           </div>
           <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#dc2626', marginTop: '0.2rem' }}>
             {metrics.highPriorityCount}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#b91c1c', fontWeight: 600 }}>Score &gt; 70 or Urgent Review</div>
+          <div style={{ fontSize: '0.75rem', color: 'var(--color-red)', fontWeight: 600 }}>Score &gt; 70 or Urgent Review</div>
         </div>
 
-        <div className="card" style={{ padding: '1rem 1.25rem', borderRadius: '12px', borderLeft: '4px solid #d97706', backgroundColor: '#ffffff' }}>
-          <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase' }}>
+        <div className="card" style={{ padding: '1rem 1.25rem', borderRadius: '12px', borderLeft: '4px solid #d97706', backgroundColor: 'var(--bg-card)' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
             {isTA ? 'ஒதுக்கப்படாதவை' : 'UNASSIGNED'}
           </div>
           <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#d97706', marginTop: '0.2rem' }}>
@@ -300,19 +300,19 @@ export const InspectorRoutePlannerPage: React.FC = () => {
           <div style={{ fontSize: '0.75rem', color: '#b45309', fontWeight: 600 }}>Awaiting inspector assignment</div>
         </div>
 
-        <div className="card" style={{ padding: '1rem 1.25rem', borderRadius: '12px', borderLeft: '4px solid #16a34a', backgroundColor: '#ffffff' }}>
-          <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase' }}>
+        <div className="card" style={{ padding: '1rem 1.25rem', borderRadius: '12px', borderLeft: '4px solid #16a34a', backgroundColor: 'var(--bg-card)' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
             {isTA ? 'பரிந்துரைக்கப்பட்ட தொகுதிகள்' : 'SUGGESTED BATCHES'}
           </div>
           <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#16a34a', marginTop: '0.2rem' }}>
             {metrics.suggestedBatches}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#15803d', fontWeight: 600 }}>Optimized 250m-2km clusters</div>
+          <div style={{ fontSize: '0.75rem', color: 'var(--color-green)', fontWeight: 600 }}>Optimized 250m-2km clusters</div>
         </div>
       </div>
 
       {saveSuccessMsg && (
-        <div style={{ backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', color: '#15803d', padding: '1rem', borderRadius: '10px', marginBottom: '1.5rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div style={{ backgroundColor: 'var(--color-green-light)', border: '1px solid var(--color-green-border)', color: 'var(--color-green)', padding: '1rem', borderRadius: '10px', marginBottom: '1.5rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <CheckCircle2 size={18} /> {saveSuccessMsg}
         </div>
       )}
@@ -321,20 +321,20 @@ export const InspectorRoutePlannerPage: React.FC = () => {
       <div style={{ display: 'grid', gridTemplateColumns: '280px 1fr 340px', gap: '1.25rem', minHeight: '680px' }}>
         
         {/* COLUMN 1: FILTERS & ROUTE PARAMETERS */}
-        <div className="card" style={{ padding: '1.25rem', borderRadius: '14px', backgroundColor: '#ffffff', height: '100%', overflowY: 'auto' }}>
-          <h3 style={{ fontSize: '1rem', fontWeight: 900, color: '#0f172a', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+        <div className="card" style={{ padding: '1.25rem', borderRadius: '14px', backgroundColor: 'var(--bg-card)', height: '100%', overflowY: 'auto' }}>
+          <h3 style={{ fontSize: '1rem', fontWeight: 900, color: 'var(--text-main)', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <Filter size={18} style={{ color: '#2563eb' }} /> Filters & Criteria
           </h3>
 
           {/* Priority Filter */}
           <div style={{ marginBottom: '1rem' }}>
-            <label style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.3rem' }}>
+            <label style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', display: 'block', marginBottom: '0.3rem' }}>
               PRIORITY LEVEL
             </label>
             <select
               value={priorityFilter}
               onChange={(e) => setPriorityFilter(e.target.value)}
-              style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+              style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', fontSize: '0.85rem' }}
             >
               <option value="ALL">ALL PRIORITIES</option>
               <option value="URGENT_REVIEW">URGENT REVIEW ONLY</option>
@@ -346,13 +346,13 @@ export const InspectorRoutePlannerPage: React.FC = () => {
 
           {/* Category Filter */}
           <div style={{ marginBottom: '1rem' }}>
-            <label style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.3rem' }}>
+            <label style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', display: 'block', marginBottom: '0.3rem' }}>
               CIVIC CATEGORY
             </label>
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+              style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', fontSize: '0.85rem' }}
             >
               <option value="ALL">ALL CATEGORIES</option>
               <option value="ROAD">ROAD</option>
@@ -367,13 +367,13 @@ export const InspectorRoutePlannerPage: React.FC = () => {
 
           {/* Age Filter */}
           <div style={{ marginBottom: '1rem' }}>
-            <label style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.3rem' }}>
+            <label style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', display: 'block', marginBottom: '0.3rem' }}>
               REPORT AGE
             </label>
             <select
               value={ageFilter}
               onChange={(e) => setAgeFilter(e.target.value)}
-              style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+              style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', fontSize: '0.85rem' }}
             >
               <option value="ALL">ALL AGES</option>
               <option value="<1_DAY">&lt; 1 DAY</option>
@@ -383,28 +383,28 @@ export const InspectorRoutePlannerPage: React.FC = () => {
             </select>
           </div>
 
-          <hr style={{ border: 'none', borderTop: '1px solid #e2e8f0', margin: '1.25rem 0' }} />
+          <hr style={{ border: 'none', borderTop: '1px solid var(--border-subtle)', margin: '1.25rem 0' }} />
 
-          <h3 style={{ fontSize: '0.95rem', fontWeight: 900, color: '#0f172a', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+          <h3 style={{ fontSize: '0.95rem', fontWeight: 900, color: 'var(--text-main)', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <Navigation size={16} style={{ color: '#2563eb' }} /> Route Config
           </h3>
 
           {/* Start Location */}
           <div style={{ marginBottom: '0.9rem' }}>
-            <label style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.3rem' }}>
+            <label style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', display: 'block', marginBottom: '0.3rem' }}>
               STARTING POINT
             </label>
             <input
               type="text"
               value={startLocationName}
               onChange={(e) => setStartLocationName(e.target.value)}
-              style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}
+              style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', fontSize: '0.82rem' }}
             />
           </div>
 
           {/* Max Cases */}
           <div style={{ marginBottom: '0.9rem' }}>
-            <label style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.3rem' }}>
+            <label style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', display: 'block', marginBottom: '0.3rem' }}>
               MAX CASES PER BATCH ({maxCases})
             </label>
             <input
@@ -419,7 +419,7 @@ export const InspectorRoutePlannerPage: React.FC = () => {
 
           {/* Max Radius */}
           <div style={{ marginBottom: '1.25rem' }}>
-            <label style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.3rem' }}>
+            <label style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', display: 'block', marginBottom: '0.3rem' }}>
               MAX RADIUS ({maxRadiusKm} KM)
             </label>
             <input
@@ -453,13 +453,13 @@ export const InspectorRoutePlannerPage: React.FC = () => {
         </div>
 
         {/* COLUMN 2: INTERACTIVE LEAFLET ROUTE MAP */}
-        <div className="card" style={{ padding: '0', borderRadius: '14px', overflow: 'hidden', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column' }}>
-          <div style={{ padding: '0.75rem 1rem', backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div style={{ fontWeight: 800, fontSize: '0.85rem', color: '#334155', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+        <div className="card" style={{ padding: '0', borderRadius: '14px', overflow: 'hidden', border: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ padding: '0.75rem 1rem', backgroundColor: 'var(--bg-surface)', borderBottom: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ fontWeight: 800, fontSize: '0.85rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <MapPin size={16} style={{ color: '#2563eb' }} />
               {isTA ? 'சுற்றறிக்கை வரைபடம்' : 'SUGGESTED FIELD INSPECTION ROUTE SEQUENCE'}
             </div>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)' }}>
               Showing {mapRouteStops.length} stops
             </span>
           </div>
@@ -474,9 +474,9 @@ export const InspectorRoutePlannerPage: React.FC = () => {
         </div>
 
         {/* COLUMN 3: ROUTE SEQUENCE & RATIONALE */}
-        <div className="card" style={{ padding: '1.25rem', borderRadius: '14px', backgroundColor: '#ffffff', height: '100%', overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
+        <div className="card" style={{ padding: '1.25rem', borderRadius: '14px', backgroundColor: 'var(--bg-card)', height: '100%', overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-            <h3 style={{ fontSize: '1rem', fontWeight: 900, color: '#0f172a', margin: 0 }}>
+            <h3 style={{ fontSize: '1rem', fontWeight: 900, color: 'var(--text-main)', margin: 0 }}>
               {isTA ? 'பரிந்துரைக்கப்பட்ட பாதை' : 'SUGGESTED ROUTE'}
             </h3>
             {routeProposal && (
@@ -489,11 +489,11 @@ export const InspectorRoutePlannerPage: React.FC = () => {
           {routeProposal ? (
             <>
               {/* Start Origin */}
-              <div style={{ padding: '0.6rem 0.8rem', backgroundColor: '#eff6ff', borderRadius: '8px', borderLeft: '4px solid #2563eb', marginBottom: '0.75rem', fontSize: '0.82rem' }}>
+              <div style={{ padding: '0.6rem 0.8rem', backgroundColor: 'var(--brand-primary-soft)', borderRadius: '8px', borderLeft: '4px solid #2563eb', marginBottom: '0.75rem', fontSize: '0.82rem' }}>
                 <div style={{ fontSize: '0.7rem', fontWeight: 900, color: '#2563eb', textTransform: 'uppercase' }}>
                   STARTING LOCATION
                 </div>
-                <div style={{ fontWeight: 800, color: '#1e293b' }}>
+                <div style={{ fontWeight: 800, color: 'var(--text-main)' }}>
                   🏢 {routeProposal.startLocationName}
                 </div>
               </div>
@@ -504,10 +504,10 @@ export const InspectorRoutePlannerPage: React.FC = () => {
                   <div
                     key={stop.reportId}
                     style={{
-                      border: '1px solid #e2e8f0',
+                      border: '1px solid var(--border-subtle)',
                       borderRadius: '10px',
                       padding: '0.75rem',
-                      backgroundColor: '#ffffff',
+                      backgroundColor: 'var(--bg-card)',
                       boxShadow: '0 2px 4px rgba(0,0,0,0.02)',
                     }}
                   >
@@ -529,7 +529,7 @@ export const InspectorRoutePlannerPage: React.FC = () => {
                         >
                           {stop.sequence}
                         </span>
-                        <span style={{ fontSize: '0.75rem', fontWeight: 900, color: '#64748b', fontFamily: 'monospace' }}>
+                        <span style={{ fontSize: '0.75rem', fontWeight: 900, color: 'var(--text-muted)', fontFamily: 'monospace' }}>
                           {stop.reportCode}
                         </span>
                       </div>
@@ -547,16 +547,16 @@ export const InspectorRoutePlannerPage: React.FC = () => {
                       </span>
                     </div>
 
-                    <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.2rem' }}>
+                    <div style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '0.2rem' }}>
                       {stop.category} • {stop.issueType || 'CIVIC ISSUE'}
                     </div>
 
                     {(stop.reportCode === 'MS-CIV-2026-142' || stop.reportCode === 'MS-CIV-2026-143' || stop.category === 'DRAINAGE' || stop.category === 'WATER_SUPPLY') && (
-                      <div style={{ backgroundColor: '#f0fdf4', border: '1px solid #86efac', padding: '0.4rem 0.6rem', borderRadius: '6px', marginBottom: '0.4rem', fontSize: '0.72rem', color: '#166534', fontWeight: 700 }}>
+                      <div style={{ backgroundColor: 'var(--color-green-light)', border: '1px solid #86efac', padding: '0.4rem 0.6rem', borderRadius: '6px', marginBottom: '0.4rem', fontSize: '0.72rem', color: 'var(--color-green)', fontWeight: 700 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontWeight: 800 }}>
                           <span>🧩</span> COORDINATED CASE ({stop.category === 'WATER_SUPPLY' ? 'Water + Road' : 'Drainage + Road'})
                         </div>
-                        <div style={{ marginTop: '0.25rem', color: '#334155', fontSize: '0.7rem' }}>
+                        <div style={{ marginTop: '0.25rem', color: 'var(--text-secondary)', fontSize: '0.7rem' }}>
                           • Task 1: Primary {stop.category} Inspection & Action<br />
                           • Task 2: Dependent Road Surface Reassessment
                         </div>
@@ -564,13 +564,13 @@ export const InspectorRoutePlannerPage: React.FC = () => {
                     )}
 
                     {stop.locationText && (
-                      <div style={{ fontSize: '0.75rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '0.25rem', marginBottom: '0.36rem' }}>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.25rem', marginBottom: '0.36rem' }}>
                         <MapPin size={12} style={{ color: '#0284c7' }} /> {stop.locationText}
                       </div>
                     )}
 
 
-                    <div style={{ fontSize: '0.72rem', color: '#64748b', display: 'flex', justifyContent: 'space-between', paddingTop: '0.3rem', borderTop: '1px dashed #f1f5f9' }}>
+                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'flex', justifyContent: 'space-between', paddingTop: '0.3rem', borderTop: '1px dashed #f1f5f9' }}>
                       <span>Leg distance: <strong>+{stop.approxDistanceFromPreviousKm} km</strong></span>
                       <span>Age: <strong>{stop.ageDays}d</strong></span>
                     </div>
@@ -587,8 +587,8 @@ export const InspectorRoutePlannerPage: React.FC = () => {
               </div>
 
               {/* RESOURCE INTELLIGENCE CARD */}
-              <div style={{ backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', padding: '0.85rem', borderRadius: '10px', marginBottom: '1rem', fontSize: '0.8rem', color: '#14532d' }}>
-                <div style={{ fontWeight: 900, color: '#15803d', marginBottom: '0.3rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+              <div style={{ backgroundColor: 'var(--color-green-light)', border: '1px solid var(--color-green-border)', padding: '0.85rem', borderRadius: '10px', marginBottom: '1rem', fontSize: '0.8rem', color: '#14532d' }}>
+                <div style={{ fontWeight: 900, color: 'var(--color-green)', marginBottom: '0.3rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                   <Zap size={14} /> RESOURCE INTELLIGENCE
                 </div>
                 <strong>Without batching:</strong> {routeProposal.stops.length} separate inspection trips.
@@ -637,34 +637,34 @@ export const InspectorRoutePlannerPage: React.FC = () => {
             padding: '1rem',
           }}
         >
-          <div className="card" style={{ width: '100%', maxWidth: '480px', padding: '1.5rem', borderRadius: '16px', backgroundColor: '#ffffff' }}>
-            <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#0f172a', marginBottom: '0.5rem' }}>
+          <div className="card" style={{ width: '100%', maxWidth: '480px', padding: '1.5rem', borderRadius: '16px', backgroundColor: 'var(--bg-card)' }}>
+            <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: 'var(--text-main)', marginBottom: '0.5rem' }}>
               {isTA ? 'ஆய்வாளரை நியமிக்கவும்' : 'Assign Inspection Route'}
             </h3>
-            <p style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: '1.25rem' }}>
+            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
               Assign this suggested batch of {routeProposal?.stops.length} cases to an authorized field inspector.
             </p>
 
             <div style={{ marginBottom: '1rem' }}>
-              <label style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.3rem' }}>
+              <label style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', display: 'block', marginBottom: '0.3rem' }}>
                 ROUTE TITLE
               </label>
               <input
                 type="text"
                 value={routeNameInput}
                 onChange={(e) => setRouteNameInput(e.target.value)}
-                style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+                style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', fontSize: '0.85rem' }}
               />
             </div>
 
             <div style={{ marginBottom: '1.5rem' }}>
-              <label style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.3rem' }}>
+              <label style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', display: 'block', marginBottom: '0.3rem' }}>
                 SELECT INSPECTOR
               </label>
               <select
                 value={selectedInspectorId}
                 onChange={(e) => setSelectedInspectorId(e.target.value)}
-                style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+                style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', fontSize: '0.85rem' }}
               >
                 <option value="">Select an Authorized Inspector...</option>
                 {inspectors.map((insp) => (
